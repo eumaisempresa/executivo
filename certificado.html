@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado de Conclusão — EU⁺</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { background: #f0f4f8; font-family: 'Times New Roman', Times, serif; padding: 2rem 1rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .painel-preenchimento { background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .painel-preenchimento h2 { text-align: center; color: #1e40af; margin-bottom: 1.5rem; }
+        .campo { margin-bottom: 1.2rem; }
+        .campo label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #374151; }
+        .campo input { width: 100%; padding: 0.9rem; border: 2px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+        .campo input:focus { outline: none; border-color: #d4af37; }
+        .area-certificado { display: none; background: white; border: 8px solid; border-image: linear-gradient(135deg, #d4af37, #f4d03f, #d4af37) 1; padding: 3rem 2rem; position: relative; }
+        .area-certificado::before { content: ''; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 1px solid #d4af37; pointer-events: none; }
+        .cabecalho-cert { text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+        .logo-nome { font-size: 2.2rem; font-weight: bold; color: #1e293b; }
+        .marca-sup { font-size: 1.4rem; color: #d4af37; position: relative; top: -8px; }
+        .slogan-cert { font-style: italic; color: #555; font-size: 0.95rem; margin-top: 0.3rem; }
+        .corpo-cert { text-align: center; }
+        .titulo-cert { font-size: 1.6rem; text-transform: uppercase; margin: 1rem 0; color: #1e40af; font-weight: bold; }
+        .nome-aluno { font-size: 1.8rem; color: #111827; margin: 1.5rem 0; min-height: 2.5rem; border-bottom: 1px dashed #ccc; display: inline-block; min-width: 60%; padding: 0 1rem; }
+        .texto-base { font-size: 1rem; line-height: 1.6; color: #374151; margin: 1rem 0; }
+        .ementa { background: #fef9e7; border-left: 3px solid #d4af37; padding: 1rem; margin: 1.5rem 0; text-align: left; font-size: 0.9rem; }
+        .ementa h4 { margin-top: 0; color: #92400e; }
+        .assinaturas { display: flex; justify-content: space-between; margin-top: 3rem; padding: 0 2rem; }
+        .assinatura-item { text-align: center; width: 40%; }
+        .linha-assinatura { border-bottom: 1px solid #333; margin-bottom: 0.5rem; }
+        .rodape-cert { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d4af37; display: flex; justify-content: space-between; font-size: 0.8rem; color: #666; }
+        .data-emissao { text-align: right; }
+        .botoes-acao { text-align: center; margin-top: 2rem; }
+        @media print {
+            body { background: white; padding: 0; }
+            .painel-preenchimento, .botoes-acao, .sem-imprimir { display: none !important; }
+            .area-certificado { display: block !important; border: 8px solid #d4af37; }
+            .area-certificado::before { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- PAINEL DE PREENCHIMENTO -->
+    <div class="painel-preenchimento" id="painelFormulario">
+        <h2>🏆 Gerar Certificado de Conclusão</h2>
+        
+        <div class="campo">
+            <label for="nomeCompleto">Nome Completo</label>
+            <input type="text" id="nomeCompleto" placeholder="Digite seu nome completo aqui...">
+        </div>
+        
+        <div class="campo">
+            <label>Data de Conclusão</label>
+            <input type="text" id="dataConclusao" readonly style="background:#f9fafb; color:#374151;" value="">
+        </div>
+
+        <button class="botao botao-principal" style="width:100%; font-size:1.1rem; padding:1rem; margin-top:1rem;" onclick="gerarCertificado()">📄 Gerar Certificado</button>
+        <br><br>
+        <a href="concluido.html" class="sem-imprimir" style="color:#64748b; text-decoration:none;">← Voltar</a>
+    </div>
+
+    <!-- CERTIFICADO VISÍVEL APÓS GERAÇÃO -->
+    <div class="area-certificado" id="certificado">
+        <div class="cabecalho-cert">
+            <div class="logo-nome">EU<span class="marca-sup">⁺</span></div>
+            <div class="slogan-cert">"Você é o EU, nós somos o + que soma com você"</div>
+        </div>
+
+        <div class="corpo-cert">
+            <h3 style="font-size:1.3rem; color:#4b5563; font-weight:normal;">C E R T I F I C A D O</h3>
+            
+            <div class="titulo-cert">Curso Executivo Completo — Do Básico ao Avançado</div>
+            
+            <p class="texto-base">Certificamos que</p>
+            
+            <div class="nome-aluno" id="exibirNome"></div>
+            
+            <p class="texto-base">concluiu com êxito todos os módulos e atividades do Curso Executivo Completo,<br>
+            desenvolvido pela instituição EU⁺, com carga horária total de <strong>19 horas</strong>.</p>
+
+            <div class="ementa">
+                <h4>📋 Ementa do Curso</h4>
+                <strong>Nível Básico:</strong> Fundamentos da Liderança e Gestão • Autoconhecimento e Inteligência Emocional<br>
+                <strong>Nível Intermediário:</strong> Estilos de Liderança e Gestão de Equipes • Pensamento Estratégico e Visão de Negócio<br>
+                <strong>Nível Avançado:</strong> Gestão de Pessoas, Desempenho e Cultura • Tomada de Decisão e Gestão de Resultados<br>
+                <strong>Autoavaliações:</strong> Perfil Comportamental DISC • Diagnóstico de Competências de Liderança
+            </div>
+        </div>
+
+        <div class="assinaturas">
+            <div class="assinatura-item">
+                <div class="linha-assinatura">&nbsp;</div>
+                <p>Direção da EU⁺</p>
+            </div>
+            <div class="assinatura-item">
+                <div class="linha-assinatura">&nbsp;</div>
+                <p>Coordenador(a) do Curso</p>
+            </div>
+        </div>
+
+        <div class="rodape-cert">
+            <div>
+                Conheça mais sobre nossa instituição:<br>
+                institucional.eumaisempresa.com.br
+            </div>
+            <div class="data-emissao">
+                <strong>Data de emissão:</strong><br>
+                <span id="exibirData"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÕES DE AÇÃO APÓS GERAÇÃO -->
+    <div class="botoes-acao sem-imprimir" id="botoesAcao" style="display:none;">
+        <button class="botao botao-principal" onclick="window.print()">🖨️ Salvar em PDF / Imprimir</button>
+        <button class="botao" onclick="alterarNome()">✏️ Alterar Nome</button>
+        <br><br>
+        <a href="index.html" style="color:#64748b; text-decoration:none;">← Voltar à Página Inicial</a>
+    </div>
+
+</div>
+
+<script>
+// Preencher data atual automaticamente
+const hoje = new Date();
+const formatoData = String(hoje.getDate()).padStart(2,'0') + '/' + 
+                   String(hoje.getMonth()+1).padStart(2,'0') + '/' + 
+                   hoje.getFullYear();
+document.getElementById('dataConclusao').value = formatoData;
+
+function gerarCertificado() {
+    const nome = document.getElementById('nomeCompleto').value.trim();
+    if (!nome) {
+        alert('⚠️ Por favor, digite seu nome completo antes de gerar o certificado.');
+        document.getElementById('nomeCompleto').focus();
+        return;
+    }
+    
+    document.getElementById('exibirNome').textContent = nome;
+    document.getElementById('exibirData').textContent = formatoData;
+    document.getElementById('painelPreencimento').style.display = 'none';
+    document.getElementById('certificado').style.display = 'block';
+    document.getElementById('botoesAcao').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function alterarNome() {
+    document.getElementById('painelPreencimento').style.display = 'block';
+    document.getElementById('certificado').style.display = 'none';
+    document.getElementById('botoesAcao').style.display = 'none';
+    document.getElementById('nomeCompleto').focus();
+}
+</script>
+
+</body>
+</html>
 
