@@ -11,7 +11,7 @@
         header { background: linear-gradient(135deg, var(--primaria), var(--secundaria)); color: white; padding: 2rem; text-align: center; }
         nav { background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
         nav ul { display: flex; flex-wrap: wrap; list-style: none; justify-content: center; }
-        nav a { display: block; padding: 1rem 1.2rem; color: var(--escuro); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; transition: 0.3s; }
+        nav a { display: block; padding: 1rem 1.2rem; color: var(--escuro); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; transition: 0.3s; cursor: pointer; }
         nav a:hover, nav a.ativo { border-bottom-color: var(--secundaria); color: var(--primaria); }
         main { max-width: 1000px; margin: 0 auto; padding: 2rem; }
         .secao { display: none; animation: aparece 0.4s ease; }
@@ -50,12 +50,12 @@
 
 <nav>
     <ul>
-        <li><a href="#" onclick="mostrarSecao('inicio')" class="ativo">Início</a></li>
-        <li><a href="#" onclick="mostrarSecao('modulo1')">Módulo 1</a></li>
-        <li><a href="#" onclick="mostrarSecao('modulo2')">Módulo 2</a></li>
-        <li><a href="#" onclick="mostrarSecao('modulo3')">Módulo 3</a></li>
-        <li><a href="#" onclick="mostrarSecao('avaliacao')">Avaliação</a></li>
-        <li><a href="#" onclick="mostrarSecao('recursos')">Recursos</a></li>
+        <li><a data-secao="inicio" class="nav-link ativo">Início</a></li>
+        <li><a data-secao="modulo1" class="nav-link">Módulo 1</a></li>
+        <li><a data-secao="modulo2" class="nav-link">Módulo 2</a></li>
+        <li><a data-secao="modulo3" class="nav-link">Módulo 3</a></li>
+        <li><a data-secao="avaliacao" class="nav-link">Avaliação</a></li>
+        <li><a data-secao="recursos" class="nav-link">Recursos</a></li>
     </ul>
 </nav>
 
@@ -223,11 +223,4 @@
 
             <p><strong>1. Na Análise SWOT, onde se encaixam os fatores externos negativos?</strong></p>
             <div class="quiz-opcao" onclick="respostaFim1(this, false)">A) Fraquezas</div>
-            <div class="quiz-opcao" onclick="respostaFim1(this, false)">B) Oportunidades</div>
-            <div class="quiz-opcao" onclick="respostaFim1(this, true)">C) Ameaças</div>
-            <div class="quiz-opcao" onclick="respostaFim1(this, false)">D) Forças</div>
-            <div class="resposta" id="fim1-acerto">✅ Correto! Ameaças são fatores externos negativos.</div>
-            <div class="resposta" id="fim1-erro">❌ Errado. Reveja o Módulo 2.</div>
-            <hr style="margin:1rem 0;">
-
-            <p><strong>2. Qual característica NÃO faz parte de uma meta SMART?</strong
+            <
