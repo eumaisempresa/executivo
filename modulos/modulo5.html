@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 — Gestão de Pessoas e Desenvolvimento de Equipes | EU⁺</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+        .cabecalho-modulo { border-bottom: 2px solid #d1fae5; padding-bottom: 1.2rem; margin-bottom: 2rem; }
+        .etiqueta-nivel { display: inline-block; background: #f0fdf4; color: #166534; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .objetivo { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
+        .secao-conteudo { margin-bottom: 2.5rem; }
+        .secao-conteudo h3 { color: #166534; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .destaque-conceito { background: #f0fdf4; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+        .ciclo-equipe { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+        .fase { padding: 1rem; border-radius: 8px; border-left: 4px solid; }
+        .fase:nth-child(1) { background: #fee2e2; border-color: #f87171; }
+        .fase:nth-child(2) { background: #fef3c7; border-color: #fbbf24; }
+        .fase:nth-child(3) { background: #dbeafe; border-color: #60a5fa; }
+        .fase:nth-child(4) { background: #d1fae5; border-color: #34d399; }
+        .fase:nth-child(5) { background: #e5e7eb; border-color: #9ca3af; }
+        .ferramenta { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+        .ferramenta h4 { margin-top: 0; color: #166534; }
+        .feedback-modelo { background: #fef9e7; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+        .passos { margin: 1rem 0; padding-left: 1.5rem; }
+        .passos li { margin-bottom: 0.7rem; line-height: 1.6; }
+        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
+        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
+        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
+        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
+        .opcao-quiz:hover { background: #f3f4f6; }
+        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
+        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .botao-concluir { background: linear-gradient(135deg, #16a34a, #15803d); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
+        .botao-concluir:hover { transform: translateY(-1px); }
+        .concluido-mensagem { display: none; background: #f0fdf4; border: 2px solid #16a34a; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
+        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="pagina-modulo">
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-modulo">
+        <span class="etiqueta-nivel">🟢 Nível Avançado</span>
+        <h1>Módulo 5 — Gestão de Pessoas e Desenvolvimento de Equipes</h1>
+        <p style="color:#64748b; margin-top:0.5rem;"><strong>Tempo estimado:</strong> 3 horas • <strong>Última atualização:</strong> Dezembro/2026</p>
+    </div>
+
+    <!-- OBJETIVO -->
+    <div class="objetivo">
+        <h4>🎯 Objetivos de Aprendizado</h4>
+        <p>Ao concluir este módulo, você será capaz de:</p>
+        <ul style="margin:0.5rem 0 0 1.5rem;">
+            <li>✅ Compreender os estágios de formação de uma equipe</li>
+            <li>✅ Construir e manter um clima de confiança e colaboração</li>
+            <li>✅ Dar feedback construtivo de forma eficaz</li>
+            <li>✅ Delegar tarefas com clareza e desenvolver autonomia</li>
+            <li>✅ Resolver conflitos de maneira saudável</li>
+            <li>✅ Reconhecer e valorizar o desempenho da equipe</li>
+        </ul>
+    </div>
+
+    <!-- CONTEÚDO 1 -->
+    <div class="secao-conteudo">
+        <h3>1. O que é uma Equipe de Alta Performance?</h3>
+        
+        <p>Um grupo de pessoas não é necessariamente uma equipe. Uma equipe existe quando seus membros compartilham um propósito comum, confiam uns nos outros e sabem que só alcançarão os resultados trabalhando juntos.</p>
+        
+        <div class="destaque-conceito">
+            <strong>💡 Conceito-chave:</strong> Uma equipe de alta performance é aquela que combina competência técnica com relacionamentos saudáveis — onde cada pessoa contribui com o melhor de si e também ajuda os outros a crescerem.
+        </div>
+        
+        <p>Como líder, sua função não é fazer o trabalho por todos — é criar as condições para que <strong>todos possam fazer bem, juntos</strong>.</p>
+    </div>
+
+    <!-- CONTEÚDO 2 -->
+    <div class="secao-conteudo">
+        <h3>2. Os 5 Estágios de Formação de Equipes</h3>
+        
+        <p>Nenhuma equipe nasce pronta. Segundo o modelo de Bruce Tuckman, toda equipe passa por cinco fases. Conhecê-las ajuda você a ter paciência e a agir de forma certa em cada momento:</p>
+        
+        <div class="ciclo-equipe">
+            <div class="fase">
+                <strong>1️⃣ Formação</strong> — As pessoas se conhecem. São educadas, cuidadosas, um pouco ansiosas. Ainda não sabem exatamente o que fazer. Papel do líder: dar orientações claras, apresentar o propósito e definir papéis.
+            </div>
+            <div class="fase">
+                <strong>2️⃣ Conflito / Turbulência</strong> — Aparecem diferenças, tensões, questionamentos. É a fase onde muitos desistem ou acham que a equipe está falhando. Papel do líder: normalizar os conflitos, ouvir, mediar e reafirmar o propósito. <em>⚠️ Essa fase é normal e necessária!</em>
+            </div>
+            <div class="fase">
+                <strong>3️⃣ Normatização</strong> — A equipe começa a se entender. Definem juntos como trabalharão. Confiança cresce. Respeito às regras e acordos. Papel do líder: participar, apoiar, incentivar a colaboração.
+            </div>
+            <div class="fase">
+                <strong>4️⃣ Desempenho</strong> — A equipe funciona bem sozinha. Foco total nos resultados. Alta confiança, comunicação fluida, autonomia. Papel do líder: delegar, reconhecer, desenvolver pessoas.
+            </div>
+            <div class="fase">
+                <strong>5️⃣ Dissolução</strong> — Temporárias: concluem a missão e se separam. Permanentes: renovam metas. Papel do líder: celebrar conquistas, encerrar ciclos com reconhecimento.
+            </div>
+        </div>
+        
+        <p style="margin-top:1rem; font-style:italic;">💭 Não tente pular fases. Respeite o tempo de cada uma. Uma equipe que passa bem pela fase de conflito sai mais forte do que nunca.</p>
+    </div>
+
+    <!-- CONTEÚDO 3 -->
+    <div class="secao-conteudo">
+        <h3>3. Construindo Confiança</h3>
+        
+        <p>Confiança é o "cola" que mantém uma equipe unida. Sem ela, nenhuma estratégia funciona. Como construir confiança?</p>
+        
+        <ul style="line-height:1.8;">
+            <li>✅ <strong>Seja coerente:</strong> faça o que diz, cumpra o que promete</li>
+            <li>✅ <strong>Comunique com transparência:</strong> compartilhe informações, explique o porquê das decisões</li>
+            <li>✅ <strong>Dê crédito:</strong> reconheça publicamente os méritos dos outros</li>
+            <li>✅ <strong>Assuma erros:</strong> peça desculpas quando errar — isso não diminui você, aumenta a confiança</li>
+            <li>✅ <strong>Seja previsível:</strong> reaja de forma consistente, não por humor do dia</li>
+            <li>✅ <strong>Confie primeiro:</strong> demonstre que acredita nas pessoas — isso incentiva a reciprocidade</li>
+        </ul>
+    </div>
+
+    <!-- CONTEÚDO 4 -->
+    <div class="secao-conteudo">
+        <h3>4. Feedback — A Ferramenta de Crescimento</h3>
+        
+        <p>Feedback não é crítica nem elogio — é <strong>informação para ajudar a pessoa a crescer</strong>. Quando bem dado, é um dos maiores presentes que um líder pode oferecer.</p>
+        
+        <div class="feedback-modelo">
+            <h4>📝 Modelo Prático: Feedback Construtivo</h4>
+            <p>Use estes passos para dar feedback de forma respeitosa e eficaz:</p>
+            <ol class="passos">
+                <li><strong>1. Descreva o comportamento observável:</strong> Seja específico, sem julgar. "Notei que no último prazo, a entrega foi feita com um dia de atraso." Evite: "Você é desorganizado."</li>
+                <li><strong>2. Explique o impacto:</strong> "Isso afetou o início da próxima etapa e gerou ansiedade na equipe."</li>
+                <li><strong>3. Apresente a melhoria:</strong> "Da próxima vez, se houver dificuldade, avise com antecedência para nos organizarmos juntos."</li>
+                <li><strong>4. Ofereça apoio:</strong> "Conte comigo se precisar de ajuda para cumprir os prazos."</li>
+                <li><strong>5. Encontre um ponto forte:</strong> Sempre reconheça o que a pessoa faz bem também.</li>
+            </ol>
+        </div>
+        
+        <p><strong>Princípios importantes:</strong> seja oportuno (fale logo após o fato), seja privado (crítica em particular, elogio em público), seja claro e seja constante — não espere até o final do ano para dar retorno!</p>
+    </div>
+
+    <!-- CONTEÚDO 5 -->
+    <div class="secao-conteudo">
+        <h3>5. Delegar — Compartilhar para Crescer</h3>
+        
+        <p>Muitos líderes têm dificuldade em delegar: acham que fazem melhor ou têm medo de perder o controle. Mas <strong>delegar não é abandonar — é desenvolver</strong>.</p>
+        
+        <p><strong>Por que delegar?</strong></p>
+        <ul style="line-height:1.8;">
+            <li>🔹 Libera seu tempo para o que só você pode fazer — pensar estrategicamente</li>
+            <li>🔹 Desenvolve habilidades da equipe</li>
+            <li>🔹 Aumenta a confiança e a motivação das pessoas</li>
+            <li>🔹 Prepara sucessores — você não estará lá para sempre!</li>
+        </ul>
+        
+        <p><strong>Como delegar bem:</strong></p>
+        <ol style="line-height:1.8;">
+            <li>Defina claramente o que precisa ser feito e qual o resultado esperado</li>
+            <li>Explique a importância da tarefa — dê sentido</li>
+            <li>Defina limites: autonomia e responsabilidade — onde a pessoa decide sozinha e quando precisa consultar</li>
+            <li>Disponha-se a apoiar — não abandone</li>
+            <li>Confie — deixe a pessoa fazer do jeito dela, mesmo que diferente do seu</li>
+            <li>Acompanhe e reconheça o esforço</li>
+        </ol>
+    </div>
+
+    <!-- CONTEÚDO 6 -->
+    <div class="secao-conteudo">
+        <h3>6. Gerenciando Conflitos</h3>
+        
+        <p>Conflitos são naturais e saudáveis. O problema não é o conflito — é como ele é tratado. Um conflito bem resolvido pode fortalecer a equipe.</p>
+        
+        <p><strong>Passos para mediar um conflito:</strong></p>
+        <ol style="line-height:1.8;">
+            <li>🟢 Crie um espaço seguro — conversem em particular, com calma</li>
+            <li>🟢 Ouça cada lado sem interromper — deixe cada pessoa se sentir ouvida</li>
+            <li>🟢 Foque no problema, não em personalidades — "o que aconteceu", não "quem é o culpado"</li>
+            <li>🟢 Identifique o ponto comum — o que ambos querem é o mesmo resultado?</li>
+            <li>🟢 Busque soluções juntos — convide as pessoas a proporem saídas</li>
+            <li>🟢 Acordem ações concretas — não fiquem apenas na conversa</li>
+        </ol>
+    </div>
+
+    <!-- REFLEXÃO FINAL -->
+    <div class="caixa-reflexao">
+        <h4>🤔 Reflita:</h4>
+        <p><em>"Se minha equipe crescer e se tornar independente, eu me torno um líder menos necessário ou muito mais bem-sucedido?"</em></p>
+        <p style="margin-top:0.5rem;">O melhor líder não é aquele que faz tudo sozinho. É aquele que, com o tempo, torna-se cada vez menos necessário porque a equipe aprendeu a caminhar sozinha. Esse é o verdadeiro legado.</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="area-quiz" id="areaQuiz">
+        <h3>📝 Atividade de Verificação de Aprendizado</h3>
+        <p style="color:#64748b; font-size:0.9rem;">Responda as questões abaixo:</p>
+        <hr style="margin:1rem 0; border:none; border-top:1px solid #e5e7eb;">
+
+        <div class="pergunta-quiz" data-num="1">
+            <h4>1. Sobre a fase de Conflito/Turbulência na formação de equipes, é correto afirmar:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Significa que a equipe está falhando e deve ser desfeita</div>
+                <div class="opcao-quiz" data-correta="true">É uma fase natural e necessária — o líder deve apoiar e mediar, não evitar</div>
+                <div class="opcao-quiz" data-correta="false">Deve ser evitada a todo custo</div>
+                <div class="opcao-quiz" data-correta="false">O líder deve resolver tudo sem envolver a equipe</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> O conflito é onde a equipe define sua identidade. Evitar conflitos gera equipes superficiais e frágeis. Atravessar com respeito fortalece.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="2">
+            <h4>2. Qual é a melhor forma de dar feedback?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Fazer em público para que todos aprendam com o erro</div>
+                <div class="opcao-quiz" data-correta="false">Esperar até o final do ano para acumular tudo e dizer de uma vez</div>
+                <div class="opcao-quiz" data-correta="true">Descrever o comportamento, explicar o impacto e sugerir melhoria — com respeito e apoio</div>
+                <div class="opcao-quiz" data-correta="false">Ser direto e duro para a pessoa aprender da maneira difícil</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Feedback é informação para ajudar — não julgamento. Seja específico, oportuno e ofereça apoio, não apenas crítica.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="3">
+            <h4>3. Por que delegar tarefas é importante para um líder?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Para ter menos trabalho e descansar mais</div>
+                <div class="opcao-quiz" data-correta="true">Para desenvolver a equipe, liberar tempo para o que só o líder pode fazer e preparar sucessores</div>
+                <div class="opcao-quiz" data-correta="false">Porque é responsabilidade dos colaboradores, não do líder</div>
+                <div class="opcao-quiz" data-correta="false">Para culpar outras pessoas quando algo der errado</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Delegar é confiar e desenvolver. É a melhor forma de multiplicar sua capacidade e deixar um legado.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="4">
+            <h4>4. Ao mediar um conflito na equipe, o líder deve:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Tomar o lado da pessoa que tem mais tempo de casa</div>
+                <div class="opcao-quiz" data-correta="false">Decidir quem está certo e mandar o outro aceitar</div>
+                <div class="opcao-quiz" data-correta="true">Ouvir todos, focar no problema e buscar soluções juntos</div>
+                <div class="opcao-quiz" data-correta="false">Ignorar e esperar que resolvam sozinhos</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> O líder é um mediador imparcial. Seu papel é facilitar a comunicação e ajudar a encontrar soluções, não impor sua vontade.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="5">
+            <h4>5. Uma equipe de alta performance é definida principalmente por:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Pessoas que nunca discordam umas das outras</div>
+                <div class="opcao-quiz" data-correta="false">Pessoas que fazem tudo igual e da mesma forma</div>
+                <div class="opcao-quiz" data-correta="true">Pessoas com propósito comum, confiança mútua e colaboração para alcançar resultados juntos</div>
+                <div class="opcao-quiz" data-correta="false">A pessoa mais experiente mandar e todos obedecerem</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> O segredo está na combinação de propósito, confiança e cooperação. O talento individual é importante — mas o que faz a diferença é como atuam juntos.</div>
+        </div>
+
+        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 5</button>
+        
+        <div class="concluido-mensagem" id="mensagemConcluido">
+            <h3>🎉 Parabéns!</h3>
+            <p>Você concluiu o <strong>Módulo 5</strong> com sucesso!</p>
+            <p style="color:#166534; font-size:0.95rem;">Lembre-se: as pessoas não trabalham para empresas — trabalham para pessoas. Ser um líder que cuida e desenvolve sua equipe é a maior marca de um líder de verdade.</p>
+            <br>
+            <a href="modulo6.html" class="botao botao-principal">Ir para Módulo 6 →</a>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <div class="navegacao-modulos">
+        <a href="modulo4.html" class="botao">← Módulo 4</a>
+        <a href="../index.html" class="botao">📚 Início do Curso</a>
+        <a href="modulo6.html" class="botao botao-principal">Módulo 6 →</a>
+    </div>
+</div>
+
+<script>
+let acertos = 0;
+let respondidas = 0;
+const totalPerguntas = 5;
+
+document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+    opcao.addEventListener('click', function() {
+        const pergunta = this.closest('.pergunta-quiz');
+        const feedback = pergunta.querySelector('.feedback');
+        
+        if (pergunta.classList.contains('respondida')) return;
+        pergunta.classList.add('respondida');
+        respondidas++;
+        
+        if (this.dataset.correta === 'true') {
+            this.classList.add('opcao-correta');
+            acertos++;
+        } else {
+            this.classList.add('opcao-errada');
+            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
+        }
+        
+        feedback.style.display = 'block';
+        
+        if (respondidas === totalPerguntas) {
+            document.querySelector('.botao-concluir').style.display = 'block';
+        }
+    });
+});
+
+function concluirModulo() {
+    document.getElementById('areaQuiz').style.display = 'none';
+    document.getElementById('mensagemConcluido').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
