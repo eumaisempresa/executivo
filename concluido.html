@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabéns! — Curso Executivo EU⁺</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); min-height: 100vh; }
+        .pagina-concluido { max-width: 650px; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; }
+        .icone-sucesso { font-size: 4.5rem; margin-bottom: 1rem; }
+        h1 { color: #16a34a; font-size: 2rem; margin-bottom: 0.5rem; }
+        .subtitulo { font-size: 1.15rem; color: #475569; margin-bottom: 2rem; }
+        .caixa-mensagem { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 2rem; border-top: 4px solid #ffd700; }
+        .mensagem-eumais { font-size: 1rem; line-height: 1.8; color: #334155; font-style: italic; }
+        .assinatura { margin-top: 1.5rem; text-align: right; color: #64748b; }
+        .caixa-pix { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+        .caixa-pix h3 { color: #92400e; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.8rem; }
+        .dados-pix { font-family: 'Courier New', monospace; background: white; padding: 1rem; border-radius: 6px; margin: 0.8rem 0; font-size: 0.95rem; color: #1e293b; }
+        .botao-copiar { background: #f59e0b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; margin-top: 0.5rem; }
+        .botao-copiar:hover { background: #d97706; }
+        .confirmado { color: #16a34a; margin-top: 0.5rem; display: none; }
+        .divisoria { height: 1px; background: #e2e8f0; margin: 2rem 0; }
+        .botao-certificado { background: linear-gradient(135deg, #d4af37, #f4d03f); color: #1e293b; font-weight: bold; padding: 1rem 2rem; font-size: 1.1rem; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3); }
+        .botao-certificado:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); }
+        .aviso-contribuicao { font-size: 0.9rem; color: #64748b; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="pagina-concluido">
+    <div class="icone-sucesso">🎉</div>
+    
+    <h1>Parabéns! Você Concluiu o Curso!</h1>
+    <p class="subtitulo">Foi uma jornada de aprendizado e crescimento com a <strong>EU⁺</strong></p>
+
+    <div class="caixa-mensagem">
+        <p class="mensagem-eumais">
+            "Nosso objetivo é capacitar cada vez mais pessoas a avançarem profissionalmente. Lhe desejamos sucesso e foi uma honra fazer parte do seu sucesso."
+        </p>
+        <p class="assinatura">— Equipe <strong>EU⁺</strong><br>
+        <em>"Você é o EU, nós somos o + que soma com você"</em></p>
+    </div>
+
+    <div class="caixa-pix">
+        <h3>💛 Contribuição Voluntária</h3>
+        <p style="font-size:0.95rem; color:#78350f;">Não estipulamos valor para o seu sucesso, mas se quiser ajudar a alcançarmos mais pessoas com nosso trabalho:</p>
+        
+        <div class="dados-pix" id="dadosPix">
+            <strong>Chave PIX:</strong> 053.895.947-97<br>
+            <strong>Beneficiário:</strong> Bruno R S Vieira
+        </div>
+        
+        <button class="botao-copiar" onclick="copiarPix()">📋 Copiar PIX</button>
+        <div class="confirmado" id="msgCopiado">✅ Código copiado com sucesso!</div>
+    </div>
+
+    <div class="divisoria"></div>
+
+    <h2 style="color:#1e40af; margin-bottom:0.5rem;">🏆 Seu Certificado está Pronto</h2>
+    <p style="color:#64748b; margin-bottom:1.5rem;">Preencha seu nome completo e gere seu certificado em PDF</p>
+    
+    <button class="botao-certificado" onclick="window.location.href='certificado.html'">📄 Imprimir / Salvar Certificado</button>
+    
+    <p style="margin-top:2rem;">
+        <a href="index.html" style="color:#64748b; text-decoration:none; font-size:0.9rem;">← Voltar à Página Inicial</a>
+    </p>
+</div>
+
+<script>
+function copiarPix() {
+    const textoPix = '05389594797';
+    navigator.clipboard.writeText(textoPix).then(() => {
+        document.getElementById('msgCopiado').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('msgCopiado').style.display = 'none';
+        }, 3000);
+    }).catch(() => {
+        alert('PIX: 05389594797 — Bruno R S Vieira');
+    });
+}
+</script>
+
+</body>
+</html>
