@@ -1,55 +1,116 @@
-// Mostrar seção correta
-function mostrarSecao(idSecao) {
-    // Esconde todas as seções
-    document.querySelectorAll('.secao').forEach(sec => {
-        sec.classList.remove('visivel');
+// ======================================
+// CURSO DE LIDERANÇA — FUNÇÕES GERAIS
+// ======================================
+
+console.log('🎓 Curso de Liderança — Arquivos carregados com sucesso!');
+
+// ===== SISTEMA DE PROGRESSO =====
+const Progresso = {
+    get: function() {
+        return JSON.parse(localStorage.getItem('progressoCurso') || '{}');
+    },
+    
+    setModuloConcluido: function(numeroModulo) {
+        const progresso = this.get();
+        progresso[numeroModulo] = {
+            concluido: true,
+            data: new Date().toLocaleDateString('pt-BR')
+        };
+        localStorage.setItem('progressoCurso', JSON.stringify(progresso));
+        console.log(`✅ Módulo ${numeroModulo} marcado como concluído!`);
+    },
+    
+    getTotalConcluidos: function() {
+        return Object.keys(this.get()).length;
+    },
+    
+    getPorcentagem: function() {
+        const totalModulos = 8;
+        const concluidos = this.getTotalConcluidos();
+        return Math.round((concluidos / totalModulos) * 100);
+    }
+};
+
+// ===== SISTEMA DE QUIZ =====
+function inicializarQuiz() {
+    let acertos = 0;
+    let respondidas = 0;
+    const totalPerguntas = document.querySelectorAll('.pergunta-quiz').length;
+    
+    document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+        opcao.addEventListener('click', function() {
+            const pergunta = this.closest('.pergunta-quiz');
+            const feedback = pergunta.querySelector('.feedback');
+            
+            if (pergunta.classList.contains('respondida')) return;
+            pergunta.classList.add('respondida');
+            respondidas++;
+            
+            // Marca a escolha do usuário
+            pergunta.querySelectorAll('.opcao-quiz').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                opt.style.opacity = '0.7';
+            });
+            this.style.opacity = '1';
+            
+            if (this.dataset.correta === 'true') {
+                this.classList.add('opcao-correta');
+                acertos++;
+                if (feedback) {
+                    feedback.innerHTML = '<span style="color:#166534; font-weight:bold;">✅ Correto! </span>' + (feedback.dataset.texto || '');
+                    feedback.style.display = 'block';
+                    feedback.className = 'feedback feedback-correto';
+                }
+            } else {
+                this.classList.add('opcao-errada');
+                const correta = pergunta.querySelector('[data-correta="true"]');
+                if (correta) correta.classList.add('opcao-correta');
+                if (feedback) {
+                    feedback.innerHTML = '<span style="color:#991b1b; font-weight:bold;">❌ Incorreto. </span>' + (feedback.dataset.texto || '');
+                    feedback.style.display = 'block';
+                    feedback.className = 'feedback feedback-errado';
+                }
+            }
+            
+            // Mostra botão de concluir quando todas forem respondidas
+            if (respondidas === totalPerguntas) {
+                const botao = document.querySelector('.botao-concluir');
+                if (botao) botao.style.display = 'block';
+            }
+        });
     });
-    // Mostra a seção selecionada
-    document.getElementById(idSecao).classList.add('visivel');
-    // Atualiza menu
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('ativo');
-    });
-    document.querySelector(`[data-secao="${idSecao}"]`)?.classList.add('ativo');
-    // Rola para o topo suavemente
+}
+
+// ===== FUNÇÃO PARA CONCLUIR MÓDULO =====
+function concluirModulo(numeroModulo) {
+    const mensagem = document.querySelector('.mensagem-concluido');
+    const areaQuiz = document.querySelector('.area-quiz');
+    const navFinal = document.getElementById('navFinal');
+    
+    if (areaQuiz) areaQuiz.style.display = 'none';
+    if (mensagem) mensagem.style.display = 'block';
+    if (navFinal) navFinal.style.display = 'none';
+    
+    // Salva progresso
+    if (numeroModulo) {
+        Progresso.setModuloConcluido(numeroModulo);
+    }
+    
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Mostrar quiz
-function mostrarQuiz(idQuiz) {
-    document.getElementById(idQuiz).style.display = 'block';
-}
-
-// Marcar progresso
-function marcarProgresso(porcentagem) {
-    document.getElementById('barraProgresso').style.width = porcentagem + '%';
-    document.getElementById('textoProgresso').textContent = porcentagem + '% concluído';
-}
-
-// Responder quiz
-function resposta(elemento, correta) {
-    // Remove cores anteriores
-    document.querySelectorAll('.quiz-opcao').forEach(op => {
-        op.classList.remove('correta', 'errada');
-    });
-    // Adiciona cor correta
-    if (correta) {
-        elemento.classList.add('correta');
-        document.getElementById('quiz1-acerto').classList.add('correto');
-        document.getElementById('quiz1-erro').classList.remove('errado');
-    } else {
-        elemento.classList.add('errada');
-        document.getElementById('quiz1-erro').classList.add('errado');
-        document.getElementById('quiz1-acerto').classList.remove('correto');
-    }
-}
-
-// Inicializar navegação do menu quando a página carregar
+// ===== INICIALIZAÇÃO =====
 document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function() {
-            const idSecao = this.getAttribute('data-secao');
-            mostrarSecao(idSecao);
-        });
-    });
+    // Inicializa quiz se existir na página
+    if (document.querySelector('.area-quiz')) {
+        inicializarQuiz();
+    }
+    
+    // Atualiza barra de progresso na página inicial
+    const barraProgresso = document.getElementById('barraProgresso');
+    if (barraProgresso) {
+        const porcentagem = Progresso.getPorcentagem();
+        barraProgresso.style.width = porcentagem + '%';
+        barraProgresso.textContent = porcentagem + '%';
+    }
 });
