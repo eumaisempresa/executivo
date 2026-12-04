@@ -1,1 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7 — Liderando Mudanças | EU⁺</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+        .cabecalho-modulo { border-bottom: 2px solid #fef3c7; padding-bottom: 1.2rem; margin-bottom: 2rem; }
+        .etiqueta-nivel { display: inline-block; background: #fffbeb; color: #b45309; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .objetivo { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
+        .secao-conteudo { margin-bottom: 2.5rem; }
+        .secao-conteudo h3 { color: #b45309; border-bottom: 2px solid #fef3c7; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .destaque-conceito { background: #fffbeb; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+        .curva-mudanca { background: #fefce8; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+        .fase-m { padding: 0.9rem; border-radius: 6px; margin-bottom: 0.8rem; border-left: 4px solid; }
+        .fase-m:nth-child(1) { background: #fee2e2; border-color: #f87171; }
+        .fase-m:nth-child(2) { background: #fef3c7; border-color: #fbbf24; }
+        .fase-m:nth-child(3) { background: #dbeafe; border-color: #60a5fa; }
+        .fase-m:nth-child(4) { background: #d1fae5; border-color: #34d399; }
+        .passos-mudanca { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+        .passos-mudanca h4 { margin-top: 0; color: #b45309; }
+        .resistencias { background: #fef2f2; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+        .resistencias h4 { margin-top: 0; color: #dc2626; }
+        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
+        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
+        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
+        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
+        .opcao-quiz:hover { background: #f3f4f6; }
+        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
+        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .botao-concluir { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
+        .botao-concluir:hover { transform: translateY(-1px); }
+        .concluido-mensagem { display: none; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
+        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="pagina-modulo">
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-modulo">
+        <span class="etiqueta-nivel">🟡 Nível Intermediário</span>
+        <h1>Módulo 7 — Liderando Mudanças</h1>
+        <p style="color:#64748b; margin-top:0.5rem;"><strong>Tempo estimado:</strong> 2.5 horas • <strong>Última atualização:</strong> Dezembro/2026</p>
+    </div>
+
+    <!-- OBJETIVO -->
+    <div class="objetivo">
+        <h4>🎯 Objetivos de Aprendizado</h4>
+        <p>Ao concluir este módulo, você será capaz de:</p>
+        <ul style="margin:0.5rem 0 0 1.5rem;">
+            <li>✅ Compreender por que a mudança é necessária e constante</li>
+            <li>✅ Reconhecer e lidar com a resistência às mudanças</li>
+            <li>✅ Conhecer as fases do processo de mudança</li>
+            <li>✅ Aplicar um modelo prático para implementar mudanças com sucesso</li>
+            <li>✅ Desenvolver resiliência para liderar em tempos de transformação</li>
+        </ul>
+    </div>
+
+    <!-- CONTEÚDO 1 -->
+    <div class="secao-conteudo">
+        <h3>1. A Mudança é a Única Constante</h3>
+        
+        <p>No mundo atual, nada é permanente exceto a mudança. Tecnologias novas, mercados que se transformam, necessidades que mudam — se a organização não evolui, ela fica para trás.</p>
+        
+        <div class="destaque-conceito">
+            <strong>💡 A realidade da liderança:</strong><br><br>
+            O líder não é apenas quem mantém as coisas funcionando bem — é também quem prepara o terreno para o que vem a seguir. Você precisa ser capaz de operar o hoje e, ao mesmo tempo, construir o amanhã.
+        </div>
+        
+        <p>O maior risco hoje não é fazer algo errado. É ficar parado enquanto o mundo ao redor continua a mudar.</p>
+    </div>
+
+    <!-- CONTEÚDO 2 -->
+    <div class="secao-conteudo">
+        <h3>2. Por que as Pessoas Resistem à Mudança?</h3>
+        
+        <p>Quando anunciamos uma mudança, a reação mais comum não é entusiasmo — é resistência. Isso não significa que as pessoas são teimosas ou contra o progresso. Significa apenas que elas são humanas.</p>
+        
+        <div class="resistencias">
+            <h4>🔍 Principais Motivos da Resistência:</h4>
+            <ul style="line-height:1.8;">
+                <li>🔹 <strong>Medo do desconhecido:</strong> O familiar, mesmo que imperfeito, dá segurança</li>
+                <li>🔹 <strong>Perda de controle:</strong> Sentir que as coisas sairão das mãos</li>
+                <li>🔹 <strong>Insegurança sobre a competência:</strong> "Não sei fazer isso novo, vou parecer incompetente?"</li>
+                <li>🔹 <strong>Crença de que não vai funcionar:</strong> "Sempre fizemos assim e deu certo, por que mudar agora?"</li>
+                <li>🔹 <strong>Falta de entendimento:</strong> Se a pessoa não compreende por que é necessário, ela não tem motivo para apoiar</li>
+                <li>🔹 <strong>Impacto pessoal negativo:</strong> Sentir que perderá algo importante — conforto, status, rotina</li>
+            </ul>
+            <p style="margin-top:0.8rem;"><strong>💭 Lembre-se:</strong> A resistência não é um inimigo a vencer — é uma preocupação a compreender. Quando alguém resiste, pergunte-se: "O que essa pessoa está protegendo?"</p>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO 3 -->
+    <div class="secao-conteudo">
+        <h3>3. As Fases da Mudança</h3>
+        
+        <p>A mudança não acontece de um dia para o outro. Pessoas e equipes passam por um processo emocional previsível. Conhecê-lo ajuda você a ter paciência e empatia:</p>
+        
+        <div class="curva-mudanca">
+            <h4>📈 A Jornada da Mudança (Modelo de Kubler-Ross)</h4>
+            
+            <div class="fase-m">
+                <strong>1️⃣ Negação</strong> — "Isso não vai acontecer." / "Isso não é com a gente." A pessoa ainda não aceita que a realidade mudou. Papel do líder: comunicar claramente e repetir — várias vezes — com clareza e calma.
+            </div>
+            <div class="fase-m">
+                <strong>2️⃣ Resistência / Frustração</strong> — "Isso é um absurdo!" / "Vai dar errado." Aparecem medos, críticas, saudades do que acabou. Papel do líder: ouça sem julgar. Valide os sentimentos. Não argumente demais — demonstre compreensão.
+            </div>
+            <div class="fase-m">
+                <strong>3️⃣ Exploração / Busca de Soluções</strong> — "Como eu faço isso agora?" A pessoa começa a aceitar e tenta entender o novo cenário. Papel do líder: dê suporte, treinamento, pequenas vitórias. Mostre que é possível.
+            </div>
+            <div class="fase-m">
+                <strong>4️⃣ Aceitação / Compromisso</strong> — "Agora faz parte de nós." A pessoa não quer mais voltar ao antigo. O novo é o novo normal. Papel do líder: celebre, reconheça, consolide os novos hábitos.
+            </div>
+        </div>
+        
+        <p style="margin-top:1rem; font-style:italic;">💡 Não tente pular fases. Quem pula a fase da resistência volta a ela mais tarde, com mais força. Respeite o tempo de cada pessoa.</p>
+    </div>
+
+    <!-- CONTEÚDO 4 -->
+    <div class="secao-conteudo">
+        <h3>4. Como Implementar Mudanças com Sucesso</h3>
+        
+        <p>Mudar sem preparação gera caos e frustração. Use este modelo prático para conduzir transformações de forma mais eficaz:</p>
+        
+        <div class="passos-mudanca">
+            <h4>🚀 Os 8 Passos da Mudança (Kotter)</h4>
+            <ol style="line-height:1.8;">
+                <li><strong>1. Crie um senso de urgência:</strong> Explique claramente por que mudar é necessário agora. O que acontece se não mudarmos? O que ganhamos se mudarmos?</li>
+                <li><strong>2. Forme uma coligação:</strong> Não faça tudo sozinho. Conquiste primeiro as pessoas influentes e abertas. Elas ajudarão a convencer as outras.</li>
+                <li><strong>3. Defina uma visão clara:</strong> Como será o futuro depois da mudança? As pessoas precisam ver o destino para quererem caminhar junto.</li>
+                <li><strong>4. Comunique a visão:</strong> Repita, repita e repita. Use diferentes canais. Responda dúvidas. Mostre que todos fazem parte dessa história.</li>
+                <li><strong>5. Remova obstáculos:</strong> Identifique o que está atrapalhando e elimine barreiras. Sistemas, processos ou medos que bloqueiam o progresso.</li>
+                <li><strong>6. Garanta vitórias rápidas:</strong> Crie pequenos sucessos logo no início. Resultados visíveis geram confiança e motivação. Celebre cada passo!</li>
+                <li><strong>7. Consolide avanços:</strong> Use as vitórias para enfrentar desafios maiores. Não baixe a guarda — mudança verdadeira leva tempo.</li>
+                <li><strong>8. Incorpore a mudança na cultura:</strong> Torne o novo padrão. Recompense quem adota. Atualize regras, hábitos e formas de reconhecimento.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO 5 -->
+    <div class="secao-conteudo">
+        <h3>5. Desenvolvendo Resiliência para Liderar a Mudança</h3>
+        
+        <p>Liderar mudanças exige de você, o líder, uma habilidade especial: a resiliência. É a capacidade de se recuperar de dificuldades, adaptar-se e seguir em frente — mesmo quando as coisas não saem como planejado.</p>
+        
+        <p><strong>Como fortalecer sua resiliência:</strong></p>
+        <ul style="line-height:1.8;">
+            <li>✅ Veja os desafios como aprendizado, não como fracasso</li>
+            <li>✅ Mantenha o propósito em mente — lembre-se sempre de <em>por quê</em> está fazendo isso</li>
+            <li>✅ Cuide de si mesmo — você não conseguirá liderar ninguém se estiver esgotado</li>
+            <li>✅ Construa sua rede de apoio — não carregue tudo sozinho</li>
+            <li>✅ Seja flexível nos caminhos, mas firme nos valores e na visão</li>
+            <li>✅ Celebre — mesmo pequenas conquistas renovam as energias</li>
+        </ul>
+    </div>
+
+    <!-- EXERCÍCIO PRÁTICO -->
+    <div class="caixa-reflexao">
+        <h4>✏️ Exercício: Uma Mudança que Precisa Acontecer</h4>
+        <p>Pense em uma mudança que você gostaria de implementar em sua equipe ou organização. Responda:</p>
+        
+        <p><strong>1. Por que essa mudança é necessária? O que acontece se não fizermos nada?</strong><br>
+        ________________________________________________________</p>
+        
+        <p><strong>2. Como será o cenário desejado depois que a mudança estiver concluída?</strong><br>
+        ________________________________________________________</p>
+        
+        <p><strong>3. Quem vai resistir e quais podem ser seus motivos?</strong><br>
+        ________________________________________________________</p>
+        
+        <p><strong>4. Qual será minha primeira vitória rápida para mostrar que está funcionando?</strong><br>
+        ________________________________________________________</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="area-quiz" id="areaQuiz">
+        <h3>📝 Atividade de Verificação de Aprendizado</h3>
+        <p style="color:#64748b; font-size:0.9rem;">Responda as questões abaixo:</p>
+        <hr style="margin:1rem 0; border:none; border-top:1px solid #e5e7eb;">
+
+        <div class="pergunta-quiz" data-num="1">
+            <h4>1. A resistência à mudança é:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Sempre um problema de pessoas negativas e sem compromisso</div>
+                <div class="opcao-quiz" data-correta="true">Uma reação natural e humana — deve ser compreendida, não combatida</div>
+                <div class="opcao-quiz" data-correta="false">Algo que se resolve com ordens e cobrança</div>
+                <div class="opcao-quiz" data-correta="false">Um sinal de que a mudança é má ideia</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> A resistência é proteção, não oposição. Compreender a preocupação por trás da resistência é o primeiro passo para transformá-la em apoio.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="2">
+            <h4>2. Qual é a sequência correta das fases da mudança?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Resistência → Negação → Aceitação → Exploração</div>
+                <div class="opcao-quiz" data-correta="true">Negação → Resistência → Exploração → Aceitação</div>
+                <div class="opcao-quiz" data-correta="false">Aceitação → Resistência → Negação → Exploração</div>
+                <div class="opcao-quiz" data-correta="false">Entusiasmo → Aceitação → Resistência → Desistência</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Primeiro não acreditamos, depois nos opomos, depois tentamos entender, e finalmente abraçamos. Respeite esse ritmo.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="3">
+            <h4>3. Por que criar "vitórias rápidas" durante uma mudança?</h4>
+            <div class="opcoes">
+                <div class="opcoes">
+                    <div class="opcao-quiz" data-correta="false">Para terminar a mudança o mais rápido possível</div>
+                    <div class="opcao-quiz" data-correta="true">Para gerar confiança, mostrar que é possível e manter a motivação enquanto a mudança avança</div>
+                    <div class="opcao-quiz" data-correta="false">Para impressionar a direção e conseguir uma promo
+                    <div class="opcao-quiz" data-correta="false">Para que não seja necessário fazer mais nenhum esforço depois</div>
+                </div>
+                <div class="feedback"><strong>✅ Correto!</strong> Vitórias rápidas provam que o caminho funciona. Cada pequeno sucesso fortalece a confiança e reduz a ansiedade em relação ao novo.</div>
+            </div>
+
+            <div class="pergunta-quiz" data-num="4">
+                <h4>4. Quando alguém resiste à mudança, o líder deve:</h4>
+                <div class="opcoes">
+                    <div class="opcao-quiz" data-correta="false">Substituir a pessoa imediatamente por alguém mais colaborativo</div>
+                    <div class="opcao-quiz" data-correta="false">Ignorar a resistência e seguir em frente — com o tempo passa</div>
+                    <div class="opcao-quiz" data-correta="true">Ouvir, compreender os receios e envolver a pessoa no processo</div>
+                    <div class="opcao-quiz" data-correta="false">Convencer com argumentos lógicos apenas — emoções não importam aqui</div>
+                </div>
+                <div class="feedback"><strong>✅ Correto!</strong> A resistência quase sempre esconde um medo ou uma preocupação. Quando você ouve e envolve, transforma oposição em participação.</div>
+            </div>
+
+            <div class="pergunta-quiz" data-num="5">
+                <h4>5. Resiliência para o líder significa:</h4>
+                <div class="opcoes">
+                    <div class="opcao-quiz" data-correta="false">Nunca se sentir frustrado ou cansado</div>
+                    <div class="opcao-quiz" data-correta="false">Fazer tudo sozinho para garantir que dê certo</div>
+                    <div class="opcao-quiz" data-correta="true">Adaptar-se, aprender com os erros e seguir em frente apesar dos obstáculos</div>
+                    <div class="opcao-quiz" data-correta="false">Mudar de ideia sempre que algo der errado</div>
+                </div>
+                <div class="feedback"><strong>✅ Correto!</strong> Resiliência não é não sentir — é não parar. Cair, levantar, ajustar o passo e seguir em frente. Essa é a força de um líder verdadeiro.</div>
+            </div>
+
+            <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 7</button>
+            
+            <div class="concluido-mensagem" id="mensagemConcluido">
+                <h3>🎉 Parabéns!</h3>
+                <p>Você concluiu o <strong>Módulo 7</strong> com sucesso!</p>
+                <p style="color:#b45309; font-size:0.95rem;">Lembre-se: as mudanças não acontecem porque um líder decide — acontecem porque um grupo de pessoas acredita, confia e caminha junto. Sua maior força não está em impor a mudança, mas em inspirá-la.</p>
+                <br>
+                <a href="modulo8.html" class="botao botao-principal">Ir para Módulo 8 →</a>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="navegacao-modulos">
+            <a href="modulo6.html" class="botao">← Módulo 6</a>
+            <a href="../index.html" class="botao">📚 Início do Curso</a>
+            <a href="modulo8.html" class="botao botao-principal">Módulo 8 →</a>
+        </div>
+    </div>
+
+    <script>
+    let acertos = 0;
+    let respondidas = 0;
+    const totalPerguntas = 5;
+
+    document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+        opcao.addEventListener('click', function() {
+            const pergunta = this.closest('.pergunta-quiz');
+            const feedback = pergunta.querySelector('.feedback');
+            
+            if (pergunta.classList.contains('respondida')) return;
+            pergunta.classList.add('respondida');
+            respondidas++;
+            
+            if (this.dataset.correta === 'true') {
+                this.classList.add('opcao-correta');
+                acertos++;
+            } else {
+                this.classList.add('opcao-errada');
+                pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
+            }
+            
+            feedback.style.display = 'block';
+            
+            if (respondidas === totalPerguntas) {
+                document.querySelector('.botao-concluir').style.display = 'block';
+            }
+        });
+    });
+
+    function concluirModulo() {
+        document.getElementById('areaQuiz').style.display = 'none';
+        document.getElementById('mensagemConcluido').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    </script>
+
+</body>
+</html>
 
