@@ -1,35 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parabéns! — Curso Executivo EU⁺</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body { background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%); min-height: 100vh; }
-        .pagina-concluido { max-width: 650px; margin: 0 auto; padding: 3rem 1.5rem; text-align: center; }
-        .icone-sucesso { font-size: 4.5rem; margin-bottom: 1rem; }
-        h1 { color: #16a34a; font-size: 2rem; margin-bottom: 0.5rem; }
-        .subtitulo { font-size: 1.15rem; color: #475569; margin-bottom: 2rem; }
-        .caixa-mensagem { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 2rem; border-top: 4px solid #ffd700; }
-        .mensagem-eumais { font-size: 1rem; line-height: 1.8; color: #334155; font-style: italic; }
-        .assinatura { margin-top: 1.5rem; text-align: right; color: #64748b; }
-        .caixa-pix { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
-        .caixa-pix h3 { color: #92400e; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.8rem; }
-        .dados-pix { font-family: 'Courier New', monospace; background: white; padding: 1rem; border-radius: 6px; margin: 0.8rem 0; font-size: 0.95rem; color: #1e293b; }
-        .botao-copiar { background: #f59e0b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; margin-top: 0.5rem; }
-        .botao-copiar:hover { background: #d97706; }
-        .confirmado { color: #16a34a; margin-top: 0.5rem; display: none; }
-        .divisoria { height: 1px; background: #e2e8f0; margin: 2rem 0; }
-        .botao-certificado { background: linear-gradient(135deg, #d4af37, #f4d03f); color: #1e293b; font-weight: bold; padding: 1rem 2rem; font-size: 1.1rem; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3); }
-        .botao-certificado:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4); }
-        .aviso-contribuicao { font-size: 0.9rem; color: #64748b; margin-top: 0.5rem; }
-    </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Parabéns pelo percurso | Curso EU+</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="backend-config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-<div class="pagina-concluido">
-    <div class="icone-sucesso">🎉</div>
-    
-    <h1>Parabéns! Você Concluiu o Curso!</h1>
-    <p class="subtitulo">Foi uma jornada de aprendizado e crescimento com a <strong>EU⁺</strong></p
+<body class="pagina-ferramenta">
+  <header class="topbar"><a class="marca" href="index.html"><span class="marca-simbolo">EU<span>+</span></span><span class="marca-divisor"></span><span class="marca-texto">ESCOLA DE<br>LIDERANÇA</span></a><a class="texto-link" href="index.html">← Página inicial</a></header>
+  <main class="pagina-conteudo">
+    <section class="painel-introducao painel-parabens">
+      <span class="icone-parabens" aria-hidden="true">✓</span><p class="sobretitulo">FIM DOS OITO MÓDULOS</p>
+      <h1>Parabéns por concluir esta etapa.</h1>
+      <p>Você percorreu os oito módulos do Curso Executivo de Liderança. O próximo passo é levar uma ideia para a prática e concluir as duas autoavaliações se quiser emitir o certificado local.</p>
+      <div class="grade-acoes-proximo"><a class="botao botao-principal" href="index.html#avaliacoes">Fazer as autoavaliações →</a><a class="botao botao-secundario" href="index.html#materiais">Abrir plano de ação</a></div>
+      <p id="statusCertificado" class="status-pendente" role="status">Seu progresso está salvo neste navegador.</p>
+      <a class="texto-link" href="certificado.html">Ver requisitos do certificado →</a>
+    </section>
+    <section class="secao-proximo-passo"><h2>Leve o aprendizado para a rotina</h2><p>Escolha uma ação pequena, combine como observar o resultado e retorne ao seu plano depois de uma semana. Liderança se desenvolve em situações reais, com reflexão e prática contínuas.</p></section>
+  </main>
+  <footer class="rodape-site rodape-compacto"><p>“Você é o EU, nós somos o + que soma com você.”</p><a href="referencias.html">Fontes e notas de uso</a></footer>
+</body>
+</html>
