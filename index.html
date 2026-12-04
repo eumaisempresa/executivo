@@ -3,158 +3,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curso Executivo Interativo</title>
+    <title>Curso Executivo Completo — EU⁺</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>🎓 Curso Executivo Interativo</h1>
-    <p>Liderança, Estratégia e Gestão para Resultados</p>
+<header class="cabecalho-principal">
+    <div class="logo-marca">
+        <h1 class="titulo-curso">Curso Executivo Completo — <span class="marca-mais">EU⁺</span></h1>
+        <p class="slogan-curso">"Você é o EU, nós somos o + que soma com você"</p>
+    </div>
 </header>
 
 <nav>
     <ul>
         <li><a data-secao="inicio" class="nav-link ativo">Início</a></li>
-        <li><a data-secao="modulo1" class="nav-link">Módulo 1</a></li>
-        <li><a data-secao="modulo2" class="nav-link">Módulo 2</a></li>
-        <li><a data-secao="modulo3" class="nav-link">Módulo 3</a></li>
-        <li><a data-secao="avaliacao" class="nav-link">Avaliação</a></li>
-        <li><a data-secao="recursos" class="nav-link">Recursos</a></li>
+        <li><a data-secao="modulos" class="nav-link">Módulos</a></li>
+        <li><a data-secao="avaliacoes" class="nav-link">Autoavaliações</a></li>
+        <li><a data-secao="materiais" class="nav-link">Materiais</a></li>
+        <li><a data-secao="certificado" class="nav-link">Certificado</a></li>
+        <li><a href="https://institucional.eumaisempresa.com.br" target="_blank">Conheça o EU⁺</a></li>
     </ul>
 </nav>
 
 <main>
     <!-- INÍCIO -->
     <section id="inicio" class="secao visivel">
-        <div class="card">
-            <h2>Bem-vindo ao Curso! 👋</h2>
-            <p>Este curso foi desenvolvido para executivos que buscam aprimorar suas habilidades de liderança, pensamento estratégico e gestão de pessoas e processos.</p>
+        <div class="card destaque">
+            <h2>🎓 Bem-vindo ao Curso Executivo Completo</h2>
+            <p>Desenvolvido pela <strong>EU⁺</strong>, este curso leva você <strong>do básico ao avançado</strong> em Liderança, Estratégia e Gestão de Resultados.</p>
             
-            <h3>📊 Seu Progresso</h3>
-            <div class="progresso"><div class="progresso-barra" id="barraProgresso"></div></div>
-            <p id="textoProgresso">0% concluído</p>
+            <div class="caixa-destaque">
+                <h3>📚 Sobre o Curso</h3>
+                <p>Um percurso estruturado em <strong>6 módulos</strong>, com exercícios práticos, autoavaliações, análise de perfil comportamental e ferramentas aplicáveis ao dia a dia profissional.</p>
+            </div>
 
-            <h3>🎯 Objetivos do Curso</h3>
+            <div class="grade-curso">
+                <div class="card-nivel basico">
+                    <h4>🟢 Nível Básico</h4>
+                    <p>Fundamentos da Liderança<br>Autoconhecimento e Inteligência Emocional</p>
+                </div>
+                <div class="card-nivel intermediario">
+                    <h4>🟡 Nível Intermediário</h4>
+                    <p>Estilos de Liderança e Gestão de Equipes<br>Pensamento Estratégico</p>
+                </div>
+                <div class="card-nivel avancado">
+                    <h4>🔴 Nível Avançado</h4>
+                    <p>Gestão de Pessoas e Cultura<br>Tomada de Decisão e Resultados</p>
+                </div>
+            </div>
+
+            <button class="botao botao-principal" onclick="mostrarSecao('modulos')">📂 Ver Todos os Módulos</button>
+            <button class="botao" onclick="mostrarSecao('avaliacoes')">📊 Fazer Autoavaliação</button>
+        </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section id="modulos" class="secao">
+        <h2>📂 Módulos do Curso</h2>
+        
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-basico">Básico</span>
+            <h3>Módulo 1 — Fundamentos da Liderança e Gestão</h3>
+            <p>Compreenda a diferença entre liderar e gerir, os 5 níveis de liderança e as características de um líder eficaz.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo1.html'">Acessar →</button>
+        </div>
+
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-basico">Básico</span>
+            <h3>Módulo 2 — Autoconhecimento e Inteligência Emocional</h3>
+            <p>Desenvolva os 5 pilares da Inteligência Emocional: autopercepção, autogestão, automotivação, empatia e habilidades sociais.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo2.html'">Acessar →</button>
+        </div>
+
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-intermediario">Intermediário</span>
+            <h3>Módulo 3 — Estilos de Liderança e Gestão de Equipes</h3>
+            <p>Conheça os 6 estilos de liderança, quando aplicar cada um e como formar equipes de alta performance.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo3.html'">Acessar →</button>
+        </div>
+
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-intermediario">Intermediário</span>
+            <h3>Módulo 4 — Pensamento Estratégico e Visão de Negócio</h3>
+            <p>Aprenda a aplicar a Análise SWOT, definir Missão, Visão, Valores e construir metas SMART.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo4.html'">Acessar →</button>
+        </div>
+
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-avancado">Avançado</span>
+            <h3>Módulo 5 — Gestão de Pessoas, Desempenho e Cultura</h3>
+            <p>Desenvolva talentos, gerencie desempenho, motive equipes e construa uma cultura organizacional forte.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo5.html'">Acessar →</button>
+        </div>
+
+        <div class="card modulo-card">
+            <span class="etiqueta nivel-avancado">Avançado</span>
+            <h3>Módulo 6 — Tomada de Decisão e Gestão de Resultados</h3>
+            <p>Decida com segurança, use indicadores (KPIs) e transforme planejamento em resultados concretos.</p>
+            <button class="botao botao-pequeno" onclick="window.location.href='modulos/modulo6.html'">Acessar →</button>
+        </div>
+
+        <br>
+        <button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar ao Início</button>
+    </section>
+
+    <!-- AUTOAVALIAÇÕES -->
+    <section id="avaliacoes" class="secao">
+        <h2>📊 Autoavaliações</h2>
+        
+        <div class="card destaque">
+            <h3>🔍 Conheça seu Perfil Comportamental</h3>
+            <p>Compreender a si mesmo é o primeiro passo para liderar outras pessoas. Descubra seu perfil predominante através do Teste DISC.</p>
             <ul class="lista-conteudo">
-                <li>Compreender os fundamentos da liderança eficaz</li>
-                <li>Desenvolver pensamento estratégico e visão de longo prazo</li>
-                <li>Gerir equipes com motivação e alta performance</li>
-                <li>Tomar decisões baseadas em dados e cenários</li>
-                <li>Elaborar planos de ação e implementar mudanças</li>
+                <li>🟡 <strong>Dominante:</strong> Foco em resultados e desafios</li>
+                <li>🔵 <strong>Influente:</strong> Foco em pessoas e comunicação</li>
+                <li>🟢 <strong>Estabilidade:</strong> Foco em harmonia e cooperação</li>
+                <li>🔴 <strong>Conformidade:</strong> Foco em precisão e qualidade</li>
+            </ul>
+            <button class="botao botao-principal" onclick="window.location.href='avaliacoes/perfil.html'">📝 Fazer Teste DISC →</button>
+        </div>
+
+        <div class="card destaque">
+            <h3>🩺 Diagnóstico de Competências de Liderança</h3>
+            <p>Avalie seu nível atual em 5 áreas fundamentais e receba um plano de desenvolvimento personalizado.</p>
+            <button class="botao" onclick="window.location.href='avaliacoes/diagnostico.html'">📋 Fazer Diagnóstico →</button>
+        </div>
+
+        <br>
+        <button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar ao Início</button>
+    </section>
+
+    <!-- MATERIAIS PARA DOWNLOAD -->
+    <section id="materiais" class="secao">
+        <h2>📁 Materiais de Apoio — Download</h2>
+        
+        <div class="card">
+            <p>Aqui você encontrará materiais complementares para aprofundar seus estudos. Clique para baixar:</p>
+            
+            <ul class="lista-materiais">
+                <li>
+                    📘 <strong>Manual da Análise SWOT — Modelo Preenchível</strong><br>
+                    <em>Link para download: <span class="link-placeholder">[COLOQUE AQUI O LINK DO GOOGLE DRIVE]</span></em><br>
+                    <a href="#" class="botao botao-pequeno" onclick="alert('⚠️ Atualize o link no código com seu endereço do Google Drive.'); return false;">⬇️ Baixar</a>
+                </li>
+                <li>
+                    📗 <strong>Guia Prático de Metas SMART</strong><br>
+                    <em>Link para download: <span class="link-placeholder">[COLOQUE AQUI O LINK DO GOOGLE DRIVE]</span></em><br>
+                    <a href="#" class="botao botao-pequeno" onclick="alert('⚠️ Atualize o link no código com seu endereço do Google Drive.'); return false;">⬇️ Baixar</a>
+                </li>
+                <li>
+                    📙 <strong>Modelos de Feedback e Avaliação de Desempenho</strong><br>
+                    <em>Link para download: <span class="link-placeholder">[COLOQUE AQUI O LINK DO GOOGLE DRIVE]</span></em><br>
+                    <a href="#" class="botao botao-pequeno" onclick="alert('⚠️ Atualize o link no código com seu endereço do Google Drive.'); return false;">⬇️ Baixar</a>
+                </li>
+                <li>
+                    📕 <strong>Glossário de Termos de Gestão e Liderança</strong><br>
+                    <em>Link para download: <span class="link-placeholder">[COLOQUE AQUI O LINK DO GOOGLE DRIVE]</span></em><br>
+                    <a href="#" class="botao botao-pequeno" onclick="alert('⚠️ Atualize o link no código com seu endereço do Google Drive.'); return false;">⬇️ Baixar</a>
+                </li>
+                <li>
+                    📓 <strong>Material Completo do Curso — Apostila</strong><br>
+                    <em>Link para download: <span class="link-placeholder">[COLOQUE AQUI O LINK DO GOOGLE DRIVE]</span></em><br>
+                    <a href="#" class="botao botao-pequeno" onclick="alert('⚠️ Atualize o link no código com seu endereço do Google Drive.'); return false;">⬇️ Baixar</a>
+                </li>
             </ul>
 
-            <button class="botao" onclick="mostrarSecao('modulo1'); marcarProgresso(10)">🚀 Começar Agora</button>
+            <div class="resumo" style="margin-top:2rem;">
+                <strong>📌 Como atualizar os links:</strong>
+                <ol style="margin-left:1.5rem; margin-top:0.5rem;">
+                    <li>Faça upload do arquivo no Google Drive</li>
+                    <li>Clique com botão direito → "Compartilhar"</li>
+                    <li>Altere para: <strong>"Qualquer pessoa com o link"</strong></li>
+                    <li>Copie o link e substitua o texto no código</li>
+                </ol>
+            </div>
         </div>
+
+        <br>
+        <button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar ao Início</button>
     </section>
 
-    <!-- MÓDULO 1 -->
-    <section id="modulo1" class="secao">
-        <div class="modulo">
-            <h2>Módulo 1 — Liderança e Gestão de Pessoas</h2>
-            <div class="card">
-                <h3>📖 Conteúdo</h3>
-                <p><strong>1.1 Conceitos de Liderança</strong><br>
-                Liderança não é apenas ocupar um cargo, mas influenciar pessoas a alcançar objetivos comuns. Diferente da gestão (que cuida de processos), a liderança foca em pessoas e relacionamentos.</p>
-                
-                <p><strong>1.2 Estilos de Liderança</strong></p>
-                <ul class="lista-conteudo">
-                    <li><strong>Autoritário:</strong> Decide sozinho — útil em crises</li>
-                    <li><strong>Democrático:</strong> Ouve a equipe, decide em conjunto — gera engajamento</li>
-                    <li><strong>Coach:</strong> Foca no desenvolvimento das pessoas</li>
-                    <li><strong>Servidoral:</strong> Líder apoia a equipe — cria confiança</li>
-                </ul>
-                <div class="resumo">💡 <strong>Chave:</strong> Não existe um estilo "perfeito". O líder eficaz adapta-se à situação.</div>
-                <button class="botao" onclick="mostrarQuiz('quiz1')">📝 Testar Conhecimento</button>
-            </div>
-
-            <div class="card" id="quiz1" style="display:none;">
-                <h3>Quiz — Módulo 1</h3>
-                <p><strong>Pergunta 1:</strong> Qual a diferença entre liderança e gestão?</p>
-                <div class="quiz-opcao" onclick="resposta(this, false)">A) São a mesma coisa</div>
-                <div class="quiz-opcao" onclick="resposta(this, true)">B) Liderança foca em pessoas; gestão em processos</div>
-                <div class="quiz-opcao" onclick="resposta(this, false)">C) Gestão é mais importante</div>
-                <div class="quiz-opcao" onclick="resposta(this, false)">D) Liderança é só para chefes</div>
-                <div class="resposta" id="quiz1-acerto">✅ Correto!</div>
-                <div class="resposta" id="quiz1-erro">❌ Errado. Tente novamente!</div>
-                <br>
-                <button class="botao sucesso" onclick="marcarProgresso(30); document.getElementById('quiz1').style.display='none';">✅ Concluído</button>
-            </div>
-
-            <br>
-            <button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar</button>
-            <button class="botao" onclick="mostrarSecao('modulo2')">Próximo Módulo →</button>
-        </div>
-    </section>
-
-    <!-- MÓDULO 2 -->
-    <section id="modulo2" class="secao">
-        <div class="modulo">
-            <h2>Módulo 2 — Pensamento Estratégico</h2>
-            <div class="card">
-                <h3>📖 Conteúdo</h3>
-                <p><strong>2.1 O que é Estratégia?</strong><br>
-                É definir onde quer chegar e qual o melhor caminho.</p>
-                <p><strong>2.2 Análise SWOT</strong></p>
-                <ul class="lista-conteudo">
-                    <li><strong>Forças:</strong> Internas e positivas</li>
-                    <li><strong>Fraquezas:</strong> Internas e negativas</li>
-                    <li><strong>Oportunidades:</strong> Externas e positivas</li>
-                    <li><strong>Ameaças:</strong> Externas e negativas</li>
-                </ul>
-                <div class="resumo">💡 Use suas Forças para aproveitar Oportunidades.</div>
-            </div>
-            <br>
-            <button class="botao alerta" onclick="mostrarSecao('modulo1')">← Anterior</button>
-            <button class="botao" onclick="mostrarSecao('modulo3')">Próximo Módulo →</button>
-        </div>
-    </section>
-
-    <!-- MÓDULO 3 -->
-    <section id="modulo3" class="secao">
-        <div class="modulo">
-            <h2>Módulo 3 — Decisões e Resultados</h2>
-            <div class="card">
-                <h3>📖 Conteúdo</h3>
-                <p><strong>Metas SMART:</strong></p>
-                <ul class="lista-conteudo">
-                    <li><strong>S</strong>pecífica — Clara</li>
-                    <li><strong>M</strong>ensurável — Medível</li>
-                    <li><strong>A</strong>tingível — Realista</li>
-                    <li><strong>R</strong>elevante — Importante</li>
-                    <li><strong>T</strong>emporal — Com prazo</li>
+    <!-- CERTIFICADO — BLOQUEADO ATÉ CONCLUIR -->
+    <section id="certificado" class="secao">
+        <h2>🏆 Certificado de Conclusão</h2>
+        
+        <div class="card destaque" style="text-align:center; max-width:600px; margin:0 auto; padding:2.5rem;">
+            <div style="font-size:3.5rem; margin-bottom:1rem;">🔒</div>
+            <h3>Certificado Bloqueado</h3>
+            <p>Para liberar seu certificado, conclua todos os módulos e finalize sua avaliação.</p>
+            
+            <div class="resumo" style="margin:1.5rem 0; text-align:left;">
+                <strong>📋 Para concluir o curso você precisa:</strong>
+                <ul style="margin:1rem 0 1rem 2rem;">
+                    <li>⬜ Módulo 1 — Fundamentos da Liderança</li>
+                    <li>⬜ Módulo 2 — Autoconhecimento e Inteligência Emocional</li>
+                    <li>⬜ Módulo 3 — Estilos de Liderança e Gestão de Equipes</li>
+                    <li>⬜ Módulo 4 — Pensamento Estratégico e Visão de Negócio</li>
+                    <li>⬜ Módulo 5 — Gestão de Pessoas, Desempenho e Cultura</li>
+                    <li>⬜ Módulo 6 — Tomada de Decisão e Gestão de Resultados</li>
+                    <li>⬜ Autoavaliação de Perfil DISC</li>
+                    <li>⬜ Diagnóstico de Competências de Liderança</li>
                 </ul>
             </div>
-            <br>
-            <button class="botao alerta" onclick="mostrarSecao('modulo2')">← Anterior</button>
-            <button class="botao" onclick="marcarProgresso(100); mostrarSecao('concluido')">Concluir Curso →</button>
+
+            <button class="botao botao-principal" onclick="mostrarSecao('modulos')">📂 Continuar Estudando</button>
         </div>
-    </section>
 
-    <!-- CONCLUÍDO -->
-    <section id="concluido" class="secao">
-        <div class="card" style="text-align:center; padding:3rem;">
-            <h2>🎉 Parabéns!</h2>
-            <p style="font-size:1.2rem; margin:1rem 0;">Você concluiu o Curso Executivo!</p>
-            <p>Continue aplicando esses conceitos na sua jornada profissional.</p>
-            <button class="botao" onclick="mostrarSecao('inicio')">🏠 Voltar ao Início</button>
-        </div>
-    </section>
-
-    <!-- AVALIAÇÃO E RECURSOS (simplificados) -->
-    <section id="avaliacao" class="secao">
-        <div class="card"><h2>📋 Avaliação Final</h2><p>Em construção...</p>
-        <br><button class="botao alerta" onclick="mostrarSecao('modulo3')">← Voltar</button></div>
-    </section>
-
-    <section id="recursos" class="secao">
-        <div class="card"><h2>📑 Recursos</h2><p>Material de apoio em breve!</p>
-        <br><button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar</button></div>
+        <br>
+        <button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar ao Início</button>
     </section>
 </main>
 
 <footer>
-    <p>© 2026 Curso Executivo Interativo — Todos os direitos reservados</p>
+    <p><strong>EU⁺</strong> — "Você é o EU, nós somos o + que soma com você"</p>
+    <p style="font-size:0.85rem; margin-top:0.5rem;">Conheça mais em: <a href="https://institucional.eumaisempresa.com.br" target="_blank" style="color:#93c5fd;">institucional.eumaisempresa.com.br</a></p>
+    <p style="font-size:0.75rem; margin-top:1rem; opacity:0.7;">© 2026 — Todos os direitos reservados</p>
 </footer>
 
 <script src="script.js"></script>
