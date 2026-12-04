@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 — Estilos de Liderança | EU⁺</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+        .cabecalho-modulo { border-bottom: 2px solid #dbeafe; padding-bottom: 1.2rem; margin-bottom: 2rem; }
+        .etiqueta-nivel { display: inline-block; background: #eff6ff; color: #1e40af; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .objetivo { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
+        .secao-conteudo { margin-bottom: 2.5rem; }
+        .secao-conteudo h3 { color: #1e40af; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .estilo-card { border-radius: 10px; padding: 1.3rem; margin-bottom: 1.2rem; }
+        .autoritario { background: #fee2e2; border-left: 4px solid #ef4444; }
+        .democratico { background: #dbeafe; border-left: 4px solid #3b82f6; }
+        .liberal { background: #f0fdf4; border-left: 4px solid #10b981; }
+        .visionario { background: #fef3c7; border-left: 4px solid #f59e0b; }
+        .coach { background: #ede9fe; border-left: 4px solid #8b5cf6; }
+        .afetivo { background: #fce7f3; border-left: 4px solid #ec4899; }
+        .estilo-card h4 { margin-top: 0; display: flex; align-items: center; gap: 0.5rem; }
+        .prós-contras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem; }
+        @media (max-width: 520px) { .prós-contras { grid-template-columns: 1fr; } }
+        .pros { background: #dcfce7; padding: 0.7rem; border-radius: 5px; font-size: 0.9rem; }
+        .contras { background: #fee2e2; padding: 0.7rem; border-radius: 5px; font-size: 0.9rem; }
+        .situacional { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
+        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.2rem; margin: 2rem 0; }
+        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
+        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
+        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
+        .opcao-quiz:hover { background: #f3f4f6; }
+        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
+        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .botao-concluir { background: linear-gradient(135deg, #1e40af, #1e3a8a); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
+        .botao-concluir:hover { transform: translateY(-1px); }
+        .concluido-mensagem { display: none; background: #eff6ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
+        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="pagina-modulo">
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-modulo">
+        <span class="etiqueta-nivel">🟡 Nível Intermediário</span>
+        <h1>Módulo 3 — Estilos de Liderança</h1>
+        <p style="color:#64748b; margin-top:0.5rem;"><strong>Tempo estimado:</strong> 2 horas • <strong>Última atualização:</strong> Dezembro/2026</p>
+    </div>
+
+    <!-- OBJETIVO -->
+    <div class="objetivo">
+        <h4>🎯 Objetivos de Aprendizado</h4>
+        <p>Ao concluir este módulo, você será capaz de:</p>
+        <ul style="margin:0.5rem 0 0 1.5rem;">
+            <li>✅ Conhecer os principais estilos de liderança</li>
+            <li>✅ Identificar vantagens e limitações de cada estilo</li>
+            <li>✅ Compreender que nenhum estilo é "perfeito"</li>
+            <li>✅ Escolher o estilo mais adequado conforme a situação</li>
+            <li>✅ Desenvolver flexibilidade para adaptar sua liderança</li>
+        </ul>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <div class="secao-conteudo">
+        <h3>1. Não existe um único jeito de liderar</h3>
+        
+        <p>Cada pessoa tem uma forma natural de se relacionar e conduzir grupos. Por isso, existem diferentes estilos de liderança — cada um com suas forças e seus limites.</p>
+        
+        <p>O segredo não é encontrar "o melhor estilo", mas sim entender <strong>quando usar cada um deles</strong>. Um líder eficaz é flexível: adapta sua abordagem conforme a equipe, o momento e os objetivos.</p>
+    </div>
+
+    <!-- ESTILOS PRINCIPAIS -->
+    <div class="secao-conteudo">
+        <h3>2. Os Seis Principais Estilos</h3>
+
+        <!-- ESTILO AUTORITÁRIO -->
+        <div class="estilo-card autoritario">
+            <h4>🔴 Autoritário (Comando)</h4>
+            <p><strong>Como age:</strong> Decide sozinho(a), manda e espera que as pessoas obedeçam sem questionar. "Faça o que eu digo."</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Rápido em emergências; clareza total em situações de crise
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Desmotiva, não desenvolve a equipe, cria dependência
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Em situações de crise ou quando precisamos de mudança rápida e urgente. Evite usar no dia a dia!</em></p>
+        </div>
+
+        <!-- ESTILO DEMOCRÁTICO -->
+        <div class="estilo-card democratico">
+            <h4>🔵 Democrático (Participativo)</h4>
+            <p><strong>Como age:</strong> Ouve a equipe, convida para participar das decisões. "O que vocês acham?"</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Aumenta engajamento, desenvolve a equipe, aproveita diferentes ideias
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Demora mais para decidir; pode gerar indecisão
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Quando a equipe tem experiência e tempo para contribuir. Para decisões que afetam todos.</em></p>
+        </div>
+
+        <!-- ESTILO LIBERAL -->
+        <div class="estilo-card liberal">
+            <h4>🟢 Liberal (Laissez-Faire)</h4>
+            <p><strong>Como age:</strong> Dá total liberdade, deixa a equipe resolver por conta própria. "Faça como preferir."</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Autonomia total; excelente para equipes experientes e autônomas
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Falta de direção para quem está começando; sensação de abandono
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Com profissionais experientes que sabem o que fazem. Evite com iniciantes!</em></p>
+        </div>
+
+        <!-- ESTILO VISIONÁRIO -->
+        <div class="estilo-card visionario">
+            <h4>🟡 Visionário</h4>
+            <p><strong>Como age:</strong> Mostra o futuro, inspira e convida a todos a caminharem juntos. "Vamos lá, eu mostro o caminho."</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Inspira, une o grupo, dá sentido ao trabalho; excelente em tempos de mudança
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Pode parecer distante da realidade prática; precisa de alguém que cuide dos detalhes
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Quando é preciso mudança ou quando a equipe precisa de uma direção clara e inspiradora.</em></p>
+        </div>
+
+        <!-- ESTILO ORIENTADOR/COACH -->
+        <div class="estilo-card coach">
+            <h4>🟣 Orientador / Coach</h4>
+            <p><strong>Como age:</strong> Foca no desenvolvimento das pessoas. "Vamos aprender isso juntos?"</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Cresce a equipe, fortalece confiança, melhora capacidade a longo prazo
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Exige muito tempo e paciência; não funciona em situações de urgência
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Quando queremos desenvolver habilidades e preparar sucessores. É um estilo que vale a pena cultivar sempre que possível.</em></p>
+        </div>
+
+        <!-- ESTILO AFETIVO -->
+        <div class="estilo-card afetivo">
+            <h4>🩷 Afetivo (Relacionamento)</h4>
+            <p><strong>Como age:</strong> Valoriza acima de tudo as relações e o clima harmonioso. "Pessoas primeiro."</p>
+            <div class="prós-contras">
+                <div class="pros">
+                    <strong>✅ Vantagens:</strong> Equipe unida, clima positivo, alta confiança e lealdade
+                </div>
+                <div class="contras">
+                    <strong>⚠️ Limitações:</strong> Pode evitar decisões difíceis para não desagradar; resultados podem ficar em segundo plano
+                </div>
+            </div>
+            <p style="margin-top:0.8rem; font-size:0.95rem;"><em>📌 Melhor usar: Em momentos de tensão ou quando a equipe precisa de apoio. Combine com foco em resultados!</em></p>
+        </div>
+    </div>
+
+    <!-- LIDERANÇA SITUACIONAL -->
+    <div class="secao-conteudo">
+        <h3>3. Liderança Situacional — A Melhor Abordagem</h3>
+        
+        <div class="situacional">
+            <h4 style="margin-top:0;">🔑 O princípio-chave</h4>
+            <p>A teoria da Liderança Situacional (Hersey e Blanchard) diz que <strong>o melhor estilo de liderança depende de dois fatores:</strong></p>
+            <ol style="margin-left:1.5rem; line-height:1.7;">
+                <li><strong>O nível de maturidade e experiência da pessoa ou equipe</strong></li>
+                <li><strong>A complexidade da tarefa e o contexto</strong></li>
+            </ol>
+            
+            <p style="margin-top:1rem;">Ou seja: <strong>um mesmo líder pode usar estilos diferentes</strong> — com pessoas diferentes ou em momentos diferentes. Flexibilidade é a marca de um líder maduro!</p>
+            
+            <div style="background:#eff6ff; padding:1rem; border-radius:6px; margin-top:1rem;">
+                <strong>💡 Exemplo prático:</strong><br>
+                Com um novo colaborador → Mais diretivo e orientador (precisa de instrução clara)<br>
+                Com um experiente → Mais liberal e democrático (pode contribuir e decidir sozinho)<br>
+                Em uma emergência → Mais autoritário (precisa de ação rápida)<br>
+                Em um projeto criativo → Mais democrático e visionário (precise de ideias e engajamento)
+            </div>
+        </div>
+    </div>
+
+    <!-- REFLEXÃO -->
+    <div class="caixa-reflexao">
+        <h4>🤔 Reflita:</h4>
+        <p><em>"Qual estilo eu uso com mais frequência? Será que ele é sempre o mais adequado? Em quais situações eu preciso praticar um estilo diferente?"</em></p>
+        <p style="margin-top:0.5rem;">Não tente mudar quem você é — mas amplie seu repertório. Quanto mais estilos você domina, mais eficaz será sua liderança.</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="area-quiz" id="areaQuiz">
+        <h3>📝 Atividade de Verificação de Aprendizado</h3>
+        <p style="color:#64748b; font-size:0.9rem;">Responda as questões abaixo:</p>
+        <hr style="margin:1rem 0; border:none; border-top:1px solid #e5e7eb;">
+
+        <div class="pergunta-quiz" data-num="1">
+            <h4>1. Qual a afirmação correta sobre os estilos de liderança?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Existe um estilo perfeito que funciona sempre</div>
+                <div class="opcao-quiz" data-correta="true">Cada estilo tem vantagens e limitações — o ideal é saber quando usar cada um</div>
+                <div class="opcao-quiz" data-correta="false">O estilo Democrático é sempre o melhor</div>
+                <div class="opcao-quiz" data-correta="false">Uma vez escolhido o estilo, nunca se deve mudar</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Nenhum estilo é universalmente melhor. O líder eficaz adapta sua abordagem à situação e à equipe.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="2">
+            <h4>2. Em uma situação de crise ou emergência, qual estilo costuma ser mais eficaz no momento?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Liberal — deixar a equipe resolver sozinha</div>
+                <div class="opcao-quiz" data-correta="false">Democrático — reunir todos para discutir</div>
+                <div class="opcao-quiz" data-correta="true">Autoritário — decisão rápida e clara</div>
+                <div class="opcao-quiz" data-correta="false">Afetivo — primeiro cuidar das emoções, depois agir</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Em crises, clareza e decisão rápida são essenciais. O estilo autoritário serve nesses momentos — não como rotina!</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="3">
+            <h4>3. O estilo Liberal (Laissez-Faire) funciona melhor quando:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">A equipe é nova e inexperiente</div>
+                <div class="opcao-quiz" data-correta="true">A equipe é experiente, competente e autônoma</div>
+                <div class="opcao-quiz" data-correta="false">Há urgência e pressão de tempo</div>
+                <div class="opcao-quiz" data-correta="false">Ninguém sabe o que fazer</div>
+             </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Com profissionais experientes, autonomia gera confiança e liberdade. Com iniciantes, porém, pode gerar insegurança — use com sabedoria!</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="4">
+            <h4>4. O estilo Visionário é especialmente útil quando:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Precisamos resolver um problema urgente hoje</div>
+                <div class="opcao-quiz" data-correta="false">A equipe já sabe tudo o que precisa fazer</div>
+                <div class="opcao-quiz" data-correta="true">É preciso inspirar pessoas e mostrar um caminho novo para o futuro</div>
+                <div class="opcao-quiz" data-correta="false">Queremos evitar conflitos a todo custo</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> O líder visionário inspira, mobiliza e dá direção — essencial em tempos de mudança e novos projetos.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="5">
+            <h4>5. Qual é a ideia central da Liderança Situacional?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">O líder deve usar sempre o mesmo estilo para não confundir a equipe</div>
+                <div class="opcao-quiz" data-correta="false">Quem decide o estilo é a empresa, não o líder</div>
+                <div class="opcao-quiz" data-correta="true">Não existe um estilo único — adapte-se à maturidade da equipe e à situação</div>
+                <div class="opcao-quiz" data-correta="false">Liderança é algo que se nasce sabendo</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Flexibilidade é a chave. O líder eficaz avalia a situação e escolhe a melhor abordagem para cada momento.</div>
+        </div>
+
+        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 3</button>
+        
+        <div class="concluido-mensagem" id="mensagemConcluido">
+            <h3>🎉 Parabéns!</h3>
+            <p>Você concluiu o <strong>Módulo 3</strong> com sucesso!</p>
+            <p style="color:#4b5563; font-size:0.95rem;">Lembre-se: não tente copiar um estilo que não é seu. Amplie seu repertório. Ter mais opções torna você um líder mais completo e eficaz.</p>
+            <br>
+            <a href="modulo4.html" class="botao botao-principal">Ir para Módulo 4 →</a>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <div class="navegacao-modulos">
+        <a href="modulo2.html" class="botao">← Módulo 2</a>
+        <a href="../index.html" class="botao">📚 Início do Curso</a>
+        <a href="modulo4.html" class="botao botao-principal">Módulo 4 →</a>
+    </div>
+</div>
+
+<script>
+let acertos = 0;
+let respondidas = 0;
+const totalPerguntas = 5;
+
+document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+    opcao.addEventListener('click', function() {
+        const pergunta = this.closest('.pergunta-quiz');
+        const feedback = pergunta.querySelector('.feedback');
+        
+        if (pergunta.classList.contains('respondida')) return;
+        pergunta.classList.add('respondida');
+        respondidas++;
+        
+        if (this.dataset.correta === 'true') {
+            this.classList.add('opcao-correta');
+            acertos++;
+        } else {
+            this.classList.add('opcao-errada');
+            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
+        }
+        
+        feedback.style.display = 'block';
+        
+        if (respondidas === totalPerguntas) {
+            document.querySelector('.botao-concluir').style.display = 'block';
+        }
+    });
+});
+
+function concluirModulo() {
+    document.getElementById('areaQuiz').style.display = 'none';
+    document.getElementById('mensagemConcluido').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
+          
