@@ -4,42 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Curso Executivo Interativo</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        :root { --primaria: #1e40af; --secundaria: #3b82f6; --claro: #eff6ff; --escuro: #1e293b; --sucesso: #16a34a; --alerta: #f59e0b; }
-        body { background: #f8fafc; color: var(--escuro); line-height: 1.6; }
-        header { background: linear-gradient(135deg, var(--primaria), var(--secundaria)); color: white; padding: 2rem; text-align: center; }
-        nav { background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        nav ul { display: flex; flex-wrap: wrap; list-style: none; justify-content: center; }
-        nav a { display: block; padding: 1rem 1.2rem; color: var(--escuro); text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; transition: 0.3s; cursor: pointer; }
-        nav a:hover, nav a.ativo { border-bottom-color: var(--secundaria); color: var(--primaria); }
-        main { max-width: 1000px; margin: 0 auto; padding: 2rem; }
-        .secao { display: none; animation: aparece 0.4s ease; }
-        .secao.visivel { display: block; }
-        @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        h2 { color: var(--primaria); margin-bottom: 1.2rem; border-bottom: 2px solid var(--claro); padding-bottom: 0.5rem; }
-        .card { background: white; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
-        .botao { background: var(--secundaria); color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 1rem; margin: 0.3rem; transition: 0.2s; }
-        .botao:hover { background: var(--primaria); }
-        .botao.sucesso { background: var(--sucesso); }
-        .botao.alerta { background: var(--alerta); }
-        .progresso { height: 10px; background: #e2e8f0; border-radius: 5px; margin: 1rem 0; overflow: hidden; }
-        .progresso-barra { height: 100%; background: linear-gradient(90deg, var(--secundaria), var(--primaria)); width: 0%; transition: width 0.5s ease; }
-        .quiz-opcao { display: block; padding: 0.8rem; margin: 0.5rem 0; background: var(--claro); border-radius: 6px; cursor: pointer; transition: 0.2s; }
-        .quiz-opcao:hover { background: #dbeafe; }
-        .correta { background: #bbf7d0 !important; }
-        .errada { background: #fecaca !important; }
-        .resposta { margin-top: 0.8rem; padding: 0.7rem; border-radius: 5px; display: none; }
-        .correto { background: #dcfce7; color: #166534; display: block !important; }
-        .errado { background: #fee2e2; color: #991b1b; display: block !important; }
-        .modulo { margin-bottom: 2rem; }
-        .lista-conteudo { list-style: none; padding-left: 1rem; }
-        .lista-conteudo li { margin: 0.5rem 0; padding-left: 1.5rem; position: relative; }
-        .lista-conteudo li::before { content: "▸"; color: var(--secundaria); position: absolute; left: 0; font-weight: bold; }
-        footer { text-align: center; padding: 2rem; background: var(--escuro); color: white; margin-top: 3rem; }
-        .resumo { background: var(--claro); border-left: 4px solid var(--secundaria); padding: 1rem; margin: 1rem 0; }
-        @media(max-width:700px) { main { padding: 1rem; } nav a { padding: 0.8rem 0.7rem; font-size: 0.9rem; } }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -60,7 +25,7 @@
 </nav>
 
 <main>
-    <!-- SEÇÃO INÍCIO -->
+    <!-- INÍCIO -->
     <section id="inicio" class="secao visivel">
         <div class="card">
             <h2>Bem-vindo ao Curso! 👋</h2>
@@ -87,7 +52,6 @@
     <section id="modulo1" class="secao">
         <div class="modulo">
             <h2>Módulo 1 — Liderança e Gestão de Pessoas</h2>
-            
             <div class="card">
                 <h3>📖 Conteúdo</h3>
                 <p><strong>1.1 Conceitos de Liderança</strong><br>
@@ -95,37 +59,24 @@
                 
                 <p><strong>1.2 Estilos de Liderança</strong></p>
                 <ul class="lista-conteudo">
-                    <li><strong>Autoritário:</strong> Decide sozinho — útil em crises, mas limita a criatividade</li>
+                    <li><strong>Autoritário:</strong> Decide sozinho — útil em crises</li>
                     <li><strong>Democrático:</strong> Ouve a equipe, decide em conjunto — gera engajamento</li>
-                    <li><strong>Coach:</strong> Foca no desenvolvimento das pessoas — excelente para crescimento</li>
-                    <li><strong>Servidoral:</strong> Líder apoia a equipe — cria confiança e lealdade</li>
+                    <li><strong>Coach:</strong> Foca no desenvolvimento das pessoas</li>
+                    <li><strong>Servidoral:</strong> Líder apoia a equipe — cria confiança</li>
                 </ul>
-
-                <div class="resumo">💡 <strong>Chave:</strong> Não existe um estilo "perfeito". O líder eficaz sabe adaptar seu estilo à situação e à equipe.</div>
-
+                <div class="resumo">💡 <strong>Chave:</strong> Não existe um estilo "perfeito". O líder eficaz adapta-se à situação.</div>
                 <button class="botao" onclick="mostrarQuiz('quiz1')">📝 Testar Conhecimento</button>
             </div>
 
-            <!-- Quiz 1 -->
             <div class="card" id="quiz1" style="display:none;">
                 <h3>Quiz — Módulo 1</h3>
-                <p><strong>Pergunta 1:</strong> Qual a principal diferença entre liderança e gestão?</p>
-                <div class="quiz-opcao" onclick="resposta(this, false)">A) Não há diferença, são a mesma coisa</div>
-                <div class="quiz-opcao" onclick="resposta(this, true)">B) Liderança foca em pessoas; gestão foca em processos</div>
-                <div class="quiz-opcao" onclick="resposta(this, false)">C) Gestão é mais importante que liderança</div>
-                <div class="quiz-opcao" onclick="resposta(this, false)">D) Liderança é para chefes; gestão é para funcionários</div>
-                <div class="resposta" id="quiz1-acerto">✅ Correto! A liderança trabalha com pessoas e influência; a gestão organiza processos e recursos.</div>
+                <p><strong>Pergunta 1:</strong> Qual a diferença entre liderança e gestão?</p>
+                <div class="quiz-opcao" onclick="resposta(this, false)">A) São a mesma coisa</div>
+                <div class="quiz-opcao" onclick="resposta(this, true)">B) Liderança foca em pessoas; gestão em processos</div>
+                <div class="quiz-opcao" onclick="resposta(this, false)">C) Gestão é mais importante</div>
+                <div class="quiz-opcao" onclick="resposta(this, false)">D) Liderança é só para chefes</div>
+                <div class="resposta" id="quiz1-acerto">✅ Correto!</div>
                 <div class="resposta" id="quiz1-erro">❌ Errado. Tente novamente!</div>
-                <hr style="margin:1.5rem 0;">
-                
-                <p><strong>Pergunta 2:</strong> Qual estilo de liderança prioriza ouvir a equipe e decidir em conjunto?</p>
-                <div class="quiz-opcao" onclick="resposta2(this, false)">A) Autoritário</div>
-                <div class="quiz-opcao" onclick="resposta2(this, true)">B) Democrático</div>
-                <div class="quiz-opcao" onclick="resposta2(this, false)">C) Servidoral</div>
-                <div class="quiz-opcao" onclick="resposta2(this, false)">D) Nenhum dos anteriores</div>
-                <div class="resposta" id="quiz1b-acerto">✅ Correto! O estilo democrático valoriza a participação da equipe nas decisões.</div>
-                <div class="resposta" id="quiz1b-erro">❌ Errado. Tente novamente!</div>
-
                 <br>
                 <button class="botao sucesso" onclick="marcarProgresso(30); document.getElementById('quiz1').style.display='none';">✅ Concluído</button>
             </div>
@@ -140,37 +91,19 @@
     <section id="modulo2" class="secao">
         <div class="modulo">
             <h2>Módulo 2 — Pensamento Estratégico</h2>
-            
             <div class="card">
                 <h3>📖 Conteúdo</h3>
                 <p><strong>2.1 O que é Estratégia?</strong><br>
-                É definir onde você quer chegar e qual o melhor caminho. Responde a três perguntas: <em>Onde estamos? Para onde vamos? Como chegaremos lá?</em></p>
-
-                <p><strong>2.2 Análise SWOT</strong><br>
-                Ferramenta essencial para diagnóstico estratégico:</p>
+                É definir onde quer chegar e qual o melhor caminho.</p>
+                <p><strong>2.2 Análise SWOT</strong></p>
                 <ul class="lista-conteudo">
-                    <li><strong>Forças:</strong> Vantagens internas (controláveis)</li>
-                    <li><strong>Fraquezas:</strong> Pontos fracos internos (controláveis)</li>
-                    <li><strong>Oportunidades:</strong> Fatores externos positivos (não controláveis)</li>
-                    <li><strong>Ameaças:</strong> Fatores externos negativos (não controláveis)</li>
+                    <li><strong>Forças:</strong> Internas e positivas</li>
+                    <li><strong>Fraquezas:</strong> Internas e negativas</li>
+                    <li><strong>Oportunidades:</strong> Externas e positivas</li>
+                    <li><strong>Ameaças:</strong> Externas e negativas</li>
                 </ul>
-
-                <div class="resumo">💡 <strong>Chave:</strong> Use as Forças para aproveitar Oportunidades. Reduza Fraquezas e se prepare para Ameaças.</div>
-
-                <button class="botao" onclick="mostrarExercicio()">✏️ Exercício Prático</button>
-                
-                <!-- Exercício -->
-                <div id="exercicioSW" style="display:none; margin-top:1rem; padding:1rem; background:#f0f9ff; border-radius:8px;">
-                    <h4>Exercício: Preencha sua Análise SWOT</h4>
-                    <label>Forças:</label><textarea id="forcas" placeholder="Ex: Equipe experiente" style="width:100%;height:60px;margin:0.5rem 0;padding:0.5rem;border-radius:4px;border:1px solid #ccc;"></textarea>
-                    <label>Fraquezas:</label><textarea id="fraquezas" placeholder="Ex: Orçamento limitado" style="width:100%;height:60px;margin:0.5rem 0;padding:0.5rem;border-radius:4px;border:1px solid #ccc;"></textarea>
-                    <label>Oportunidades:</label><textarea id="oportunidades" placeholder="Ex: Novo mercado em crescimento" style="width:100%;height:60px;margin:0.5rem 0;padding:0.5rem;border-radius:4px;border:1px solid #ccc;"></textarea>
-                    <label>Ameaças:</label><textarea id="ameacas" placeholder="Ex: Concorrência forte" style="width:100%;height:60px;margin:0.5rem 0;padding:0.5rem;border-radius:4px;border:1px solid #ccc;"></textarea>
-                    <button class="botao sucesso" onclick="salvarSWOT()">💾 Salvar</button>
-                    <p id="salvoMsg" style="color:green;display:none;">✅ SWOT salva!</p>
-                </div>
+                <div class="resumo">💡 Use suas Forças para aproveitar Oportunidades.</div>
             </div>
-
             <br>
             <button class="botao alerta" onclick="mostrarSecao('modulo1')">← Anterior</button>
             <button class="botao" onclick="mostrarSecao('modulo3')">Próximo Módulo →</button>
@@ -180,47 +113,50 @@
     <!-- MÓDULO 3 -->
     <section id="modulo3" class="secao">
         <div class="modulo">
-            <h2>Módulo 3 — Gestão de Decisões e Resultados</h2>
-            
+            <h2>Módulo 3 — Decisões e Resultados</h2>
             <div class="card">
                 <h3>📖 Conteúdo</h3>
-                <p><strong>3.1 Processo de Tomada de Decisão</strong><br>
-                Decidir bem é um processo estruturado, não apenas intuição:</p>
-                <ol style="margin-left:1.5rem;">
-                    <li>Identificar o problema ou oportunidade</li>
-                    <li>Coletar informações e dados</li>
-                    <li>Identificar alternativas</li>
-                    <li>Avaliar prós e contras de cada uma</li>
-                    <li>Escolher a melhor alternativa</li>
-                    <li>Implementar e acompanhar resultados</li>
-                </ol>
-
-                <p><strong>3.2 Indicadores e Resultados</strong><br>
-                O que não é medido, não pode ser gerenciado. Use metas SMART:</p>
+                <p><strong>Metas SMART:</strong></p>
                 <ul class="lista-conteudo">
-                    <li><strong>S</strong>pecífica — Clara e objetiva</li>
-                    <li><strong>M</strong>ensurável — Possível de medir</li>
+                    <li><strong>S</strong>pecífica — Clara</li>
+                    <li><strong>M</strong>ensurável — Medível</li>
                     <li><strong>A</strong>tingível — Realista</li>
-                    <li><strong>R</strong>elevante — Importante para o resultado</li>
-                    <li><strong>T</strong>emporal — Com prazo definido</li>
+                    <li><strong>R</strong>elevante — Importante</li>
+                    <li><strong>T</strong>emporal — Com prazo</li>
                 </ul>
-
-                <div class="resumo">💡 <strong>Exemplo:</strong> "Aumentar as vendas em 15% nos próximos 6 meses" ✅ é SMART. "Melhorar as vendas" ❌ não é.</div>
             </div>
-
             <br>
             <button class="botao alerta" onclick="mostrarSecao('modulo2')">← Anterior</button>
-            <button class="botao" onclick="marcarProgresso(70); mostrarSecao('avaliacao')">Ir para Avaliação →</button>
+            <button class="botao" onclick="marcarProgresso(100); mostrarSecao('concluido')">Concluir Curso →</button>
         </div>
     </section>
 
-    <!-- AVALIAÇÃO FINAL -->
-    <section id="avaliacao" class="secao">
-        <div class="card">
-            <h2>📋 Avaliação Final do Curso</h2>
-            <p>Responda às questões abaixo para concluir o curso:</p>
-            <hr style="margin:1rem 0;">
+    <!-- CONCLUÍDO -->
+    <section id="concluido" class="secao">
+        <div class="card" style="text-align:center; padding:3rem;">
+            <h2>🎉 Parabéns!</h2>
+            <p style="font-size:1.2rem; margin:1rem 0;">Você concluiu o Curso Executivo!</p>
+            <p>Continue aplicando esses conceitos na sua jornada profissional.</p>
+            <button class="botao" onclick="mostrarSecao('inicio')">🏠 Voltar ao Início</button>
+        </div>
+    </section>
 
-            <p><strong>1. Na Análise SWOT, onde se encaixam os fatores externos negativos?</strong></p>
-            <div class="quiz-opcao" onclick="respostaFim1(this, false)">A) Fraquezas</div>
-            <
+    <!-- AVALIAÇÃO E RECURSOS (simplificados) -->
+    <section id="avaliacao" class="secao">
+        <div class="card"><h2>📋 Avaliação Final</h2><p>Em construção...</p>
+        <br><button class="botao alerta" onclick="mostrarSecao('modulo3')">← Voltar</button></div>
+    </section>
+
+    <section id="recursos" class="secao">
+        <div class="card"><h2>📑 Recursos</h2><p>Material de apoio em breve!</p>
+        <br><button class="botao alerta" onclick="mostrarSecao('inicio')">← Voltar</button></div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Curso Executivo Interativo — Todos os direitos reservados</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
