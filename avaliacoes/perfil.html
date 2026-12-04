@@ -1,264 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste DISC — Análise de Perfil Comportamental | EU⁺</title>
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .pagina { max-width: 700px; margin: 0 auto; padding: 1.5rem; }
-        .progresso-passos { display: flex; justify-content: space-between; margin-bottom: 2rem; position: relative; }
-        .progresso-passos::before { content: ''; position: absolute; top: 12px; left: 10%; right: 10%; height: 3px; background: #e2e8f0; z-index: 0; }
-        .passo { text-align: center; position: relative; z-index: 1; }
-        .circulo { width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.3rem; font-weight: bold; font-size: 0.9rem; }
-        .passo.ativo .circulo { background: #3b82f6; color: white; }
-        .passo.concluido .circulo { background: #16a34a; color: white; }
-        .pergunta { background: white; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        .pergunta h4 { margin-bottom: 1rem; color: #1e293b; }
-        .opcao { display: block; padding: 0.8rem 1rem; margin: 0.5rem 0; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-        .opcao:hover { border-color: #3b82f6; background: #eff6ff; }
-        .opcao.selecionada { border-color: #3b82f6; background: #dbeafe; }
-        .botao-voltar { background: #64748b; }
-        .botao-voltar:hover { background: #475569; }
-        .resultado { display: none; }
-        .perfil-card { border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
-        .d { background: #fff3cd; border-left: 5px solid #f59e0b; }
-        .i { background: #dbeafe; border-left: 5px solid #3b82f6; }
-        .s { background: #d1fae5; border-left: 5px solid #10b981; }
-        .c { background: #fde68a; border-left: 5px solid #d97706; }
-        .barra-perfil { height: 24px; border-radius: 12px; margin: 0.5rem 0 1rem; overflow: hidden; background: #e2e8f0; }
-        .barra-preenchida { height: 100%; text-align: right; padding-right: 0.5rem; color: white; font-size: 0.75rem; font-weight: bold; line-height: 24px; transition: width 0.6s ease; }
-        .resumo-perfil { font-size: 0.95rem; line-height: 1.7; margin-top: 0.8rem; }
-        .pontos-lista { columns: 2; gap: 1rem; margin-top: 0.5rem; }
-        .pontos-lista div { margin-bottom: 0.3rem; }
-        .navegacao { display: flex; justify-content: space-between; margin-top: 2rem; }
-        .instrucoes { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
-    </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Preferências de comportamento | Curso EU+</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../backend-config.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../avaliacoes.js" defer></script>
 </head>
-<body>
-
-<div class="pagina">
-    <h2 style="text-align:center; color:#1e40af; margin-bottom:0.5rem;">🔍 Teste DISC</h2>
-    <p style="text-align:center; color:#64748b; margin-bottom:2rem;">Análise de Perfil Comportamental</p>
-
-    <!-- PASSO 1: INSTRUÇÕES -->
-    <div id="pagina-instrucoes">
-        <div class="instrucoes">
-            <h4>📖 Como funciona?</h4>
-            <p>Leia cada pergunta e escolha <strong>apenas uma alternativa</strong> que melhor descreve como você age na maioria das situações profissionais. Não há respostas certas ou erradas — seja autêntico(a)!</p>
-            <p><strong>Tempo estimado:</strong> 5 a 8 minutos<br>
-            <strong>Seu resultado aparecerá automaticamente ao final.</strong></p>
-        </div>
-        <button class="botao botao-principal" style="width:100%; font-size:1.1rem; padding:1rem;" onclick="iniciarTeste()">🚀 Iniciar o Teste</button>
-        <br><br>
-        <a href="../index.html" style="color:#64748b; text-decoration:none;">← Voltar ao início</a>
-    </div>
-
-    <!-- PASSO 2: PERGUNTAS -->
-    <div id="pagina-perguntas" style="display:none;">
-        <div class="progresso-passos">
-            <div class="passo ativo" id="passo-1"><div class="circulo">1</div><small>Instruções</small></div>
-            <div class="passo" id="passo-2"><div class="circulo">2</div><small>Questionário</small></div>
-            <div class="passo" id="passo-3"><div class="circulo">3</div><small>Resultado</small></div>
-        </div>
-
-        <div id="area-perguntas"></div>
-
-        <div class="navegacao">
-            <button class="botao botao-voltar" onclick="voltarInstrucoes()">← Voltar</button>
-            <button class="botao botao-principal" id="btn-concluir" onclick="calcularResultado()" style="display:none;">Ver Resultado →</button>
-        </div>
-    </div>
-
-    <!-- PASSO 3: RESULTADO -->
-    <div id="pagina-resultado" class="resultado">
-        <div class="progresso-passos">
-            <div class="passo concluido"><div class="circulo">✓</div><small>Instruções</small></div>
-            <div class="passo concluido"><div class="circulo">✓</div><small>Questionário</small></div>
-            <div class="passo ativo"><div class="circulo">3</div><small>Resultado</small></div>
-        </div>
-
-        <h3 style="text-align:center; color:#16a34a; font-size:1.5rem; margin-bottom:0.5rem;">🎉 Seu Perfil Comportamental</h3>
-        <p style="text-align:center; color:#64748b; margin-bottom:2rem;">Com base nas suas respostas</p>
-
-        <div id="nome-perfil" style="text-align:center; font-size:1.3rem; font-weight:bold; margin-bottom:1.5rem;"></div>
-
-        <!-- Barras de pontuação -->
-        <div style="margin-bottom:2rem;">
-            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:0.8rem;">
-                <span>🟡 Dominante</span><span id="valor-d">0%</span>
-            </div>
-            <div class="barra-perfil"><div id="barra-d" class="barra-preenchida" style="background:#f59e0b; width:0%;">0%</div></div>
-
-            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:0.8rem;">
-                <span>🔵 Influente</span><span id="valor-i">0%</span>
-            </div>
-            <div class="barra-perfil"><div id="barra-i" class="barra-preenchida" style="background:#3b82f6; width:0%;">0%</div></div>
-
-            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:0.8rem;">
-                <span>🟢 Estabilidade</span><span id="valor-s">0%</span>
-            </div>
-            <div class="barra-perfil"><div id="barra-s" class="barra-preenchida" style="background:#10b981; width:0%;">0%</div></div>
-
-            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:0.8rem;">
-                <span>🔴 Conformidade</span><span id="valor-c">0%</span>
-            </div>
-            <div class="barra-perfil"><div id="barra-c" class="barra-preenchida" style="background:#d97706; width:0%;">0%</div></div>
-        </div>
-
-        <div id="conteudo-perfil"></div>
-
-        <div style="background:#eff6ff; border-left:4px solid #3b82f6; padding:1rem; border-radius:6px; margin-top:2rem;">
-            <strong>💡 Lembre-se:</strong> Nenhum perfil é melhor que outro. Cada um tem suas forças e pontos a desenvolver. O ideal é reconhecer seu estilo e saber quando adaptá-lo conforme a situação e a equipe.
-        </div>
-
-        <div style="text-align:center; margin-top:2.5rem;">
-            <button class="botao botao-principal" onclick="window.print()">🖨️ Salvar / Imprimir Resultado</button>
-            <button class="botao" onclick="reiniciarTeste()">🔄 Refazer Teste</button>
-            <br><br>
-            <a href="../index.html" style="color:#64748b; text-decoration:none;">← Voltar à Página Inicial</a>
-        </div>
-    </div>
-</div>
-
-<script>
-// Perguntas do Teste DISC
-const perguntas = [
-    {
-        texto: "Quando estou em um projeto, meu foco principal é:",
-        opcoes: [
-            { t: "Resultados rápidos e desafios", p: "D" },
-            { t: "Relacionamentos e entusiasmo do grupo", p: "I" },
-            { t: "Estabilidade e harmonia", p: "S" },
-            { t: "Qualidade, precisão e regras bem seguidas", p: "C" }
-        ]
-    },
-    {
-        texto: "Como costumo tomar decisões?",
-        opcoes: [
-            { t: "De forma rápida e objetiva", p: "D" },
-            { t: "Conversando com as pessoas primeiro", p: "I" },
-            { t: "Com calma, pensando nas consequências", p: "S" },
-            { t: "Analisando todos os detalhes e riscos antes", p: "C" }
-        ]
-    },
-    {
-        texto: "Quando alguém comete um erro, eu geralmente:",
-        opcoes: [
-            { t: "Falo direto e busco solução imediata", p: "D" },
-            { t: "Incentivo e mostro que tudo bem errar", p: "I" },
-            { t: "Tenho paciência e explico novamente", p: "S" },
-            { t: "Apontando exatamente onde está o erro e como corrigir", p: "C" }
-        ]
-    },
-    {
-        texto: "Em uma reunião, eu sou aquele que:",
-        opcoes: [
-            { t: "Lidera a conversa e conduz os rumos", p: "D" },
-            { t: "Conta histórias, energiza e conecta as pessoas", p: "I" },
-            { t: "Ouve atentamente e apoia as ideias dos outros", p: "S" },
-            { t: "Verifica se tudo está correto e bem fundamentado", p: "C" }
-        ]
-    },
-    {
-        texto: "O que mais me motiva no trabalho:",
-        opcoes: [
-            { t: "Superar metas e vencer desafios", p: "D" },
-            { t: "Reconhecimento, elogios e interação social", p: "I" },
-            { t: "Segurança, cooperação e ambiente tranquilo", p: "S" },
-            { t: "Qualidade, organização e reconhecimento técnico", p: "C" }
-        ]
-    },
-    {
-        texto: "Sob pressão ou conflito, eu tendem a ser:",
-        opcoes: [
-            { t: "Direto, firme, às vezes impaciente", p: "D" },
-            { t: "Comunicativo, às vezes persuasivo demais", p: "I" },
-            { t: "Paciente, mas pode evitar o confronto", p: "S" },
-            { t: "Detalhista, cauteloso e às vezes crítico", p: "C" }
-        ]
-    },
-    {
-        texto: "Prefiro que as tarefas sejam:",
-        opcoes: [
-            { t: "Desafiadoras, com autonomia para agir", p: "D" },
-            { t: "Compartilhadas, em grupo, dinâmicas", p: "I" },
-            { t: "Estáveis, com rotina clara e previsível", p: "S" },
-            { t: "Bem definidas, com padrões e instruções", p: "C" }
-        ]
-    },
-    {
-        texto: "Quando alguém me explica algo, eu presto atenção em:",
-        opcoes: [
-            { t: "O resultado e o que precisa ser feito", p: "D" },
-            { t: "A forma como fala e a energia da pessoa", p: "I" },
-            { t: "Como isso afeta as pessoas envolvidas", p: "S" },
-            { t: "Se os fatos estão corretos e detalhados", p: "C" }
-        ]
-    },
-    {
-        texto: "Meu estilo de comunicação é:",
-        opcoes: [
-            { t: "Direto, conciso, vou direto ao ponto", p: "D" },
-            { t: "Expressivo, animado, uso gestos e histórias", p: "I" },
-            { t: "Calmo, cuidadoso, bom ouvinte", p: "S" },
-            { t: "Preciso, cuidadoso com as palavras e detalhado", p: "C" }
-        ]
-    },
-    {
-        texto: "O que mais me incomoda no dia a dia:",
-        opcoes: [
-            { t: "Perder tempo com detalhes ou indecisão", p: "D" },
-            { t: "Ficar sozinho, falta de interação", p: "I" },
-            { t: "Mudanças bruscas e frequentes", p: "S" },
-            { t: "Imprecisão, erros e desorganização", p: "C" }
-        ]
-    },
-    {
-        texto: "Quando preciso mudar algo, eu:",
-        opcoes: [
-            { t: "Já faço acontecer agora mesmo", p: "D" },
-            { t: "Conto para todo mundo e contagio com a ideia", p: "I" },
-            { t: "Prefiro que aconteça aos poucos, com preparo", p: "S" },
-            { t: "Analiso os prós e contras antes de decidir", p: "C" }
-        ]
-    },
-    {
-        texto: "Para me sentir realizado(a) no trabalho:",
-        opcoes: [
-            { t: "Preciso ver conquistas e resultados concretos", p: "D" },
-            { t: "Preciso me sentir aceito(a) e apreciado(a)", p: "I" },
-            { t: "Preciso de tranquilidade e saber que posso contar com os outros", p: "S" },
-            { t: "Preciso sentir que faço algo bem feito e correto", p: "C" }
-        ]
-    }
-];
-
-// Dados dos perfis
-const dadosPerfil = {
-    D: {
-        nome: "🟡 Perfil Dominante",
-        subtitulo: "O Realizador — Foco em Resultados e Desafios",
-        descricao: "Você é uma pessoa prática, direta e orientada para resultados. Gosta de desafios, toma decisões com segurança e não tem medo de assumir a liderança quando necessário.",
-        forcas: ["Decisão e determinação", "Foco em resultados", "Resiliência", "Capacidade de assumir riscos", "Liderança natural"],
-        desenvolver: ["Paciência com detalhes e pessoas", "Ouvir com atenção antes de concluir", "Reconhecer o esforço dos outros", "Suavizar a comunicação"],
-        comoLider: "Como líder, você inspira ação e entrega de resultados. Seu desafio é lembrar que as pessoas também precisam de atenção e tempo para compreender e acompanhar suas decisões."
-    },
-    I: {
-        nome: "🔵 Perfil Influente",
-        subtitulo: "O Comunicador — Foco em Pessoas e Entusiasmo",
-        descricao: "Você é uma pessoa comunicativa, otimista e energética. Gosta de pessoas, inspira confiança e consegue envolver o grupo com facilidade. Sua maior força é a capacidade de influenciar e motivar.",
-        forcas: ["Comunicação e persuasão", "Entusiasmo e otimismo", "Criação de relacionamentos", "Inspira e motiva pessoas", "Facilidade em trabalhar em equipe"],
-        desenvolver: ["Manter consistência e foco", "Cuidar com promessas que não pode cumprir", "Ouvir até o final sem interromper", "Organização e detalhamento"],
-        comoLider: "Como líder, você inspira e energiza sua equipe. As pessoas gostam de trabalhar com você. Seu desafio é garantir que as ideias se transformem em ações concretas e bem organizadas."
-    },
-    S: {
-        nome: "🟢 Perfil Estabilidade",
-        subtitulo: "O Apoiador — Foco em Harmonia e Cooperação",
-        descricao: "Você é uma pessoa calma, leal e confiável. Valoriza a cooperação, a tranquilidade e as relações estáveis. É um excelente ouvinte e busca sempre manter o ambiente harmonioso.",
-        forcas: ["Paciência e empatia", "Lealdade e confiabilidade", "Capacidade de ouvir e acolher", "Persistência", "Criação de ambientes seguros"],
-        desenvolver: ["Dizer não quando necessário", "Enfrentar conflitos diretamente", "Aceitar e conduzir mudanças", "Expressar suas ideias com firmeza"],
-        comoLider: "Como líder, você cria confiança e segurança. Sua equipe se sente acolhida. Seu desafio é tomar decisões difíceis quando necessário e conduzir mudanças com clareza e determinação."
-    },
-    C: {
-        nome:
+<body class="pagina-ferramenta">
+  <header class="topbar"><a class="marca" href="../index.html"><span class="marca-simbolo">EU<span>+</span></span><span class="marca-divisor"></span><span class="marca-texto">ESCOLA DE<br>LIDERANÇA</span></a><a class="texto-link" href="../index.html#avaliacoes">← Voltar ao curso</a></header>
+  <main class="pagina-conteudo">
+    <div class="trilha"><a href="../index.html">Início</a><span>/</span><a href="../index.html#avaliacoes">Autoavaliações</a><span>/</span><span>Preferências</span></div>
+    <section id="introducaoDISC" class="painel-introducao">
+      <p class="sobretitulo">AUTOREFLEXÃO · 5–8 MIN</p><h1>Preferências de comportamento</h1>
+      <p>Responda pensando em como você costuma agir no trabalho. As escolhas ajudam a observar tendências, não definem sua personalidade nem determinam como você deve liderar.</p>
+      <div class="nota-citacao"><strong>Importante:</strong> este questionário educativo foi criado para apoiar reflexão e não é um instrumento DISC validado. Não deve ser usado em seleção, promoção, diagnóstico ou decisões sobre outras pessoas. Cada pessoa pode agir de maneiras diferentes conforme a situação.</div>
+      <button type="button" class="botao botao-principal" onclick="iniciarTeste()">Começar a reflexão →</button>
+    </section>
+    <section id="questionarioDISC" class="painel-questionario" tabindex="-1" hidden aria-labelledby="tituloPerguntasDISC">
+      <p class="sobretitulo">12 PERGUNTAS · UMA RESPOSTA POR PERGUNTA</p><h1 id="tituloPerguntasDISC">Como você tende a agir?</h1>
+      <p>Não existe alternativa certa. Escolha a opção que mais se aproxima do seu comportamento habitual, não do que você considera ideal.</p>
+      <p id="statusPerguntasDISC" class="status-pergunta" role="status"></p>
+      <div id="listaPerguntasDISC"></div>
+      <button type="button" id="botaoResultadoDISC" class="botao botao-principal" onclick="calcularResultado()">Ver tendências →</button>
+    </section>
+    <section id="resultadoDISC" class="painel-resultado" tabindex="-1" hidden aria-labelledby="tituloResultadoDISC">
+      <p class="sobretitulo">SEU RESUMO</p><h1 id="tituloResultadoDISC">Tendências nas suas respostas</h1>
+      <p id="resumoDISC" class="resumo-resultado"></p><div id="resultadosDISC" class="lista-resultados"></div>
+      <div class="nota-citacao"><strong>Como usar:</strong> compare o resultado com exemplos reais, peça a perspectiva de alguém de confiança e escolha uma prática para experimentar. Empates ou mudanças de resposta não são erros.</div>
+      <div class="acoes-resultado"><button type="button" class="botao botao-secundario" onclick="reiniciarTeste()">Refazer questionário</button><button type="button" class="botao botao-principal" onclick="window.print()">Imprimir / salvar em PDF</button><a class="texto-link" href="../index.html#avaliacoes">Voltar às autoavaliações</a></div>
+    </section>
+  </main>
+  <footer class="rodape-site rodape-compacto"><p>EU+ · Curso Executivo de Liderança</p><a href="../referencias.html">Fontes e notas de uso</a></footer>
+</body>
+</html>
