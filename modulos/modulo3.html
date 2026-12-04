@@ -5,42 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Módulo 3 — Estilos de Liderança | EU⁺</title>
     <link rel="stylesheet" href="../style.css">
-    <style>
-        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
-        .cabecalho-modulo { border-bottom: 2px solid #dbeafe; padding-bottom: 1.2rem; margin-bottom: 2rem; }
-        .etiqueta-nivel { display: inline-block; background: #eff6ff; color: #1e40af; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
-        .objetivo { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
-        .secao-conteudo { margin-bottom: 2.5rem; }
-        .secao-conteudo h3 { color: #1e40af; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-        .estilo-card { border-radius: 10px; padding: 1.3rem; margin-bottom: 1.2rem; }
-        .autoritario { background: #fee2e2; border-left: 4px solid #ef4444; }
-        .democratico { background: #dbeafe; border-left: 4px solid #3b82f6; }
-        .liberal { background: #f0fdf4; border-left: 4px solid #10b981; }
-        .visionario { background: #fef3c7; border-left: 4px solid #f59e0b; }
-        .coach { background: #ede9fe; border-left: 4px solid #8b5cf6; }
-        .afetivo { background: #fce7f3; border-left: 4px solid #ec4899; }
-        .estilo-card h4 { margin-top: 0; display: flex; align-items: center; gap: 0.5rem; }
-        .prós-contras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem; }
-        @media (max-width: 520px) { .prós-contras { grid-template-columns: 1fr; } }
-        .pros { background: #dcfce7; padding: 0.7rem; border-radius: 5px; font-size: 0.9rem; }
-        .contras { background: #fee2e2; padding: 0.7rem; border-radius: 5px; font-size: 0.9rem; }
-        .situacional { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 1.5rem; margin: 2rem 0; }
-        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.2rem; margin: 2rem 0; }
-        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
-        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
-        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
-        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
-        .opcao-quiz:hover { background: #f3f4f6; }
-        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
-        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
-        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
-        .botao-concluir { background: linear-gradient(135deg, #1e40af, #1e3a8a); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
-        .botao-concluir:hover { transform: translateY(-1px); }
-        .concluido-mensagem { display: none; background: #eff6ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
-        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
-    </style>
-</head>
-<body>
+    </head>
+<body data-modulo="3">
 
 <div class="pagina-modulo">
     <!-- CABEÇALHO -->
@@ -259,7 +225,7 @@
             <div class="feedback"><strong>✅ Correto!</strong> Flexibilidade é a chave. O líder eficaz avalia a situação e escolhe a melhor abordagem para cada momento.</div>
         </div>
 
-        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 3</button>
+        <button type="button" class="botao-concluir">✅ Concluir Módulo 3</button>
         
         <div class="concluido-mensagem" id="mensagemConcluido">
             <h3>🎉 Parabéns!</h3>
@@ -278,43 +244,8 @@
     </div>
 </div>
 
-<script>
-let acertos = 0;
-let respondidas = 0;
-const totalPerguntas = 5;
-
-document.querySelectorAll('.opcao-quiz').forEach(opcao => {
-    opcao.addEventListener('click', function() {
-        const pergunta = this.closest('.pergunta-quiz');
-        const feedback = pergunta.querySelector('.feedback');
-        
-        if (pergunta.classList.contains('respondida')) return;
-        pergunta.classList.add('respondida');
-        respondidas++;
-        
-        if (this.dataset.correta === 'true') {
-            this.classList.add('opcao-correta');
-            acertos++;
-        } else {
-            this.classList.add('opcao-errada');
-            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
-        }
-        
-        feedback.style.display = 'block';
-        
-        if (respondidas === totalPerguntas) {
-            document.querySelector('.botao-concluir').style.display = 'block';
-        }
-    });
-});
-
-function concluirModulo() {
-    document.getElementById('areaQuiz').style.display = 'none';
-    document.getElementById('mensagemConcluido').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-</script>
-
+    <script src="../backend-config.js" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>
           

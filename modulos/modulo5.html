@@ -5,42 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Módulo 5 — Gestão de Pessoas e Desenvolvimento de Equipes | EU⁺</title>
     <link rel="stylesheet" href="../style.css">
-    <style>
-        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
-        .cabecalho-modulo { border-bottom: 2px solid #d1fae5; padding-bottom: 1.2rem; margin-bottom: 2rem; }
-        .etiqueta-nivel { display: inline-block; background: #f0fdf4; color: #166534; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
-        .objetivo { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
-        .secao-conteudo { margin-bottom: 2.5rem; }
-        .secao-conteudo h3 { color: #166534; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-        .destaque-conceito { background: #f0fdf4; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
-        .ciclo-equipe { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
-        .fase { padding: 1rem; border-radius: 8px; border-left: 4px solid; }
-        .fase:nth-child(1) { background: #fee2e2; border-color: #f87171; }
-        .fase:nth-child(2) { background: #fef3c7; border-color: #fbbf24; }
-        .fase:nth-child(3) { background: #dbeafe; border-color: #60a5fa; }
-        .fase:nth-child(4) { background: #d1fae5; border-color: #34d399; }
-        .fase:nth-child(5) { background: #e5e7eb; border-color: #9ca3af; }
-        .ferramenta { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
-        .ferramenta h4 { margin-top: 0; color: #166534; }
-        .feedback-modelo { background: #fef9e7; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
-        .passos { margin: 1rem 0; padding-left: 1.5rem; }
-        .passos li { margin-bottom: 0.7rem; line-height: 1.6; }
-        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
-        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
-        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
-        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
-        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
-        .opcao-quiz:hover { background: #f3f4f6; }
-        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
-        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
-        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
-        .botao-concluir { background: linear-gradient(135deg, #16a34a, #15803d); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
-        .botao-concluir:hover { transform: translateY(-1px); }
-        .concluido-mensagem { display: none; background: #f0fdf4; border: 2px solid #16a34a; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
-        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
-    </style>
-</head>
-<body>
+    </head>
+<body data-modulo="5">
 
 <div class="pagina-modulo">
     <!-- CABEÇALHO -->
@@ -81,14 +47,14 @@
     <div class="secao-conteudo">
         <h3>2. Os 5 Estágios de Formação de Equipes</h3>
         
-        <p>Nenhuma equipe nasce pronta. Segundo o modelo de Bruce Tuckman, toda equipe passa por cinco fases. Conhecê-las ajuda você a ter paciência e a agir de forma certa em cada momento:</p>
+        <p>Nenhuma equipe nasce pronta. Tuckman propôs quatro fases em 1965; Tuckman e Jensen acrescentaram a fase de encerramento em 1977. O modelo ajuda a conversar sobre dinâmicas possíveis, mas não descreve uma sequência que toda equipe necessariamente percorre:</p>
         
         <div class="ciclo-equipe">
             <div class="fase">
                 <strong>1️⃣ Formação</strong> — As pessoas se conhecem. São educadas, cuidadosas, um pouco ansiosas. Ainda não sabem exatamente o que fazer. Papel do líder: dar orientações claras, apresentar o propósito e definir papéis.
             </div>
             <div class="fase">
-                <strong>2️⃣ Conflito / Turbulência</strong> — Aparecem diferenças, tensões, questionamentos. É a fase onde muitos desistem ou acham que a equipe está falhando. Papel do líder: normalizar os conflitos, ouvir, mediar e reafirmar o propósito. <em>⚠️ Essa fase é normal e necessária!</em>
+                <strong>2️⃣ Conflito / Turbulência</strong> — Aparecem diferenças, tensões, questionamentos. É a fase onde muitos desistem ou acham que a equipe está falhando. Papel do líder: normalizar os conflitos, ouvir, mediar e reafirmar o propósito. <em>⚠️ Diferenças podem surgir; o conflito não é inevitável e precisa ser conduzido com respeito.</em>
             </div>
             <div class="fase">
                 <strong>3️⃣ Normatização</strong> — A equipe começa a se entender. Definem juntos como trabalharão. Confiança cresce. Respeito às regras e acordos. Papel do líder: participar, apoiar, incentivar a colaboração.
@@ -101,7 +67,7 @@
             </div>
         </div>
         
-        <p style="margin-top:1rem; font-style:italic;">💭 Não tente pular fases. Respeite o tempo de cada uma. Uma equipe que passa bem pela fase de conflito sai mais forte do que nunca.</p>
+        <p style="margin-top:1rem; font-style:italic;">💭 Não trate o modelo como uma sequência obrigatória. Observe o que a equipe precisa, combine formas de trabalhar e reveja acordos quando o contexto mudar.</p>
     </div>
 
     <!-- CONTEÚDO 3 -->
@@ -191,6 +157,7 @@
     </div>
 
     <!-- QUIZ -->
+    <div class="nota-citacao">O modelo é descritivo e não deve ser tratado como cronograma universal. <a href="../referencias.html#ref-tuckman">Leia a fonte e as notas de uso →</a></div>
     <div class="area-quiz" id="areaQuiz">
         <h3>📝 Atividade de Verificação de Aprendizado</h3>
         <p style="color:#64748b; font-size:0.9rem;">Responda as questões abaixo:</p>
@@ -251,7 +218,7 @@
             <div class="feedback"><strong>✅ Correto!</strong> O segredo está na combinação de propósito, confiança e cooperação. O talento individual é importante — mas o que faz a diferença é como atuam juntos.</div>
         </div>
 
-        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 5</button>
+        <button type="button" class="botao-concluir">✅ Concluir Módulo 5</button>
         
         <div class="concluido-mensagem" id="mensagemConcluido">
             <h3>🎉 Parabéns!</h3>
@@ -270,42 +237,7 @@
     </div>
 </div>
 
-<script>
-let acertos = 0;
-let respondidas = 0;
-const totalPerguntas = 5;
-
-document.querySelectorAll('.opcao-quiz').forEach(opcao => {
-    opcao.addEventListener('click', function() {
-        const pergunta = this.closest('.pergunta-quiz');
-        const feedback = pergunta.querySelector('.feedback');
-        
-        if (pergunta.classList.contains('respondida')) return;
-        pergunta.classList.add('respondida');
-        respondidas++;
-        
-        if (this.dataset.correta === 'true') {
-            this.classList.add('opcao-correta');
-            acertos++;
-        } else {
-            this.classList.add('opcao-errada');
-            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
-        }
-        
-        feedback.style.display = 'block';
-        
-        if (respondidas === totalPerguntas) {
-            document.querySelector('.botao-concluir').style.display = 'block';
-        }
-    });
-});
-
-function concluirModulo() {
-    document.getElementById('areaQuiz').style.display = 'none';
-    document.getElementById('mensagemConcluido').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-</script>
-
+    <script src="../backend-config.js" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>
