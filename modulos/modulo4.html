@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 — Pensamento Estratégico e Visão | EU⁺</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .pagina-modulo { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+        .cabecalho-modulo { border-bottom: 2px solid #dbeafe; padding-bottom: 1.2rem; margin-bottom: 2rem; }
+        .etiqueta-nivel { display: inline-block; background: #eff6ff; color: #1e40af; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .objetivo { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1.2rem; border-radius: 6px; margin: 1.5rem 0; }
+        .secao-conteudo { margin-bottom: 2.5rem; }
+        .secao-conteudo h3 { color: #1e40af; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .destaque-conceito { background: #f0f9ff; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; }
+        .triangulo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+        @media (max-width: 520px) { .triangulo { grid-template-columns: 1fr; } }
+        .pilar-tri { padding: 1.2rem; border-radius: 8px; text-align: center; }
+        .pilar-tri:nth-child(1) { background: #dbeafe; border-top: 4px solid #3b82f6; }
+        .pilar-tri:nth-child(2) { background: #f0fdf4; border-top: 4px solid #10b981; }
+        .pilar-tri:nth-child(3) { background: #fef3c7; border-top: 4px solid #f59e0b; }
+        .ferramenta { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.3rem; margin: 1.5rem 0; }
+        .ferramenta h4 { margin-top: 0; color: #1e40af; }
+        .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+        @media (max-width: 520px) { .swot-grid { grid-template-columns: 1fr; } }
+        .forcas { background: #dcfce7; padding: 0.9rem; border-radius: 6px; }
+        .fraquezas { background: #fee2e2; padding: 0.9rem; border-radius: 6px; }
+        .oportunidades { background: #dbeafe; padding: 0.9rem; border-radius: 6px; }
+        .ameacas { background: #fef3c7; padding: 0.9rem; border-radius: 6px; }
+        .caixa-reflexao { background: #fef9e7; border: 1px solid #fcd34d; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
+        .area-quiz { background: #f8fafc; border-radius: 10px; padding: 1.5rem; margin-top: 2rem; }
+        .pergunta-quiz { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e7eb; }
+        .pergunta-quiz h4 { margin-bottom: 0.8rem; }
+        .opcao-quiz { display: block; padding: 0.6rem; margin: 0.4rem 0; border: 1px solid #d1d5db; border-radius: 5px; cursor: pointer; transition: 0.15s; }
+        .opcao-quiz:hover { background: #f3f4f6; }
+        .opcao-correta { background: #dcfce7; border-color: #16a34a; }
+        .opcao-errada { background: #fee2e2; border-color: #ef4444; }
+        .feedback { margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .botao-concluir { background: linear-gradient(135deg, #1e40af, #1e3a8a); color: white; font-weight: bold; padding: 0.9rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1.5rem; }
+        .botao-concluir:hover { transform: translateY(-1px); }
+        .concluido-mensagem { display: none; background: #eff6ff; border: 2px solid #3b82f6; border-radius: 10px; padding: 2rem; text-align: center; margin-top: 2rem; }
+        .navegacao-modulos { display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; gap: 1rem; }
+    </style>
+</head>
+<body>
+
+<div class="pagina-modulo">
+    <!-- CABEÇALHO -->
+    <div class="cabecalho-modulo">
+        <span class="etiqueta-nivel">🟡 Nível Intermediário</span>
+        <h1>Módulo 4 — Pensamento Estratégico e Visão</h1>
+        <p style="color:#64748b; margin-top:0.5rem;"><strong>Tempo estimado:</strong> 2.5 horas • <strong>Última atualização:</strong> Dezembro/2026</p>
+    </div>
+
+    <!-- OBJETIVO -->
+    <div class="objetivo">
+        <h4>🎯 Objetivos de Aprendizado</h4>
+        <p>Ao concluir este módulo, você será capaz de:</p>
+        <ul style="margin:0.5rem 0 0 1.5rem;">
+            <li>✅ Compreender o que é Pensamento Estratégico</li>
+            <li>✅ Definir e comunicar uma Visão clara</li>
+            <li>✅ Distinguir Missão, Visão e Valores</li>
+            <li>✅ Aplicar a análise SWOT como ferramenta de diagnóstico</li>
+            <li>✅ Transformar uma visão em objetivos e ações práticas</li>
+        </ul>
+    </div>
+
+    <!-- CONTEÚDO 1 -->
+    <div class="secao-conteudo">
+        <h3>1. O que é Pensamento Estratégico?</h3>
+        
+        <p>Pensar estrategicamente não é apenas planejar. É uma forma de enxergar o mundo: ir além das tarefas do dia a dia e compreender o cenário maior — onde estamos, para onde vamos e quais caminhos nos levam lá.</p>
+        
+        <div class="destaque-conceito">
+            <strong>💡 Definição:</strong> Pensamento Estratégico é a capacidade de analisar o ambiente, identificar oportunidades e desafios, tomar decisões alinhadas com um propósito de longo prazo e antecipar consequências.
+        </div>
+        
+        <p>É como olhar de cima, de um ponto mais alto, para ver todo o caminho — não apenas o próximo passo. Um líder estratégico faz perguntas como: <em>"Para onde queremos ir?"</em>, <em>"O que muda se fizermos isso?"</em>, <em>"Qual é o melhor caminho a longo prazo?"</em></p>
+    </div>
+
+    <!-- CONTEÚDO 2 -->
+    <div class="secao-conteudo">
+        <h3>2. Missão, Visão e Valores — O Triângulo Estratégico</h3>
+        
+        <p>Toda organização, equipe — e até cada pessoa — precisa de clareza sobre esses três elementos fundamentais:</p>
+        
+        <div class="triangulo">
+            <div class="pilar-tri">
+                <strong style="font-size:1.1rem;">🎯 Missão</strong><br>
+                <em>O que fazemos hoje</em><br><br>
+                A razão de existir. Qual é nosso propósito? Que necessidade atendemos? É presente, é o que fazemos todos os dias.
+            </div>
+            <div class="pilar-tri">
+                <strong style="font-size:1.1rem;">🔭 Visão</strong><br>
+                <em>Para onde vamos amanhã</em><br><br>
+                O que queremos ser ou alcançar no futuro. Inspira, orienta, dá direção. É o sonho possível que guia nossas escolhas.
+            </div>
+            <div class="pilar-tri">
+                <strong style="font-size:1.1rem;">💎 Valores</strong><br>
+                <em>Como fazemos</em><br><br>
+                Nossos princípios inegociáveis. O que é certo ou errado para nós. Define a cultura e guia decisões difíceis.
+            </div>
+        </div>
+        
+        <p style="margin-top:1rem; font-style:italic;">💭 Sem missão, não há sentido. Sem visão, não há direção. Sem valores, não há caráter. Os três precisam caminhar juntos.</p>
+    </div>
+
+    <!-- CONTEÚDO 3 -->
+    <div class="secao-conteudo">
+        <h3>3. O que é uma Visão e como construí-la?</h3>
+        
+        <p>A visão é a imagem do futuro que você quer criar. É mais do que uma meta — é uma aspiração que inspira e mobiliza pessoas.</p>
+        
+        <p>Uma boa visão deve ter estas características:</p>
+        <ul style="line-height:1.8;">
+            <li>✅ <strong>Clara e compreensível:</strong> qualquer pessoa entende em poucas palavras</li>
+            <li>✅ <strong>Inspiradora:</strong> motiva e dá sentido ao esforço diário</li>
+            <li>✅ <strong>Possível e desafiadora:</strong> não é impossível, mas também não é fácil demais</li>
+            <li>✅ <strong>Alinhada com valores:</strong> não contradiz aquilo em que acreditamos</li>
+            <li>✅ <strong>Duradoura:</strong> permanece válida mesmo quando o contexto muda</li>
+        </ul>
+        
+        <p><strong>Para comunicar uma visão com eficácia:</strong> seja simples, use histórias e exemplos concretos, mostre por que importa e convide todos a participar da construção.</p>
+    </div>
+
+    <!-- CONTEÚDO 4 -->
+    <div class="secao-conteudo">
+        <h3>4. Análise SWOT — Conhecendo o Cenário</h3>
+        
+        <p>Antes de definir estratégias, precisamos entender o cenário. A ferramenta mais conhecida e útil para isso é a Análise SWOT:</p>
+        
+        <div class="ferramenta">
+            <h4>📊 Análise SWOT</h4>
+            <p>Divide o diagnóstico em quatro blocos — dois internos e dois externos:</p>
+            
+            <div class="swot-grid">
+                <div class="forcas">
+                    <strong>💚 Forças</strong><br>
+                    <em>Interno • Positivo</em><br>
+                    O que fazemos bem? Quais são nossos diferenciais?
+                </div>
+                <div class="fraquezas">
+                    <strong>❤️ Fraquezas</strong><br>
+                    <em>Interno • Negativo</em><br>
+                    O que precisamos melhorar? O que nos falta?
+                </div>
+                <div class="oportunidades">
+                    <strong>💙 Oportunidades</strong><br>
+                    <em>Externo • Positivo</em><br>
+                    Quais mudanças e cenários podemos aproveitar?
+                </div>
+                <div class="ameacas">
+                    <strong>💛 Ameaças</strong><br>
+                    <em>Externo • Negativo</em><br>
+                    Quais riscos e obstáculos estão no caminho?
+                </div>
+            </div>
+            
+            <p style="margin-top:1rem;"><strong>Como usar:</strong> Liste de 3 a 5 itens em cada quadrante. Depois pergunte: Como usar minhas forças para aproveitar oportunidades? Como corrigir fraquezas antes que elas se tornem ameaças?</p>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO 5 -->
+    <div class="secao-conteudo">
+        <h3>5. Da Visão à Ação — Transformando Intenção em Resultado</h3>
+        
+        <p>Uma visão sem plano é apenas um sonho. Como transformar o futuro desejado em realidade?</p>
+        
+        <ol style="line-height:1.8;">
+            <li><strong>Defina metas claras:</strong> O que precisa acontecer para chegarmos lá? Use o critério SMART: Específica, Mensurável, Alcançável, Relevante e Temporal.</li>
+            <li><strong>Quebre em objetivos menores:</strong> Grandes metas assustam. Divida em etapas pequenas e com prazo definido.</li>
+            <li><strong>Identifique ações concretas:</strong> O que farei esta semana? Este mês? Ano que vem?</li>
+            <li><strong>Acompanhe e ajuste:</strong> Estratégia não é imutável. Verifique se está no caminho e corrija o rumo quando necessário.</li>
+            <li><strong>Comunique e envolva:</strong> Ninguém constrói o futuro sozinho. Compartilhe o plano e convide todos a contribuir.</li>
+        </ol>
+    </div>
+
+    <!-- EXERCÍCIO PRÁTICO -->
+    <div class="caixa-reflexao">
+        <h4>✏️ Exercício: Minha Visão de Liderança</h4>
+        <p>Responda com clareza e sinceridade (anote em seu caderno):</p>
+        
+        <p><strong>1. Qual é minha missão? Por que faço o que faço?</strong><br>
+        ________________________________________________________</p>
+        
+        <p><strong>2. Daqui a 3 a 5 anos, onde quero estar e o que quero ter construído?</strong><br>
+        ________________________________________________________</p>
+        
+        <p><strong>3. Quais são os 3 valores que nunca negociarei?</strong><br>
+        ________________ • ________________ • ________________</p>
+        
+        <p><strong>4. Quais são minhas maiores forças e meus principais pontos a desenvolver?</strong><br>
+        Forças: ________________________________________________<br>
+        Melhorar: ______________________________________________</p>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="area-quiz" id="areaQuiz">
+        <h3>📝 Atividade de Verificação de Aprendizado</h3>
+        <p style="color:#64748b; font-size:0.9rem;">Responda as questões abaixo:</p>
+        <hr style="margin:1rem 0; border:none; border-top:1px solid #e5e7eb;">
+
+        <div class="pergunta-quiz" data-num="1">
+            <h4>1. Qual é a diferença entre Missão e Visão?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Não há diferença — são a mesma coisa</div>
+                <div class="opcao-quiz" data-correta="true">Missão é o que fazemos hoje; Visão é para onde vamos no futuro</div>
+                <div class="opcao-quiz" data-correta="false">Missão é da empresa; Visão é do líder</div>
+                <div class="opcao-quiz" data-correta="false">Visão é o que fazemos hoje; Missão é o futuro</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Missão = razão de existir, presente. Visão = direção futura, o que queremos alcançar.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="2">
+            <h4>2. Na Análise SWOT, as Forças e Fraquezas são fatores ______; enquanto Oportunidades e Ameaças são fatores ______.</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Externos • Internos</div>
+                <div class="opcao-quiz" data-correta="true">Internos • Externos</div>
+                <div class="opcao-quiz" data-correta="false">Positivos • Negativos</div>
+                <div class="opcao-quiz" data-correta="false">De longo prazo • De curto prazo</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Forças e Fraquezas dependem de nós (interno). Oportunidades e Ameaças fazem parte do ambiente em que estamos (externo).</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="3">
+            <h4>3. Uma visão eficaz deve ser:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Muito detalhada e complexa</div>
+                <div class="opcao-quiz" data-correta="false">Impossível de alcançar para inspirar mais</div>
+                <div class="opcao-quiz" data-correta="true">Clara, inspiradora, possível e alinhada com valores</div>
+                <div class="opcao-quiz" data-correta="false">Algo que só o líder entende para manter a autoridade</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Uma visão precisa ser compreendida por todos. Deve ser ambiciosa, mas possível de realizar.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="4">
+            <h4>4. Pensamento Estratégico significa:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Fazer tudo sozinho para garantir que dê certo</div>
+                <
+            </div>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Focar apenas nos resultados imediatos de hoje</div>
+                <div class="opcao-quiz" data-correta="true">Analisar o cenário completo e decidir com foco no longo prazo</div>
+                <div class="opcao-quiz" data-correta="false">Planejar cada detalhe sem nunca mudar de ideia</div>
+                <div class="opcao-quiz" data-correta="false">Pensar em algo diferente dos outros para parecer inteligente</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Pensamento estratégico é enxergar o todo, compreender o ambiente e tomar decisões que nos levem mais perto da visão de futuro.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="5">
+            <h4>5. Para transformar uma visão em realidade, é fundamental:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Manter a visão em segredo para não criar expectativas</div>
+                <div class="opcao-quiz" data-correta="false">Esperar que tudo aconteça sozinho</div>
+                <div class="opcao-quiz" data-correta="true">Definir metas claras, dividir em ações concretas e acompanhar o progresso</div>
+                <div class="opcao-quiz" data-correta="false">Fazer tudo de uma vez para acelerar os resultados</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Visão sem plano é apenas um sonho. Metas + ações + acompanhamento = estratégia em movimento.</div>
+        </div>
+
+        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 4</button>
+        
+        <div class="concluido-mensagem" id="mensagemConcluido">
+            <h3>🎉 Parabéns!</h3>
+            <p>Você concluiu o <strong>Módulo 4</strong> com sucesso!</p>
+            <p style="color:#1e40af; font-size:0.95rem;">Lembre-se: a visão é seu farol. Quando as coisas ficarem confusas, olhe para ela — ela sempre mostrará o caminho.</p>
+            <br>
+            <a href="modulo5.html" class="botao botao-principal">Ir para Módulo 5 →</a>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <div class="navegacao-modulos">
+        <a href="modulo3.html" class="botao">← Módulo 3</a>
+        <a href="../index.html" class="botao">📚 Início do Curso</a>
+        <a href="modulo5.html" class="botao botao-principal">Módulo 5 →</a>
+    </div>
+</div>
+
+<script>
+let acertos = 0;
+let respondidas = 0;
+const totalPerguntas = 5;
+
+document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+    opcao.addEventListener('click', function() {
+        const pergunta = this.closest('.pergunta-quiz');
+        const feedback = pergunta.querySelector('.feedback');
+        
+        if (pergunta.classList.contains('respondida')) return;
+        pergunta.classList.add('respondida');
+        respondidas++;
+        
+        if (this.dataset.correta === 'true') {
+            this.classList.add('opcao-correta');
+            acertos++;
+        } else {
+            this.classList.add('opcao-errada');
+            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
+        }
+        
+        feedback.style.display = 'block';
+        
+        if (respondidas === totalPerguntas) {
+            document.querySelector('.botao-concluir').style.display = 'block';
+        }
+    });
+});
+
+function concluirModulo() {
+    document.getElementById('areaQuiz').style.display = 'none';
+    document.getElementById('mensagemConcluido').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
