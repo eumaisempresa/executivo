@@ -240,3 +240,91 @@
             <div class="opcoes">
                 <div class="opcao-quiz" data-correta="false">São a mesma coisa</div>
                 <div class="opcao-quiz
+                <div class="opcao-quiz" data-correta="true">Reagir é automático; responder é uma escolha consciente</div>
+                <div class="opcao-quiz" data-correta="false">Responder é sempre educado; reagir é sempre grosseiro</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Reagir vem do impulso emocional. Responder é quando você escolhe conscientemente como agir — essa é a diferença principal.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="4">
+            <h4>4. Sobre empatia, é correto afirmar:</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">É sentir pena dos outros</div>
+                <div class="opcao-quiz" data-correta="true">É compreender os sentimentos e a perspectiva do outro</div>
+                <div class="opcao-quiz" data-correta="false">É concordar sempre com a outra pessoa</div>
+                <div class="opcao-quiz" data-correta="false">É uma habilidade que só algumas pessoas nascem com ela</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Empatia é compreender — não necessariamente concordar. É se colocar no lugar do outro e reconhecer o que ele sente.</div>
+        </div>
+
+        <div class="pergunta-quiz" data-num="5">
+            <h4>5. Por que o autoconhecimento é considerado a base da liderança?</h4>
+            <div class="opcoes">
+                <div class="opcao-quiz" data-correta="false">Porque é a habilidade mais fácil de aprender</div>
+                <div class="opcao-quiz" data-correta="false">Porque você precisa impressionar as pessoas primeiro</div>
+                <div class="opcao-quiz" data-correta="true">Porque quem não se conhece a si mesmo não consegue liderar ou compreender os outros de forma autêntica</div>
+                <div class="opcao-quiz" data-correta="false">Não é — a técnica é mais importante</div>
+            </div>
+            <div class="feedback"><strong>✅ Correto!</strong> Conhecer a si mesmo é o fundamento de toda liderança verdadeira. Como você pode guiar outras pessoas se ainda não conhece a si próprio?</div>
+        </div>
+
+        <button class="botao-concluir" onclick="concluirModulo()">✅ Concluir Módulo 2</button>
+        
+        <div class="concluido-mensagem" id="mensagemConcluido">
+            <h3>🎉 Parabéns!</h3>
+            <p>Você concluiu o <strong>Módulo 2</strong> com sucesso!</p>
+            <p style="color:#64748b; font-size:0.95rem;">Lembre-se: Inteligência Emocional é uma prática diária — quanto mais exercitar, mais natural se torna. Continue praticando!</p>
+            <br>
+            <a href="modulo3.html" class="botao botao-principal">Ir para Módulo 3 →</a>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO -->
+    <div class="navegacao-modulos">
+        <a href="modulo1.html" class="botao">← Módulo 1</a>
+        <a href="../index.html" class="botao">📚 Início do Curso</a>
+        <a href="modulo3.html" class="botao botao-principal">Módulo 3 →</a>
+    </div>
+</div>
+
+<script>
+let acertos = 0;
+let respondidas = 0;
+const totalPerguntas = 5;
+
+document.querySelectorAll('.opcao-quiz').forEach(opcao => {
+    opcao.addEventListener('click', function() {
+        const pergunta = this.closest('.pergunta-quiz');
+        const feedback = pergunta.querySelector('.feedback');
+        
+        // Ignorar se já foi respondida
+        if (pergunta.classList.contains('respondida')) return;
+        pergunta.classList.add('respondida');
+        respondidas++;
+        
+        if (this.dataset.correta === 'true') {
+            this.classList.add('opcao-correta');
+            acertos++;
+        } else {
+            this.classList.add('opcao-errada');
+            pergunta.querySelector('[data-correta="true"]').classList.add('opcao-correta');
+        }
+        
+        feedback.style.display = 'block';
+        
+        // Mostrar botão de concluir quando todas forem respondidas
+        if (respondidas === totalPerguntas) {
+            document.querySelector('.botao-concluir').style.display = 'block';
+        }
+    });
+});
+
+function concluirModulo() {
+    document.getElementById('areaQuiz').style.display = 'none';
+    document.getElementById('mensagemConcluido').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
