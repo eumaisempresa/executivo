@@ -622,3 +622,188 @@ html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,"Sego
 @media(max-width:600px){.menu-principal{gap:.1rem}.nav-link{padding:.43rem .58rem;font-size:.81rem}.conteudo-site{padding-top:.8rem}.hero{border-radius:16px;padding:1.45rem}.hero h1{font-size:2.15rem}.painel-progresso-topo{align-items:flex-start;flex-direction:column}.grade-modulos,.grade-avaliacoes,.grade-materiais,.grade-campos{grid-template-columns:1fr}.cartao-certificado{align-items:flex-start;flex-direction:column}.opcoes-resposta{grid-template-columns:1fr}.escala-opcoes{gap:.25rem}.opcao-nota small{font-size:.58rem}.resultado-perfil-cabecalho{flex-direction:column;gap:.25rem}.resultado-perfil-cabecalho span{text-align:left}.certificado-assinatura{flex-direction:column;gap:.7rem}.ementa-certificado ol{columns:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{body{background:white!important;color:#111!important;font-size:11pt}.topbar,.rodape-site,.trilha,.acoes-resultado,.acoes-imprimir,.nota-tecnica,.botao,button{display:none!important}.conteudo-site,.pagina-conteudo{width:100%;max-width:none;padding:0;margin:0}.folha-secao,.painel-introducao,.painel-resultado,.resultado-competencia,.resultado-perfil{box-shadow:none;break-inside:avoid}.material-imprimivel .folha-secao textarea{border:0;border-bottom:1px solid #bbb;border-radius:0;background:transparent}.certificado-folha{border:0;box-shadow:none;margin:0;padding:0}.certificado-borda{min-height:95vh}.pagina-certificado #painelFormulario,.pagina-certificado>.nota-tecnica{display:none!important}.pagina-ferramenta .painel-questionario{display:none!important}}
+
+
+/* EU⁺ Executivo — assinatura institucional e canais oficiais (escopo: cabeçalho/rodapé). */
+.marca {
+  gap: .62rem;
+  color: #060E18;
+}
+.marca-simbolo {
+  color: #060E18;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.marca-simbolo sup,
+.certificado-marca sup,
+.selo-certificado sup {
+  color: #C4974A;
+  font-size: .42em;
+  font-weight: 600;
+  line-height: 0;
+  margin-left: .03em;
+  vertical-align: super;
+}
+.marca-divisor {
+  height: 32px;
+  background: rgba(196, 151, 74, .5);
+}
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  gap: .16rem;
+  color: #060E18;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.1;
+}
+.marca-frente {
+  color: #0A1624;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.marca-texto small {
+  color: #7A8FA3;
+  font-size: .53rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  line-height: 1.2;
+}
+.marca:hover .marca-frente,
+.marca:focus-visible .marca-frente {
+  color: #C4974A;
+}
+
+.barra-identidade-modulo {
+  align-items: center;
+  border-bottom: 1px solid rgba(196, 151, 74, .22);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 1rem 1.25rem .8rem;
+}
+.barra-identidade-modulo .texto-link {
+  color: #7A8FA3;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .82rem;
+}
+.barra-identidade-modulo .texto-link:hover,
+.barra-identidade-modulo .texto-link:focus-visible {
+  color: #C4974A;
+}
+
+.rodape-site {
+  background: #060E18;
+  border: 1px solid rgba(196, 151, 74, .18);
+  border-radius: 8px;
+  color: #EEF0F2;
+  margin: 2rem auto 0;
+  max-width: 1200px;
+  padding: 1.5rem clamp(1rem, 4vw, 2.75rem);
+}
+.rodape-hierarquia {
+  align-items: center;
+  color: #7A8FA3;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .76rem;
+  gap: .4rem;
+  justify-content: center;
+}
+.rodape-hierarquia strong {
+  color: #D4AA62;
+  font-weight: 600;
+}
+.rodape-slogan {
+  color: #EEF0F2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  margin: .75rem auto 1rem !important;
+}
+.rodape-site .rodape-canais {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.rodape-site .rodape-canais a {
+  border: 1px solid rgba(196, 151, 74, .35);
+  border-radius: 4px;
+  color: #D4AA62;
+  display: inline-flex;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .76rem;
+  font-weight: 500;
+  line-height: 1.35;
+  min-height: 38px;
+  padding: .5rem .72rem;
+  text-decoration: none;
+  transition: color .3s ease, background-color .3s ease, border-color .3s ease;
+}
+.rodape-site .rodape-canais a:hover,
+.rodape-site .rodape-canais a:focus-visible {
+  background: #C4974A;
+  border-color: #C4974A;
+  color: #060E18;
+  outline-offset: 3px;
+}
+.rodape-site .rodape-apoio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: .8rem 0 .5rem;
+}
+.rodape-site .rodape-apoio a {
+  color: #EEF0F2;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .78rem;
+  font-weight: 400;
+}
+.rodape-site .rodape-apoio a:hover,
+.rodape-site .rodape-apoio a:focus-visible {
+  color: #D4AA62;
+}
+.rodape-copyright {
+  color: #7A8FA3;
+  display: block;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .7rem;
+  margin-top: .8rem;
+}
+.certificado-marca {
+  color: #060E18;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.selo-certificado sup {
+  color: #D4AA62;
+}
+
+@media (max-width: 600px) {
+  .barra-identidade-modulo {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: .85rem 1rem .7rem;
+  }
+  .rodape-hierarquia {
+    row-gap: .3rem;
+  }
+  .rodape-site .rodape-canais a {
+    max-width: 100%;
+    text-align: center;
+  }
+}
