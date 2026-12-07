@@ -1,7 +1,8 @@
 /*
- * Configuração reservada para a integração futura com Google Apps Script.
- * Insira a URL publicada do Web App (sufixo /exec) quando ela for criada.
- * A sincronização permanece desativada: o curso continua usando apenas localStorage.
+ * Cliente de ponte preparado no site, mas ainda sem conexão ativa.
+ * Configure a URL /exec e habilite a sincronização somente após o domínio,
+ * a implantação Apps Script e os testes controlados estarem confirmados.
+ * Até lá, o curso usa apenas localStorage e não faz chamadas remotas.
  */
 window.EUPlusBackendConfig = Object.freeze({
   appsScriptUrl: "",

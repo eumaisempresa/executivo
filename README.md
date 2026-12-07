@@ -1,6 +1,6 @@
 # Curso Executivo de Liderança EU+
 
-Site educacional estático para apoiar o Curso Executivo de Liderança da EU+. O percurso tem oito módulos, carga horária estimada de 19 horas, duas autoavaliações educativas, página de referências e uma folha de trabalho imprimível. Não há backend ativo nem coleta remota: progresso e resultados ficam no `localStorage` do navegador usado pelo aluno. Existe apenas uma configuração reservada e desativada para uma futura integração com Google Apps Script, em `backend-config.js`.
+Site educacional estático para apoiar o Curso Executivo de Liderança da EU+. O percurso tem oito módulos, carga horária estimada de 19 horas, duas autoavaliações educativas, página de referências e uma folha de trabalho imprimível. O cliente de ponte está incluído, mas a URL do Apps Script continua vazia e a sincronização desativada; portanto, não há chamadas remotas e o progresso continua no `localStorage` do navegador.
 
 ## Abrir o curso localmente
 
@@ -29,7 +29,8 @@ A verificação cobre a estrutura dos documentos, destinos de links internos, ar
 - `style.css`: estilos compartilhados e tema visual. As páginas dos módulos usam componentes específicos mantidos nesta folha.
 - `script.js`: navegação por seções, progresso, quizzes e requisitos do certificado.
 - `avaliacoes.js`: questionários educativos de perfil e competências, renderização de resultados e registro local.
-- `backend-config.js`: ponto único para inserir, no futuro, a URL publicada do Apps Script; a sincronização está desativada por padrão.
+- `backend-config.js`: configuração do Apps Script, com URL vazia e sincronização desligada por padrão.
+- `backend-client.js`: cliente da ponte HTML Service; fica inerte enquanto a sincronização estiver desligada.
 - `modulos/modulo1.html` até `modulos/modulo8.html`: conteúdo, exercícios e quiz de cada módulo.
 - `avaliacoes/perfil.html` e `avaliacoes/diagnostico.html`: autoavaliações.
 - `certificado.html` e `concluido.html`: emissão local do certificado e próximos passos.
@@ -41,9 +42,9 @@ A verificação cobre a estrutura dos documentos, destinos de links internos, ar
 
 Ao alterar cores, tipografia, espaçamento, botões ou componentes comuns, edite `style.css`; não volte a inserir blocos extensos de `<style>` em cada módulo. O arquivo compartilhado contém regras-base e ajustes específicos de componentes, porque alguns módulos têm diagramas e cartões próprios.
 
-Cada página de módulo deve carregar `../style.css`, `../backend-config.js` e `../script.js`, nessa ordem para os scripts. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
+Cada página de módulo carrega `../style.css` e, para os scripts, `../backend-config.js`, `../backend-client.js` e `../script.js`, nessa ordem. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
 
-As autoavaliações carregam `backend-config.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas também em `index.html`, `certificado.html`, `concluido.html` e no teste curricular.
+As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas também em `index.html`, `certificado.html`, `concluido.html` e no teste curricular.
 
 ## Links de materiais pendentes
 
@@ -57,7 +58,7 @@ O certificado é liberado neste protótipo depois dos oito módulos e das duas a
 
 ## Integração futura com Google Apps Script
 
-A integração ainda não foi implementada e não há URL de implantação disponível. `backend-config.js` contém o campo `appsScriptUrl` vazio e mantém `syncEnabled` e `shareAssessmentAnswers` como `false`. Não substitua esses valores por uma URL inventada nem ative a sincronização antes de criarmos e testarmos juntos o Apps Script, definirmos quais dados serão enviados e confirmarmos a política de consentimento e acesso. Até lá, o curso permanece totalmente funcional no modo local e não faz requisições ao Google Apps Script.
+O cliente `backend-client.js` foi incluído nas páginas do curso, mas `backend-config.js` mantém `appsScriptUrl` vazio e `syncEnabled`/`shareAssessmentAnswers` como `false`. Assim, o cliente retorna sem criar iframe e não faz requisições ao Apps Script. Ative-o somente após confirmar o novo domínio, configurar `SITE_ORIGIN` no Apps Script, testar a implantação e implementar a interface de conta, consentimento e exclusão; até lá, o curso permanece funcional no modo local.
 
 ## Conteúdo e referências
 
