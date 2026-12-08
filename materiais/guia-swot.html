@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060E18">
+  <meta name="description" content="Manual prático para fazer uma análise SWOT, transformar diagnóstico em escolhas e salvar o material em PDF.">
+  <title>Manual prático da análise SWOT | EU⁺ Executivo</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../backend-config.js" defer></script>
+  <script src="../backend-client.js" defer></script>
+  <script src="../script.js" defer></script>
+</head>
+<body class="pagina-ferramenta">
+  <header class="topbar">
+    <a class="marca" href="../index.html"><span class="marca-simbolo">EU<sup>+</sup></span><span class="marca-divisor" aria-hidden="true"></span><span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span></a>
+    <a class="texto-link" href="../index.html#materiais">← Materiais do curso</a>
+  </header>
+  <main class="pagina-conteudo material-imprimivel material-swot">
+    <div class="trilha"><a href="../index.html">Início</a><span>/</span><a href="../index.html#materiais">Materiais</a><span>/</span><span>Manual SWOT</span></div>
+    <section class="painel-introducao">
+      <p class="sobretitulo">FERRAMENTA DE DIAGNÓSTICO ESTRATÉGICO</p>
+      <h1>Manual prático da análise SWOT</h1>
+      <p>Use este roteiro para observar um desafio por diferentes ângulos e decidir o que fazer a seguir. SWOT organiza informações; não prevê o futuro nem substitui dados, conversa com as pessoas envolvidas ou julgamento responsável.</p>
+      <div class="acoes-imprimir acoes-material">
+        <button type="button" class="botao botao-principal" onclick="window.print()">Imprimir / salvar em PDF</button>
+        <a class="botao botao-secundario" href="guia-swot.pdf" download>Baixar PDF</a>
+      </div>
+      <p class="aviso aviso-pdf">No celular, toque em “Imprimir / salvar em PDF” e selecione “Salvar como PDF” na tela de impressão. As respostas preenchidas permanecem nesta página e não são enviadas ao curso.</p>
+    </section>
+
+    <section class="folha-secao">
+      <h2>1. Defina o foco antes de preencher</h2>
+      <p>Escolha uma unidade de análise concreta — por exemplo, uma equipe, um projeto ou uma iniciativa — e uma pergunta que ajude a tomar uma decisão.</p>
+      <div class="grade-campos">
+        <div><label for="escopo">O que estamos analisando?</label><textarea id="escopo" rows="2" placeholder="Equipe, projeto, serviço ou iniciativa"></textarea></div>
+        <div><label for="pergunta">Que decisão ou desafio queremos esclarecer?</label><textarea id="pergunta" rows="2"></textarea></div>
+      </div>
+    </section>
+
+    <section class="folha-secao">
+      <h2>2. Separe fatores internos e externos</h2>
+      <p>Como regra de trabalho, forças e fraquezas dizem respeito ao que existe dentro da equipe ou organização; oportunidades e ameaças vêm do ambiente. Alguns fatores podem ser parcialmente influenciados — registre a hipótese e o grau de controle em vez de forçar uma classificação.</p>
+      <div class="matriz-swot">
+        <article class="quadrante-swot swot-forcas"><h3>Forças · internas, favoráveis</h3><p>Capacidades, recursos, relações ou experiências que ajudam. Pergunte: “Que evidência mostra que fazemos isso bem?”</p></article>
+        <article class="quadrante-swot swot-fraquezas"><h3>Fraquezas · internas, desfavoráveis</h3><p>Lacunas de capacidade, recursos ou processo que dificultam o resultado. Descreva a situação sem culpar pessoas.</p></article>
+        <article class="quadrante-swot swot-oportunidades"><h3>Oportunidades · externas, favoráveis</h3><p>Tendências, necessidades, parcerias ou mudanças no contexto que poderiam abrir uma possibilidade.</p></article>
+        <article class="quadrante-swot swot-ameacas"><h3>Ameaças · externas, desfavoráveis</h3><p>Mudanças, riscos ou barreiras externas que podem dificultar o plano. Diferencie fato observado de hipótese.</p></article>
+      </div>
+      <p class="nota-citacao">A University of Kansas Community Tool Box recomenda considerar perspectivas variadas e transformar os principais achados em estratégias e planos de ação. <a href="https://ctb.ku.edu/en/table-of-contents/assessment/assessing-community-needs-and-resources/swot-analysis/main" target="_blank" rel="noopener noreferrer">Consultar a fonte original →</a></p>
+    </section>
+
+    <section class="folha-secao">
+      <h2>3. Registre fatos, não apenas impressões</h2>
+      <p>Inclua exemplos, dados disponíveis e a perspectiva de pessoas afetadas. Se ainda não souber se um item é verdadeiro, marque-o como hipótese a verificar.</p>
+      <div class="grade-campos">
+        <div><label for="forcas">Forças: o que temos ou fazemos bem?</label><textarea id="forcas" rows="5"></textarea></div>
+        <div><label for="fraquezas">Fraquezas: que capacidade ou processo precisa melhorar?</label><textarea id="fraquezas" rows="5"></textarea></div>
+        <div><label for="oportunidades">Oportunidades: que mudança externa pode nos favorecer?</label><textarea id="oportunidades" rows="5"></textarea></div>
+        <div><label for="ameacas">Ameaças: que fator externo pode nos afetar?</label><textarea id="ameacas" rows="5"></textarea></div>
+      </div>
+    </section>
+
+    <section class="folha-secao">
+      <h2>4. Cruze os quadrantes para gerar alternativas</h2>
+      <p>Não pare na lista. A matriz TOWS é uma forma de relacionar os fatores e propor opções. As perguntas abaixo são prompts, não respostas automáticas.</p>
+      <div class="matriz-cruzamento">
+        <div><h3>Força + oportunidade</h3><p>Como usar uma capacidade existente para aproveitar uma possibilidade?</p></div>
+        <div><h3>Fraqueza + oportunidade</h3><p>Que parceria, recurso ou oportunidade ajudaria a reduzir uma lacuna?</p></div>
+        <div><h3>Força + ameaça</h3><p>Que capacidade pode diminuir a exposição a um risco externo?</p></div>
+        <div><h3>Fraqueza + ameaça</h3><p>O que podemos proteger, simplificar ou preparar para reduzir vulnerabilidade?</p></div>
+      </div>
+      <label for="alternativas">Que alternativas surgiram ao cruzar os fatores?</label><textarea id="alternativas" rows="4"></textarea>
+    </section>
+
+    <section class="folha-secao">
+      <h2>5. Escolha uma prioridade e transforme-a em ação</h2>
+      <p>Priorize poucos pontos. Combine a ação com a ferramenta de metas SMART e registre como irá rever a decisão.</p>
+      <div class="grade-campos">
+        <div><label for="prioridade">Qual ponto merece atenção primeiro, e por quê?</label><textarea id="prioridade" rows="3"></textarea></div>
+        <div><label for="acao">Qual será o próximo passo observável?</label><textarea id="acao" rows="3"></textarea></div>
+        <div><label for="responsavel">Quem participa e que apoio será necessário?</label><textarea id="responsavel" rows="3"></textarea></div>
+        <div><label for="indicador">Que evidência mostra progresso? Quando vamos revisar?</label><textarea id="indicador" rows="3"></textarea></div>
+      </div>
+    </section>
+
+    <section class="folha-secao">
+      <h2>6. Exemplo curto — situação fictícia</h2>
+      <div class="exemplo-pratico">
+        <p><strong>Contexto:</strong> uma equipe de atendimento quer reduzir retrabalho.</p>
+        <p><strong>Força:</strong> pessoas experientes conhecem as dúvidas mais frequentes. <strong>Fraqueza:</strong> as orientações ficam espalhadas em arquivos diferentes. <strong>Oportunidade:</strong> a organização está implantando uma base de conhecimento. <strong>Ameaça:</strong> o volume de solicitações pode crescer no próximo trimestre.</p>
+        <p><strong>Possível ação:</strong> reunir as dúvidas mais comuns, publicar respostas aprovadas na nova base e revisar semanalmente os temas que continuam gerando retrabalho. Antes de agir, confirmar os dados e ouvir a equipe.</p>
+      </div>
+    </section>
+
+    <section class="folha-secao">
+      <h2>7. Checagem de qualidade</h2>
+      <ul class="lista-checagem">
+        <li>O foco da análise e a decisão que ela deve apoiar estão claros?</li>
+        <li>Os fatores separam ambiente interno de contexto externo de forma coerente?</li>
+        <li>Há fatos, fontes ou perspectivas para sustentar os itens principais?</li>
+        <li>O grupo identificou prioridades em vez de tentar resolver tudo de uma vez?</li>
+        <li>As opções geradas viraram responsáveis, próximos passos e data de revisão?</li>
+        <li>A análise será atualizada se o contexto mudar?</li>
+      </ul>
+      <p class="nota-citacao">SWOT é uma fotografia para apoiar conversa e escolha. Um diagnóstico pode perder valor quando o ambiente muda ou quando é usado apenas para justificar uma decisão já tomada.</p>
+    </section>
+
+    <section class="folha-secao material-fontes">
+      <h2>Fonte de apoio</h2>
+      <p>University of Kansas, Center for Community Health and Development. <a href="https://ctb.ku.edu/en/table-of-contents/assessment/assessing-community-needs-and-resources/swot-analysis/main" target="_blank" rel="noopener noreferrer">SWOT Analysis: Strengths, Weaknesses, Opportunities, and Threats</a>.</p>
+      <p>Veja também as <a href="../referencias.html#ref-swot">fontes e notas de uso do curso</a> e o <a href="../modulos/modulo4.html">Módulo 4 — Pensamento Estratégico e Visão</a>.</p>
+    </section>
+    <p class="rodape-folha">EU⁺ Executivo · Material de apoio · Use o diagnóstico para escolher, agir e aprender.</p>
+  </main>
+  <footer class="rodape-site">
+    <div class="rodape-hierarquia" aria-label="Hierarquia institucional"><span>Ecossistema EU⁺</span><span aria-hidden="true">›</span><span>EU⁺ Empresa</span><span aria-hidden="true">›</span><strong>EU⁺ Executivo</strong><span aria-hidden="true">›</span><span>Curso Executivo de Liderança</span></div>
+    <p class="rodape-slogan">“Você é o EU. Nós somos o + que soma com você.”</p>
+    <nav class="rodape-apoio" aria-label="Links do curso"><a href="../index.html#materiais">Materiais do curso</a><a href="../referencias.html">Fontes e referências</a></nav>
+    <small class="rodape-copyright">© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
+  </footer>
+</body>
+</html>

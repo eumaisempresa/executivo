@@ -112,10 +112,29 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIn(title, certificate_text)
             self.assertIn(title, final_text)
 
-    def test_provisional_material_links_are_not_fabricated(self):
-        index_text = text_content(self.trees[ROOT / "index.html"])
-        self.assertIn("LINK A INSERIR", index_text)
+    def test_support_materials_are_integrated_and_printable(self):
+        index = self.trees[ROOT / "index.html"]
+        index_text = text_content(index)
+        self.assertNotIn("LINK A INSERIR", index_text)
         self.assertTrue((ROOT / "materiais" / "plano-de-acao.html").is_file())
+        materials = {
+            "Manual prático da análise SWOT": "guia-swot",
+            "Guia prático de metas SMART": "guia-smart",
+            "Modelos de feedback e desempenho": "modelos-feedback",
+            "Apostila de apoio do curso": "apostila-curso",
+        }
+        index_anchors = [node.attrib.get("href", "") for node in elements(index, "a")]
+        for title, stem in materials.items():
+            page = ROOT / "materiais" / f"{stem}.html"
+            pdf = ROOT / "materiais" / f"{stem}.pdf"
+            self.assertIn(title, index_text)
+            self.assertTrue(page.is_file(), f"Missing material page: {page.name}")
+            self.assertTrue(pdf.is_file(), f"Missing downloadable PDF: {pdf.name}")
+            self.assertIn(f"materiais/{stem}.html", index_anchors)
+            self.assertIn(f"materiais/{stem}.pdf", index_anchors)
+            material_text = text_content(self.trees[page])
+            self.assertIn("Imprimir / salvar em PDF", material_text)
+            self.assertIn("Salvar como PDF", material_text)
 
     def test_module_hours_match_the_announced_total(self):
         hours = []
