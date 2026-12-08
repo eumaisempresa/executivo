@@ -70,9 +70,11 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_apps_script_backend_is_disabled_until_deployed(self):
         config = (ROOT / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn('appsScriptUrl: ""', config)
+        self.assertIn('appsScriptUrl: "https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec"', config)
         self.assertIn("syncEnabled: false", config)
         self.assertIn("shareAssessmentAnswers: false", config)
+        client = (ROOT / "backend-client.js").read_text(encoding="utf-8")
+        self.assertIn("config.syncEnabled !== true || !config.appsScriptUrl", client)
         for page, root in self.trees.items():
             expected_path = "../backend-config.js" if page.parent != ROOT else "backend-config.js"
             script_sources = [node.attrib.get("src", "") for node in elements(root, "script")]

@@ -29,7 +29,7 @@ A verificação cobre a estrutura dos documentos, destinos de links internos, ar
 - `style.css`: estilos compartilhados e tema visual. As páginas dos módulos usam componentes específicos mantidos nesta folha.
 - `script.js`: navegação por seções, progresso, quizzes e requisitos do certificado.
 - `avaliacoes.js`: questionários educativos de perfil e competências, renderização de resultados e registro local.
-- `backend-config.js`: configuração do Apps Script, com URL vazia e sincronização desligada por padrão.
+- `backend-config.js`: endereço `/exec` do Apps Script informado, com sincronização desligada por padrão.
 - `backend-client.js`: cliente da ponte HTML Service; fica inerte enquanto a sincronização estiver desligada.
 - `modulos/modulo1.html` até `modulos/modulo8.html`: conteúdo, exercícios e quiz de cada módulo.
 - `avaliacoes/perfil.html` e `avaliacoes/diagnostico.html`: autoavaliações.
@@ -58,7 +58,7 @@ O certificado é gerado no próprio navegador após os oito módulos e as duas a
 
 ## Integração futura com Google Apps Script
 
-A URL do Apps Script está vazia em `backend-config.js` e `syncEnabled` permanece `false`. O cliente de ponte não cria conexão nem envia dados. O projeto Apps Script ainda não tem ações de gravação, leitura ou exclusão, e o site ainda não oferece tela de adesão ou de gestão dos dados.
+A URL do Apps Script está registrada em `backend-config.js`, mas `syncEnabled` permanece `false`. Por isso, o cliente de ponte não cria conexão nem envia dados. O projeto Apps Script ainda não tem ações de gravação, leitura ou exclusão, e o site ainda não oferece tela de adesão ou de gestão dos dados.
 
 A proposta é manter o curso aberto no modo local e oferecer uma opção separada para quem quiser sincronizar. A adesão seria explícita. Um código de recuperação permitiria continuar em outro dispositivo sem obrigar a informar e-mail; o e-mail poderia ser informado opcionalmente para recuperação ou para lembretes escolhidos pelo aluno. Notas e lembretes teriam consentimentos próprios, separados do progresso. A tela também precisará permitir consultar e apagar os dados individuais.
 

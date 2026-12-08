@@ -1,11 +1,10 @@
 /*
- * Cliente de ponte preparado no site, mas ainda sem conexão ativa.
- * Configure a URL /exec e habilite a sincronização somente após o domínio,
- * a implantação Apps Script e os testes controlados estarem confirmados.
- * Até lá, o curso usa apenas localStorage e não faz chamadas remotas.
+ * Endpoint /exec informado, preparado no site, mas sem conexão ativa.
+ * O cliente não cria iframe nem faz chamadas enquanto syncEnabled for false.
+ * Habilite somente após domínio, ações Apps Script, consentimento e testes.
  */
 window.EUPlusBackendConfig = Object.freeze({
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec",
   syncEnabled: false,
   shareAssessmentAnswers: false
 });
