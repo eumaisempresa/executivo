@@ -1,6 +1,6 @@
 # Curso Executivo de Liderança EU+
 
-Site educacional estático para apoiar o Curso Executivo de Liderança da EU+. O percurso tem oito módulos, carga horária estimada de 19 horas, duas autoavaliações educativas, página de referências e uma folha de trabalho imprimível. O cliente de ponte está incluído, mas a URL do Apps Script continua vazia e a sincronização desativada; portanto, não há chamadas remotas e o progresso continua no `localStorage` do navegador.
+Site educacional estático e gratuito para o Curso Executivo de Liderança EU⁺. O percurso reúne oito módulos, carga horária estimada de 19 horas, duas autoavaliações educativas, referências e cinco materiais de apoio orientados, com impressão ou PDF. O acesso não exige cadastro, e-mail nem pagamento. O progresso fica no navegador; não há sincronização entre dispositivos.
 
 ## Abrir o curso localmente
 
@@ -34,7 +34,7 @@ A verificação cobre a estrutura dos documentos, destinos de links internos, ar
 - `modulos/modulo1.html` até `modulos/modulo8.html`: conteúdo, exercícios e quiz de cada módulo.
 - `avaliacoes/perfil.html` e `avaliacoes/diagnostico.html`: autoavaliações.
 - `certificado.html` e `concluido.html`: emissão local do certificado e próximos passos.
-- `materiais/plano-de-acao.html`: plano imprimível de aplicação 30–60–90 dias.
+- `materiais/`: plano de ação, guia SWOT, guia SMART, modelos de feedback e apostila, em páginas imprimíveis; os quatro últimos também têm PDFs para baixar.
 - `referencias.html`: fontes consultadas e notas sobre limites dos modelos usados no curso.
 - `tests/`: testes automáticos para regressões estruturais e curriculares.
 
@@ -46,19 +46,23 @@ Cada página de módulo carrega `../style.css` e, para os scripts, `../backend-c
 
 As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas também em `index.html`, `certificado.html`, `concluido.html` e no teste curricular.
 
-## Links de materiais pendentes
+## Materiais de apoio
 
-Alguns materiais externos ainda exibem “Link a inserir”. Esses espaços foram mantidos intencionalmente para que a equipe EU+ acrescente os endereços definitivos. Não substitua os rótulos por endereços estimados nem por links de exemplo. A folha `materiais/plano-de-acao.html` já está disponível localmente e pode ser impressa ou salva em PDF pelo navegador.
+Os cinco materiais ficam abertos, sem cadastro. Os guias e a apostila trazem instruções e exemplos fictícios junto aos campos. O plano de ação e as páginas dos guias podem ser impressos ou salvos como PDF pelo navegador; quatro materiais também têm PDFs prontos para baixar. Respostas escritas nos campos não são enviadas ao curso. Para conservar as anotações, salve uma cópia em PDF no seu dispositivo.
 
 ## Progresso e certificado
 
-O curso usa `localStorage`, vinculado à origem do site e ao perfil do navegador. Trocar de navegador ou dispositivo, usar navegação privada ou limpar os dados do site pode fazer o progresso desaparecer. A conclusão local não é uma validação segura: o conteúdo armazenado pode ser alterado pelo usuário e o certificado emitido no navegador não tem código de verificação externa. Para certificação oficial verificável, será necessária validação em servidor ou conferência institucional.
+O site salva localmente no navegador o progresso dos oito módulos, as notas dos quizzes e os resultados resumidos das autoavaliações. As respostas brutas não são enviadas ao servidor nem sincronizadas com outro dispositivo. Os registros locais podem desaparecer quando os dados do site forem apagados ou a navegação privada for encerrada.
 
-O certificado é liberado neste protótipo depois dos oito módulos e das duas autoavaliações. As autoavaliações são atividades de reflexão e não são necessárias para comprovar competência profissional; a regra de liberação pode ser alterada em `script.js` se a política do curso mudar.
+O certificado é gerado no próprio navegador após os oito módulos e as duas autoavaliações. Ele não tem validação externa: o registro local pode ser alterado e não há código de verificação institucional. As autoavaliações são atividades educativas de reflexão, não instrumentos validados de certificação profissional.
 
 ## Integração futura com Google Apps Script
 
-O cliente `backend-client.js` foi incluído nas páginas do curso, mas `backend-config.js` mantém `appsScriptUrl` vazio e `syncEnabled`/`shareAssessmentAnswers` como `false`. Assim, o cliente retorna sem criar iframe e não faz requisições ao Apps Script. Ative-o somente após confirmar o novo domínio, configurar `SITE_ORIGIN` no Apps Script, testar a implantação e implementar a interface de conta, consentimento e exclusão; até lá, o curso permanece funcional no modo local.
+A URL do Apps Script está vazia em `backend-config.js` e `syncEnabled` permanece `false`. O cliente de ponte não cria conexão nem envia dados. O projeto Apps Script ainda não tem ações de gravação, leitura ou exclusão, e o site ainda não oferece tela de adesão ou de gestão dos dados.
+
+A proposta é manter o curso aberto no modo local e oferecer uma opção separada para quem quiser sincronizar. A adesão seria explícita. Um código de recuperação permitiria continuar em outro dispositivo sem obrigar a informar e-mail; o e-mail poderia ser informado opcionalmente para recuperação ou para lembretes escolhidos pelo aluno. Notas e lembretes teriam consentimentos próprios, separados do progresso. A tela também precisará permitir consultar e apagar os dados individuais.
+
+A primeira etapa de sincronização deve guardar apenas o progresso. O armazenamento de notas e o envio de lembretes podem ser adicionados depois de testes, sempre opcionais. Chaves de serviços, como a do Gemini, ficam nas Script Properties do Apps Script e nunca no JavaScript público do site. A sincronização só deve ser ativada depois que o domínio personalizado, a implantação, o consentimento e a exclusão forem testados de ponta a ponta.
 
 ## Conteúdo e referências
 

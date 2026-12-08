@@ -56,12 +56,18 @@
     <section class="folha-secao">
       <h2>3. Prepare a conversa</h2>
       <div class="grade-campos">
-        <div><label for="contexto">Qual situação específica será conversada?</label><textarea id="contexto" rows="3"></textarea></div>
-        <div><label for="comportamento">Que comportamento observável quero descrever?</label><textarea id="comportamento" rows="3"></textarea></div>
-        <div><label for="impacto">Qual foi o impacto — e em quem?</label><textarea id="impacto" rows="3"></textarea></div>
-        <div><label for="intencao">Que pergunta aberta pode revelar outra perspectiva?</label><textarea id="intencao" rows="3" placeholder="Ex.: O que você estava tentando alcançar? Como você viu a situação?"></textarea></div>
-        <div><label for="proximo-passo">Que próximo passo ou mudança precisa ser combinado?</label><textarea id="proximo-passo" rows="3"></textarea></div>
-        <div><label for="apoio">Que apoio, recurso ou esclarecimento pode ajudar?</label><textarea id="apoio" rows="3"></textarea></div>
+        <div><label for="contexto">Qual situação específica será conversada?</label>
+          <small class="ajuda-campo" id="ajuda-contexto">Diga quando e onde aconteceu, sem generalizar. Ex.: na reunião de planejamento de terça-feira, durante a revisão do cronograma.</small><textarea id="contexto" rows="3" aria-describedby="ajuda-contexto"></textarea></div>
+        <div><label for="comportamento">Que comportamento observável quero descrever?</label>
+          <small class="ajuda-campo" id="ajuda-comportamento">Descreva o que você viu ou ouviu, sem rotular a pessoa. Ex.: a colega foi interrompida duas vezes antes de concluir a explicação.</small><textarea id="comportamento" rows="3" aria-describedby="ajuda-comportamento"></textarea></div>
+        <div><label for="impacto">Qual foi o impacto — e em quem?</label>
+          <small class="ajuda-campo" id="ajuda-impacto">Explique o efeito percebido e deixe espaço para correção. Ex.: o grupo não ouviu todos os dados e precisou retomar a decisão.</small><textarea id="impacto" rows="3" aria-describedby="ajuda-impacto"></textarea></div>
+        <div><label for="intencao">Que pergunta aberta pode revelar outra perspectiva?</label>
+          <small class="ajuda-campo" id="ajuda-intencao">Faça uma pergunta aberta e neutra. Ex.: “O que estava acontecendo para você naquele momento?”</small><textarea id="intencao" rows="3" placeholder="Ex.: O que você estava tentando alcançar? Como você viu a situação?" aria-describedby="ajuda-intencao"></textarea></div>
+        <div><label for="proximo-passo">Que próximo passo ou mudança precisa ser combinado?</label>
+          <small class="ajuda-campo" id="ajuda-proximo-passo">Combine uma ação observável e como verificar o avanço. Ex.: na próxima reunião, aguardar a conclusão e depois resumir o ponto antes de responder.</small><textarea id="proximo-passo" rows="3" aria-describedby="ajuda-proximo-passo"></textarea></div>
+        <div><label for="apoio">Que apoio, recurso ou esclarecimento pode ajudar?</label>
+          <small class="ajuda-campo" id="ajuda-apoio">Registre o recurso ou acordo que pode ajudar. Ex.: compartilhar a pauta antes da reunião e reservar cinco minutos para dúvidas.</small><textarea id="apoio" rows="3" aria-describedby="ajuda-apoio"></textarea></div>
       </div>
     </section>
 
@@ -97,7 +103,8 @@
         <li>Deixe claro o que será combinado, o apoio disponível e quando haverá revisão.</li>
         <li>Preserve confidencialidade e siga as políticas de RH aplicáveis; este guia não substitui procedimento institucional.</li>
       </ul>
-      <label for="revisao">Data e pauta de acompanhamento</label><textarea id="revisao" rows="3"></textarea>
+      <label for="revisao">Data e pauta de acompanhamento</label>
+          <small class="ajuda-campo" id="ajuda-revisao">Anote uma data e o tema a retomar, sem registrar detalhes confidenciais. Ex.: em duas semanas, rever como funcionou a nova dinâmica de fala.</small><textarea id="revisao" rows="3" aria-describedby="ajuda-revisao"></textarea>
     </section>
 
     <section class="folha-secao material-fontes">

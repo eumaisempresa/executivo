@@ -136,6 +136,35 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIn("Imprimir / salvar em PDF", material_text)
             self.assertIn("Salvar como PDF", material_text)
 
+    def test_every_support_field_has_a_specific_example(self):
+        materials = [
+            "materiais/plano-de-acao.html",
+            "materiais/guia-swot.html",
+            "materiais/guia-smart.html",
+            "materiais/modelos-feedback.html",
+            "materiais/apostila-curso.html",
+        ]
+        for relpath in materials:
+            path = ROOT / relpath
+            root = self.trees[path]
+            textareas = list(elements(root, "textarea"))
+            self.assertTrue(textareas, f"{relpath} has no fillable fields")
+            for field in textareas:
+                field_id = field.attrib.get("id", "")
+                help_id = field.attrib.get("aria-describedby", "")
+                self.assertTrue(help_id, f"{relpath}#{field_id} is missing aria-describedby")
+                help_text = next(
+                    (node for node in elements(root, "small") if node.attrib.get("id") == help_id),
+                    None,
+                )
+                self.assertIsNotNone(help_text, f"{relpath}#{field_id} has no visible help text")
+                self.assertIn("Ex.", text_content(help_text), f"{relpath}#{field_id} needs a concrete example")
+
+    def test_readme_no_longer_claims_materials_are_pending(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("Links de materiais pendentes", readme)
+        self.assertNotIn("Alguns materiais externos ainda exibem", readme)
+
     def test_module_hours_match_the_announced_total(self):
         hours = []
         for number in range(1, 9):

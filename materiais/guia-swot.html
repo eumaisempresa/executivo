@@ -37,8 +37,10 @@
       <h2>1. Defina o foco antes de preencher</h2>
       <p>Escolha uma unidade de análise concreta — por exemplo, uma equipe, um projeto ou uma iniciativa — e uma pergunta que ajude a tomar uma decisão.</p>
       <div class="grade-campos">
-        <div><label for="escopo">O que estamos analisando?</label><textarea id="escopo" rows="2" placeholder="Equipe, projeto, serviço ou iniciativa"></textarea></div>
-        <div><label for="pergunta">Que decisão ou desafio queremos esclarecer?</label><textarea id="pergunta" rows="2"></textarea></div>
+        <div><label for="escopo">O que estamos analisando?</label>
+          <small class="ajuda-campo" id="ajuda-escopo">Delimite uma equipe, projeto ou serviço e um período. Ex.: equipe de atendimento no próximo trimestre.</small><textarea id="escopo" rows="2" placeholder="Equipe, projeto, serviço ou iniciativa" aria-describedby="ajuda-escopo"></textarea></div>
+        <div><label for="pergunta">Que decisão ou desafio queremos esclarecer?</label>
+          <small class="ajuda-campo" id="ajuda-pergunta">Escreva a decisão que a análise deve apoiar. Ex.: como reduzir retrabalho sem aumentar o tempo de espera?</small><textarea id="pergunta" rows="2" aria-describedby="ajuda-pergunta"></textarea></div>
       </div>
     </section>
 
@@ -58,10 +60,14 @@
       <h2>3. Registre fatos, não apenas impressões</h2>
       <p>Inclua exemplos, dados disponíveis e a perspectiva de pessoas afetadas. Se ainda não souber se um item é verdadeiro, marque-o como hipótese a verificar.</p>
       <div class="grade-campos">
-        <div><label for="forcas">Forças: o que temos ou fazemos bem?</label><textarea id="forcas" rows="5"></textarea></div>
-        <div><label for="fraquezas">Fraquezas: que capacidade ou processo precisa melhorar?</label><textarea id="fraquezas" rows="5"></textarea></div>
-        <div><label for="oportunidades">Oportunidades: que mudança externa pode nos favorecer?</label><textarea id="oportunidades" rows="5"></textarea></div>
-        <div><label for="ameacas">Ameaças: que fator externo pode nos afetar?</label><textarea id="ameacas" rows="5"></textarea></div>
+        <div><label for="forcas">Forças: o que temos ou fazemos bem?</label>
+          <small class="ajuda-campo" id="ajuda-forcas">Registre uma capacidade interna e, se possível, sua evidência. Ex.: a equipe conhece as dez dúvidas mais frequentes, confirmadas no sistema.</small><textarea id="forcas" rows="5" aria-describedby="ajuda-forcas"></textarea></div>
+        <div><label for="fraquezas">Fraquezas: que capacidade ou processo precisa melhorar?</label>
+          <small class="ajuda-campo" id="ajuda-fraquezas">Descreva uma lacuna de processo ou recurso, sem culpar pessoas. Ex.: as instruções estão espalhadas em três arquivos desatualizados.</small><textarea id="fraquezas" rows="5" aria-describedby="ajuda-fraquezas"></textarea></div>
+        <div><label for="oportunidades">Oportunidades: que mudança externa pode nos favorecer?</label>
+          <small class="ajuda-campo" id="ajuda-oportunidades">Anote uma condição externa favorável. Ex.: a empresa lançará uma base de conhecimento no próximo mês.</small><textarea id="oportunidades" rows="5" aria-describedby="ajuda-oportunidades"></textarea></div>
+        <div><label for="ameacas">Ameaças: que fator externo pode nos afetar?</label>
+          <small class="ajuda-campo" id="ajuda-ameacas">Anote um risco externo e indique se é fato ou hipótese. Ex.: a procura pode aumentar no fim do ano; confirmar com os dados sazonais.</small><textarea id="ameacas" rows="5" aria-describedby="ajuda-ameacas"></textarea></div>
       </div>
     </section>
 
@@ -74,17 +80,22 @@
         <div><h3>Força + ameaça</h3><p>Que capacidade pode diminuir a exposição a um risco externo?</p></div>
         <div><h3>Fraqueza + ameaça</h3><p>O que podemos proteger, simplificar ou preparar para reduzir vulnerabilidade?</p></div>
       </div>
-      <label for="alternativas">Que alternativas surgiram ao cruzar os fatores?</label><textarea id="alternativas" rows="4"></textarea>
+      <label for="alternativas">Que alternativas surgiram ao cruzar os fatores?</label>
+          <small class="ajuda-campo" id="ajuda-alternativas">Combine dois fatores e proponha opções, sem escolher ainda. Ex.: usar a experiência da equipe para publicar respostas na nova base.</small><textarea id="alternativas" rows="4" aria-describedby="ajuda-alternativas"></textarea>
     </section>
 
     <section class="folha-secao">
       <h2>5. Escolha uma prioridade e transforme-a em ação</h2>
       <p>Priorize poucos pontos. Combine a ação com a ferramenta de metas SMART e registre como irá rever a decisão.</p>
       <div class="grade-campos">
-        <div><label for="prioridade">Qual ponto merece atenção primeiro, e por quê?</label><textarea id="prioridade" rows="3"></textarea></div>
-        <div><label for="acao">Qual será o próximo passo observável?</label><textarea id="acao" rows="3"></textarea></div>
-        <div><label for="responsavel">Quem participa e que apoio será necessário?</label><textarea id="responsavel" rows="3"></textarea></div>
-        <div><label for="indicador">Que evidência mostra progresso? Quando vamos revisar?</label><textarea id="indicador" rows="3"></textarea></div>
+        <div><label for="prioridade">Qual ponto merece atenção primeiro, e por quê?</label>
+          <small class="ajuda-campo" id="ajuda-prioridade">Escolha o ponto com maior efeito, urgência e evidência. Ex.: padronizar respostas porque o retrabalho aparece toda semana.</small><textarea id="prioridade" rows="3" aria-describedby="ajuda-prioridade"></textarea></div>
+        <div><label for="acao">Qual será o próximo passo observável?</label>
+          <small class="ajuda-campo" id="ajuda-acao">Comece com um verbo, uma entrega e uma data. Ex.: revisar as cinco respostas mais usadas até 15 de setembro.</small><textarea id="acao" rows="3" aria-describedby="ajuda-acao"></textarea></div>
+        <div><label for="responsavel">Quem participa e que apoio será necessário?</label>
+          <small class="ajuda-campo" id="ajuda-responsavel">Indique papéis e apoios, não dados pessoais. Ex.: coordenação valida o texto; duas pessoas da equipe testam.</small><textarea id="responsavel" rows="3" aria-describedby="ajuda-responsavel"></textarea></div>
+        <div><label for="indicador">Que evidência mostra progresso? Quando vamos revisar?</label>
+          <small class="ajuda-campo" id="ajuda-indicador">Defina o que observar e quando revisar. Ex.: contar dúvidas repetidas toda sexta-feira e comparar após um mês.</small><textarea id="indicador" rows="3" aria-describedby="ajuda-indicador"></textarea></div>
       </div>
     </section>
 
