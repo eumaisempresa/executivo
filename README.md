@@ -1,10 +1,10 @@
-# Curso Executivo de Liderança EU+
+# Catálogo EU⁺ Executivo
 
-Site educacional estático e gratuito para o Curso Executivo de Liderança EU⁺. O percurso reúne oito módulos, carga horária estimada de 19 horas, duas autoavaliações educativas, referências e cinco materiais de apoio orientados, com impressão ou PDF. O acesso não exige cadastro, e-mail nem pagamento. O progresso fica no navegador; não há sincronização entre dispositivos.
+Site educacional estático, gratuito e aberto. A raiz do site agora é o catálogo geral; o Curso Executivo de Liderança mantém uma pasta canônica própria, com oito módulos, duas autoavaliações educativas e cinco materiais de apoio. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
 
 ## Abrir o curso localmente
 
-É possível abrir `index.html` no navegador, mas executar um servidor local evita diferenças de comportamento entre navegadores e permite testar os caminhos como no site publicado. Com Python 3 instalado, na pasta do projeto execute:
+É possível abrir `index.html` no navegador, mas executar um servidor local evita diferenças de comportamento entre navegadores e permite testar os caminhos como no site publicado. A home do catálogo é `index.html`; a página do curso fica em `cursos/curso-executivo-lideranca/index.html`. Com Python 3 instalado, na pasta do projeto execute:
 
 ```bash
 python3 -m http.server 8000
@@ -21,30 +21,27 @@ python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -v
 ```
 
-A verificação cobre a estrutura dos documentos, destinos de links internos, arquivos JavaScript e CSS referenciados, a configuração ainda desativada do Apps Script, as respostas corretas dos quizzes e a consistência dos oito títulos da ementa. Para conferir a experiência interativa, abra os oito módulos, conclua os quizzes, responda às autoavaliações e verifique a tela do certificado no mesmo navegador.
+A verificação cobre os caminhos antigos e novos, os links internos, o catálogo, o estado desativado do Apps Script, os consentimentos, a recuperação por chave, as respostas dos quizzes e os requisitos do certificado. Para conferir a experiência interativa, abra os oito módulos, conclua os quizzes e as autoavaliações e confira o status na home do curso.
 
 ## Estrutura do projeto
 
-- `index.html`: página inicial, navegação por seções, visão geral, módulos, avaliações, materiais e progresso.
-- `style.css`: estilos compartilhados e tema visual. As páginas dos módulos usam componentes específicos mantidos nesta folha.
-- `script.js`: navegação por seções, progresso, quizzes e requisitos do certificado.
-- `avaliacoes.js`: questionários educativos de perfil e competências, renderização de resultados e registro local.
-- `backend-config.js`: endereço `/exec` do Apps Script informado, com sincronização desligada por padrão.
-- `backend-client.js`: cliente da ponte HTML Service; fica inerte enquanto a sincronização estiver desligada.
-- `modulos/modulo1.html` até `modulos/modulo8.html`: conteúdo, exercícios e quiz de cada módulo.
-- `avaliacoes/perfil.html` e `avaliacoes/diagnostico.html`: autoavaliações.
-- `certificado.html` e `concluido.html`: emissão local do certificado e próximos passos.
-- `materiais/`: plano de ação, guia SWOT, guia SMART, modelos de feedback e apostila, em páginas imprimíveis; os quatro últimos também têm PDFs para baixar.
-- `referencias.html`: fontes consultadas e notas sobre limites dos modelos usados no curso.
+- `index.html`: catálogo geral, preenchido a partir de `catalogo-cursos.json`.
+- `cursos/curso-executivo-lideranca/`: pasta canônica do curso atual, com suas páginas, scripts, estilos, avaliações, materiais e certificado.
+- `curso-executivo-lideranca.html`: atalho para a página do curso.
+- `catalogo.css` e `catalogo.js`: apresentação e leitura segura dos dados públicos do catálogo.
+- `validar-certificado.html`: consulta preparada, desativada até a publicação e os testes do backend.
+- `backend-config.js`: URL pública do Apps Script e controles desligados. Nunca coloque chaves secretas neste arquivo.
+- `apps-script/`: arquivos `.gs`, HTML de ponte, manifesto e instruções de instalação para a planilha.
+- As rotas antigas de módulos, avaliações e materiais foram preservadas como redirecionamentos. PDFs anteriores continuam disponíveis.
 - `tests/`: testes automáticos para regressões estruturais e curriculares.
 
 ## Como editar com segurança
 
 Ao alterar cores, tipografia, espaçamento, botões ou componentes comuns, edite `style.css`; não volte a inserir blocos extensos de `<style>` em cada módulo. O arquivo compartilhado contém regras-base e ajustes específicos de componentes, porque alguns módulos têm diagramas e cartões próprios.
 
-Cada página de módulo carrega `../style.css` e, para os scripts, `../backend-config.js`, `../backend-client.js` e `../script.js`, nessa ordem. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
+As páginas em `cursos/curso-executivo-lideranca/modulos/` usam `../style.css` e carregam `../backend-config.js`, `../backend-client.js` e `../script.js`. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
 
-As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas também em `index.html`, `certificado.html`, `concluido.html` e no teste curricular.
+As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `cursos/curso-executivo-lideranca/avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas na página do curso, no certificado, na página de conclusão e nos testes.
 
 ## Materiais de apoio
 
@@ -52,18 +49,18 @@ Os cinco materiais ficam abertos, sem cadastro. Os guias e a apostila trazem ins
 
 ## Progresso e certificado
 
-O site salva localmente no navegador o progresso dos oito módulos, as notas dos quizzes e os resultados resumidos das autoavaliações. As respostas brutas não são enviadas ao servidor nem sincronizadas com outro dispositivo. Os registros locais podem desaparecer quando os dados do site forem apagados ou a navegação privada for encerrada.
+O site salva localmente no navegador o progresso dos oito módulos, as notas dos quizzes e os resultados resumidos das autoavaliações. As respostas brutas não são enviadas ao servidor. Os registros locais podem desaparecer quando os dados do site forem apagados ou a navegação privada for encerrada. O navegador separa o armazenamento por endereço de origem; portanto, o progresso em `github.io`, no domínio próprio e em `localhost` é independente.
 
-O certificado é gerado no próprio navegador após os oito módulos e as duas autoavaliações. Ele não tem validação externa: o registro local pode ser alterado e não há código de verificação institucional. As autoavaliações são atividades educativas de reflexão, não instrumentos validados de certificação profissional.
+O certificado atual é gerado no navegador depois dos oito módulos e das duas autoavaliações. Ele não tem número nem validação externa. A página de consulta e a emissão com serial controlado estão preparadas, mas precisam do Apps Script ativo e de testes. O estado enviado pelo navegador também não comprova, sozinho, que uma pessoa respondeu de forma legítima; uma certificação com prova forte exige validação das atividades no servidor. As autoavaliações são exercícios educativos, não instrumentos psicométricos validados.
 
 ## Integração futura com Google Apps Script
 
-A URL do Apps Script está registrada em `backend-config.js`, mas `syncEnabled` permanece `false`. Por isso, o cliente de ponte não cria conexão nem envia dados. O projeto Apps Script ainda não tem ações de gravação, leitura ou exclusão, e o site ainda não oferece tela de adesão ou de gestão dos dados.
+A URL do Apps Script está registrada em `backend-config.js`, mas a sincronização e a validação de certificados permanecem `false`. A ponte não cria conexão nem envia dados. O pacote pronto para copiar para o projeto vinculado à planilha está em [`apps-script/README.md`](apps-script/README.md). Ele cria as abas para cursos, progresso, FAQ, perguntas em revisão e certificados.
 
-A proposta é manter o curso aberto no modo local e oferecer uma opção separada para quem quiser sincronizar. A adesão seria explícita. Um código de recuperação permitiria continuar em outro dispositivo sem obrigar a informar e-mail; o e-mail poderia ser informado opcionalmente para recuperação ou para lembretes escolhidos pelo aluno. Notas e lembretes teriam consentimentos próprios, separados do progresso. A tela também precisará permitir consultar e apagar os dados individuais.
+No Módulo 1 há um caminho para continuar sem cadastro e um formulário opcional que permanece desabilitado. Ele só habilita quando o site e o Apps Script estiverem ambos autorizados. O progresso exige consentimento próprio; o e-mail depende de um segundo consentimento e não é usado para lembretes ou ofertas. O registro usa um identificador e uma chave privada, que o aluno pode baixar para restaurar os dados em outro dispositivo. O site permite apagar o progresso remoto, os certificados associados e o progresso local deste navegador. Sem a chave, não há recuperação por e-mail.
 
-A primeira etapa de sincronização deve guardar apenas o progresso. O armazenamento de notas e o envio de lembretes podem ser adicionados depois de testes, sempre opcionais. Chaves de serviços, como a do Gemini, ficam nas Script Properties do Apps Script e nunca no JavaScript público do site. A sincronização só deve ser ativada depois que o domínio personalizado, a implantação, o consentimento e a exclusão forem testados de ponta a ponta.
+O pacote do Apps Script mantém `BACKEND_ENABLED`, `FAQ_ENABLED` e `CERTIFICATE_VALIDATION_ENABLED` desligados por padrão. A chave Gemini é lida de `GEMINI_API_KEY` nas Script Properties. `instalarGatilhoRevisaoFAQ()` cria a rotina instalável que revisa perguntas novas a cada 15 minutos, depois da configuração e autorização do proprietário. Notas e lembretes não são gravados nesta etapa. Só ative cada recurso após confirmar o domínio e testar cadastro, salvamento, leitura, exclusão, FAQ e consulta do certificado.
 
 ## Conteúdo e referências
 
-As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.
+As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `cursos/curso-executivo-lideranca/referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.

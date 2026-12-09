@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060E18">
+  <title>Reflexão sobre competências de liderança | Curso EU+</title>
+  <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../backend-config.js" defer></script>
+  <script src="../backend-client.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../avaliacoes.js" defer></script>
+</head>
+<body class="pagina-ferramenta">
+  <header class="topbar"><a class="marca" href="../index.html"><span class="marca-simbolo">EU<sup>+</sup></span><span class="marca-divisor" aria-hidden="true"></span><span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span></a><a class="texto-link" href="../index.html#avaliacoes">← Voltar ao curso</a></header>
+  <main class="pagina-conteudo">
+    <div class="trilha"><a href="../index.html">Início</a><span>/</span><a href="../index.html#avaliacoes">Autoavaliações</a><span>/</span><span>Competências</span></div>
+    <section id="introducaoDiagnostico" class="painel-introducao">
+      <p class="sobretitulo">AUTOREFLEXÃO · CERCA DE 10 MIN</p><h1>Reflexão sobre competências de liderança</h1>
+      <p>Considere sua prática recente, não apenas suas intenções. Para cada afirmação, escolha a frequência que melhor descreve seu comportamento atual.</p>
+      <div class="nota-citacao"><strong>Escala:</strong> 1 = raramente · 2 = às vezes · 3 = com frequência · 4 = quase sempre · 5 = sempre.</div>
+      <div class="nota-citacao"><strong>Limite:</strong> este roteiro é uma ferramenta educativa de autorrelato, não um diagnóstico psicológico nem uma avaliação profissional validada. As sugestões são pontos de partida; adapte-as à sua realidade.</div>
+      <button type="button" class="botao botao-principal" onclick="iniciarDiagnostico()">Iniciar reflexão →</button>
+    </section>
+    <section id="questionarioDiagnostico" class="painel-questionario" tabindex="-1" hidden aria-labelledby="tituloPerguntasDiagnostico">
+      <p class="sobretitulo">20 AFIRMAÇÕES · 5 ÁREAS</p><h1 id="tituloPerguntasDiagnostico">Como está sua prática hoje?</h1>
+      <p>Escolha uma nota para cada afirmação. Você pode mudar a resposta antes de ver o resultado.</p>
+      <p class="legenda-escala-geral" aria-hidden="true"><span>1 · Raramente</span><span>2 · Às vezes</span><span>3 · Com frequência</span><span>4 · Quase sempre</span><span>5 · Sempre</span></p>
+      <p id="statusPerguntasDiagnostico" class="status-pergunta" role="status"></p>
+      <div id="listaPerguntasDiagnostico"></div>
+      <button type="button" id="botaoResultadoDiagnostico" class="botao botao-principal" onclick="calcularDiagnostico()">Ver meu resumo →</button>
+    </section>
+    <section id="resultadoDiagnostico" class="painel-resultado" tabindex="-1" hidden aria-labelledby="tituloResultadoDiagnostico">
+      <p class="sobretitulo">SEU PONTO DE PARTIDA</p><h1 id="tituloResultadoDiagnostico">Resumo de competências</h1>
+      <p id="resumoDiagnostico" class="resumo-resultado"></p><div id="relatorioDiagnostico" class="lista-resultados"></div>
+      <div class="nota-citacao"><strong>Leitura responsável:</strong> uma nota maior não comprova competência; uma nota menor não é um julgamento. Use o resultado para escolher uma prática específica e depois observe o que mudou.</div>
+      <div class="acoes-resultado"><button type="button" class="botao botao-secundario" onclick="reiniciarDiagnostico()">Refazer diagnóstico</button><button type="button" class="botao botao-principal" onclick="window.print()">Imprimir / salvar em PDF</button><a class="texto-link" href="../index.html#avaliacoes">Voltar às autoavaliações</a></div>
+    </section>
+  </main>
+  <footer class="rodape-site">
+  <div class="rodape-hierarquia" aria-label="Hierarquia institucional">
+    <span>Ecossistema EU⁺</span><span aria-hidden="true">›</span>
+    <span>EU⁺ Empresa</span><span aria-hidden="true">›</span>
+    <strong>EU⁺ Executivo</strong><span aria-hidden="true">›</span>
+    <span>Curso Executivo de Liderança</span>
+  </div>
+  <p class="rodape-slogan">“Você é o EU. Nós somos o + que soma com você.”</p>
+  <nav class="rodape-canais" aria-label="Contatos e canais oficiais">
+    <a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Portal EU⁺ Empresa</a>
+    <a href="https://www.linkedin.com/company/eumaisempresa/" target="_blank" rel="noopener noreferrer">LinkedIn · EU⁺ Empresa</a>
+    <a href="https://www.instagram.com/eumaisempresa/" target="_blank" rel="noopener noreferrer">Instagram · @eumaisempresa</a>
+    <a href="https://www.instagram.com/eumaisexecutivo/" target="_blank" rel="noopener noreferrer">Instagram · @eumaisexecutivo</a>
+    <a href="https://wa.me/5527998131806" target="_blank" rel="noopener noreferrer">WhatsApp · +55 27 99813-1806</a>
+    <a href="mailto:eumaisempresa@gmail.com">E-mail · eumaisempresa@gmail.com</a>
+  </nav>
+  <nav class="rodape-apoio" aria-label="Links do curso">
+    <a href="../index.html#inicio">Início do curso</a>
+    <a href="../referencias.html">Fontes e referências</a>
+  </nav>
+  <small class="rodape-copyright">© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
+</footer>
+</body>
+</html>

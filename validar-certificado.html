@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071522">
+  <meta name="description" content="Consulte a validade de um certificado EU+ Executivo pelo número de registro.">
+  <title>Validar certificado | EU⁺ Executivo</title>
+  <link rel="stylesheet" href="catalogo.css"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="backend-config.js" defer></script><script src="backend-client.js" defer></script><script src="validar-certificado.js" defer></script>
+</head>
+<body class="catalogo">
+  <header class="cabecalho-catalogo"><a class="marca-catalogo" href="index.html"><span class="marca-simbolo">EU<sup>+</sup></span><span class="marca-divisor" aria-hidden="true"></span><span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span></a><a class="link-validacao" href="index.html">Voltar ao catálogo</a></header>
+  <main class="secao-cursos">
+    <p class="sobretitulo">REGISTRO INSTITUCIONAL</p><h1>Validar certificado</h1>
+    <p>Digite o número de registro impresso no certificado. Quando a validação for ativada, a página exibirá apenas o nome mascarado, o curso e a data de conclusão.</p>
+    <form id="formValidacao" class="cartao-curso" novalidate>
+      <label for="numeroCertificado"><strong>Número do certificado</strong></label>
+      <input id="numeroCertificado" name="numeroCertificado" maxlength="80" autocomplete="off" required placeholder="Ex.: EU-LID-2026-000001" style="display:block;width:min(100%,520px);margin:.65rem 0;padding:.8rem;border:1px solid #b9c5c8;border-radius:5px;font:inherit">
+      <button class="botao-catalogo" type="submit">Consultar número</button>
+    </form>
+    <p id="resultadoValidacao" role="status" aria-live="polite" class="nota-catalogo">A consulta externa ainda está desativada. Nenhum número foi enviado.</p>
+  </main>
+  <footer class="rodape-catalogo"><div class="rodape-hierarquia"><span>Ecossistema EU⁺</span><span aria-hidden="true">›</span><span>EU⁺ Empresa</span><span aria-hidden="true">›</span><strong>EU⁺ Executivo</strong></div><small>Os certificados locais atuais ainda não têm número verificável em servidor.</small></footer>
+</body>
+</html>

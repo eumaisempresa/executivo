@@ -4,7 +4,8 @@
 (function () {
   'use strict';
   const config = window.EUPlusBackendConfig;
-  if (!config || config.syncEnabled !== true || !config.appsScriptUrl) return;
+  const bridgeAllowed = config && (config.syncEnabled === true || config.certificateValidationEnabled === true);
+  if (!bridgeAllowed || !config.appsScriptUrl) return;
 
   const scriptUrl = String(config.appsScriptUrl);
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(scriptUrl)) {

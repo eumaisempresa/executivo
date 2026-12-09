@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><base target="_top"><meta charset="utf-8"></head>
+<body>
+<script>
+  'use strict';
+  const CHANNEL = 'euplus-course-v1';
+  const ALLOWED_ORIGINS = <?!= allowedOriginsJson ?>;
+  let siteOrigin = '';
+
+  function originPermitida(origin) {
+    return ALLOWED_ORIGINS.indexOf(origin) !== -1;
+  }
+
+  function enviar(mensagem) {
+    if (!siteOrigin) return;
+    window.parent.postMessage(Object.assign({ channel: CHANNEL }, mensagem), siteOrigin);
+  }
+
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || !originPermitida(event.origin)) return;
+    const data = event.data;
+    if (!data || data.channel !== CHANNEL || data.type !== 'request') return;
+    siteOrigin = event.origin;
+    if (typeof data.requestId !== 'string' || data.requestId.length > 120) return;
+    if (typeof data.action !== 'string' || !data.payload || typeof data.payload !== 'object') {
+      enviar({ type: 'response', requestId: data.requestId, ok: false, error: 'Solicitação inválida.' });
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(function (result) {
+        enviar({ type: 'response', requestId: data.requestId, ok: true, result: result });
+      })
+      .withFailureHandler(function (error) {
+        const message = error && error.message ? error.message : 'Falha no serviço.';
+        enviar({ type: 'response', requestId: data.requestId, ok: false, error: message });
+      })
+      .backendRequest(data.action, data.payload);
+  });
+
+  window.parent.postMessage({ channel: CHANNEL, type: 'ready' }, '*');
+</script>
+</body>
+</html>

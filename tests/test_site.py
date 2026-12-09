@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -6,6 +7,7 @@ from urllib.parse import unquote, urlsplit
 import html5lib
 
 ROOT = Path(__file__).resolve().parents[1]
+COURSE = ROOT / "cursos" / "curso-executivo-lideranca"
 HTML_NS = "{http://www.w3.org/1999/xhtml}"
 
 
@@ -49,11 +51,10 @@ class SiteIntegrityTests(unittest.TestCase):
                     if target == page.resolve():
                         target_ids = ids
                     else:
-                        target_ids = {
-                            node.attrib["id"]
-                            for node in self.trees.get(target, tree(target)).iter()
-                            if "id" in node.attrib
-                        }
+                        target_tree = self.trees.get(target)
+                        if target_tree is None:
+                            target_tree = tree(target)
+                        target_ids = {node.attrib["id"] for node in target_tree.iter() if "id" in node.attrib}
                     self.assertIn(unquote(parts.fragment), target_ids, f"{page.relative_to(ROOT)} -> {href}")
 
     def test_local_scripts_and_stylesheets_exist(self):
@@ -68,115 +69,182 @@ class SiteIntegrityTests(unittest.TestCase):
                     target = (page.parent / unquote(parts.path)).resolve()
                     self.assertTrue(target.is_file(), f"{page.relative_to(ROOT)} loads missing {value}")
 
-    def test_apps_script_backend_is_disabled_until_deployed(self):
-        config = (ROOT / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn('appsScriptUrl: "https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec"', config)
-        self.assertIn("syncEnabled: false", config)
-        self.assertIn("shareAssessmentAnswers: false", config)
+    def test_apps_script_configs_stay_disabled_and_secret_free(self):
+        expected_url = 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec'
+        for path in [ROOT / "backend-config.js", COURSE / "backend-config.js"]:
+            config = path.read_text(encoding="utf-8")
+            self.assertIn(expected_url, config)
+            self.assertIn('syncEnabled: false', config)
+            self.assertIn('certificateValidationEnabled: false', config)
+            self.assertIn('shareAssessmentAnswers: false', config)
+            self.assertNotIn('GEMINI_API_KEY', config)
         client = (ROOT / "backend-client.js").read_text(encoding="utf-8")
-        self.assertIn("config.syncEnabled !== true || !config.appsScriptUrl", client)
-        for page, root in self.trees.items():
-            expected_path = "../backend-config.js" if page.parent != ROOT else "backend-config.js"
-            script_sources = [node.attrib.get("src", "") for node in elements(root, "script")]
-            self.assertIn(expected_path, script_sources, f"{page.relative_to(ROOT)} must load backend configuration")
+        self.assertIn("config.syncEnabled === true || config.certificateValidationEnabled === true", client)
+        course_pages = [page for page in self.pages if COURSE in page.parents]
+        for page in course_pages:
+            root = self.trees[page]
+            expected_path = "../backend-config.js" if page.parent != COURSE else "backend-config.js"
+            scripts = [node.attrib.get("src", "") for node in elements(root, "script")]
+            self.assertIn(expected_path, scripts, f"{page.relative_to(ROOT)} must load backend configuration")
 
-    def test_each_module_has_a_complete_five_question_quiz(self):
+    def test_catalogue_lists_the_canonical_course(self):
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        self.assertEqual("lideranca-executiva-001", catalogue["cursos"][0]["courseId"])
+        target = ROOT / catalogue["cursos"][0]["url"]
+        self.assertTrue(target.is_file())
+        self.assertTrue((ROOT / "validar-certificado.html").is_file())
+        self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
+
+    def test_legacy_routes_redirect_to_canonical_course(self):
+        expected = {
+            ROOT / "certificado.html": "cursos/curso-executivo-lideranca/certificado.html",
+            ROOT / "concluido.html": "cursos/curso-executivo-lideranca/concluido.html",
+            ROOT / "referencias.html": "cursos/curso-executivo-lideranca/referencias.html",
+        }
         for number in range(1, 9):
-            path = ROOT / "modulos" / f"modulo{number}.html"
+            expected[ROOT / "modulos" / f"modulo{number}.html"] = f"../cursos/curso-executivo-lideranca/modulos/modulo{number}.html"
+        for name in ["perfil", "diagnostico"]:
+            expected[ROOT / "avaliacoes" / f"{name}.html"] = f"../cursos/curso-executivo-lideranca/avaliacoes/{name}.html"
+        for page, target in expected.items():
+            self.assertTrue(page.is_file())
+            self.assertIn(target, page.read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "curso-executivo-lideranca.html").is_file())
+
+    def test_course_home_identifies_modules_and_assessment_requirements(self):
+        home = self.trees[COURSE / "index.html"]
+        content = text_content(home)
+        self.assertIn("Status dos módulos", content)
+        self.assertIn("Requisitos das autoavaliações", content)
+        for module in range(1, 9):
+            node = next((item for item in elements(home, "li") if item.attrib.get("data-status-modulo") == str(module)), None)
+            self.assertIsNotNone(node, f"Module {module} needs an individual status row")
+        js = (COURSE / "script.js").read_text(encoding="utf-8")
+        self.assertIn("Progresso.moduloConcluido(numero)", js)
+        self.assertIn("pendenciasCertificado", js)
+        self.assertIn("data-status-modulo", js)
+
+    def test_module_one_explains_optional_registration_and_no_collection_yet(self):
+        module = self.trees[COURSE / "modulos" / "modulo1.html"]
+        text = text_content(module)
+        self.assertIn("Continuar sem cadastro", text)
+        self.assertIn("opcionais", text)
+        self.assertIn("não envia nem armazena seu e-mail", text)
+        inputs = list(elements(module, "input"))
+        email = next(node for node in inputs if node.attrib.get("id") == "emailFuturo")
+        self.assertIn("disabled", email.attrib)
+        self.assertIn("consentimentoEmail", {node.attrib.get("id") for node in inputs})
+        self.assertIn("consentimentoProgresso", {node.attrib.get("id") for node in inputs})
+        self.assertTrue(any(node.attrib.get("id") == "botaoSalvarProgresso" and "disabled" in node.attrib
+                            for node in elements(module, "button")))
+        self.assertTrue(any(node.attrib.get("id") == "botaoApagarDados" for node in elements(module, "button")))
+        js = (COURSE / "script.js").read_text(encoding="utf-8")
+        self.assertIn("saveProgress", js)
+        self.assertIn("getProgress", js)
+        self.assertIn("deleteMyData", js)
+        self.assertIn("syncEnabled === true", js)
+        self.assertIn("formatarProgressoRemoto", js)
+        self.assertIn("randomUUID", js)
+
+    def test_module_eight_prints_lesson_and_links_to_real_certificate(self):
+        module = self.trees[COURSE / "modulos" / "modulo8.html"]
+        text = text_content(module)
+        self.assertIn("Imprimir / salvar esta aula", text)
+        self.assertIn("Verificar requisitos e acessar o certificado", text)
+        self.assertNotIn("Salvar / Imprimir Certificado", text)
+
+    def test_each_module_has_complete_five_question_quiz(self):
+        for number in range(1, 9):
+            path = COURSE / "modulos" / f"modulo{number}.html"
             root = self.trees[path]
-            questions = list(elements(root, "div"))
-            questions = [node for node in questions if "pergunta-quiz" in node.attrib.get("class", "").split()]
+            questions = [node for node in elements(root, "div") if "pergunta-quiz" in node.attrib.get("class", "").split()]
             self.assertEqual(5, len(questions), f"{path.name}: expected five quiz questions")
             for question in questions:
                 choices = [node for node in elements(question, "div") if "opcao-quiz" in node.attrib.get("class", "").split()]
                 self.assertEqual(4, len(choices), f"{path.name}, {question.attrib.get('data-num')}: expected four choices")
-                self.assertEqual(1, sum(node.attrib.get("data-correta") == "true" for node in choices), f"{path.name}, {question.attrib.get('data-num')}: exactly one correct choice")
+                self.assertEqual(1, sum(node.attrib.get("data-correta") == "true" for node in choices))
 
     def test_course_syllabus_is_consistent(self):
         expected = [
-            "Fundamentos da Liderança e Gestão",
-            "Autoconhecimento e Inteligência Emocional",
-            "Estilos de Liderança e Flexibilidade",
-            "Pensamento Estratégico e Visão",
-            "Gestão de Pessoas e Desenvolvimento de Equipes",
-            "Comunicação Eficaz e Influência",
-            "Liderando Mudanças",
-            "Ética e Legado do Líder",
+            "Fundamentos da Liderança e Gestão", "Autoconhecimento e Inteligência Emocional",
+            "Estilos de Liderança e Flexibilidade", "Pensamento Estratégico e Visão",
+            "Gestão de Pessoas e Desenvolvimento de Equipes", "Comunicação Eficaz e Influência",
+            "Liderando Mudanças", "Ética e Legado do Líder",
         ]
-        index = self.trees[ROOT / "index.html"]
-        certificate = self.trees[ROOT / "certificado.html"]
-        final_module = self.trees[ROOT / "modulos" / "modulo8.html"]
-        index_text = text_content(index)
-        certificate_text = text_content(certificate)
-        final_text = text_content(final_module)
+        index = self.trees[COURSE / "index.html"]
+        certificate = self.trees[COURSE / "certificado.html"]
+        final_module = self.trees[COURSE / "modulos" / "modulo8.html"]
         for title in expected:
-            self.assertIn(title, index_text)
-            self.assertIn(title, certificate_text)
-            self.assertIn(title, final_text)
+            self.assertIn(title, text_content(index))
+            self.assertIn(title, text_content(certificate))
+            self.assertIn(title, text_content(final_module))
 
     def test_support_materials_are_integrated_and_printable(self):
-        index = self.trees[ROOT / "index.html"]
+        index = self.trees[COURSE / "index.html"]
         index_text = text_content(index)
         self.assertNotIn("LINK A INSERIR", index_text)
-        self.assertTrue((ROOT / "materiais" / "plano-de-acao.html").is_file())
+        self.assertTrue((COURSE / "materiais" / "plano-de-acao.html").is_file())
         materials = {
             "Manual prático da análise SWOT": "guia-swot",
             "Guia prático de metas SMART": "guia-smart",
             "Modelos de feedback e desempenho": "modelos-feedback",
             "Apostila de apoio do curso": "apostila-curso",
         }
-        index_anchors = [node.attrib.get("href", "") for node in elements(index, "a")]
+        anchors = [node.attrib.get("href", "") for node in elements(index, "a")]
         for title, stem in materials.items():
-            page = ROOT / "materiais" / f"{stem}.html"
-            pdf = ROOT / "materiais" / f"{stem}.pdf"
+            page = COURSE / "materiais" / f"{stem}.html"
+            pdf = COURSE / "materiais" / f"{stem}.pdf"
             self.assertIn(title, index_text)
-            self.assertTrue(page.is_file(), f"Missing material page: {page.name}")
-            self.assertTrue(pdf.is_file(), f"Missing downloadable PDF: {pdf.name}")
-            self.assertIn(f"materiais/{stem}.html", index_anchors)
-            self.assertIn(f"materiais/{stem}.pdf", index_anchors)
+            self.assertTrue(page.is_file())
+            self.assertTrue(pdf.is_file())
+            self.assertIn(f"materiais/{stem}.html", anchors)
+            self.assertIn(f"materiais/{stem}.pdf", anchors)
             material_text = text_content(self.trees[page])
             self.assertIn("Imprimir / salvar em PDF", material_text)
             self.assertIn("Salvar como PDF", material_text)
 
     def test_every_support_field_has_a_specific_example(self):
-        materials = [
-            "materiais/plano-de-acao.html",
-            "materiais/guia-swot.html",
-            "materiais/guia-smart.html",
-            "materiais/modelos-feedback.html",
-            "materiais/apostila-curso.html",
-        ]
-        for relpath in materials:
-            path = ROOT / relpath
+        materials = ["plano-de-acao", "guia-swot", "guia-smart", "modelos-feedback", "apostila-curso"]
+        for stem in materials:
+            path = COURSE / "materiais" / f"{stem}.html"
             root = self.trees[path]
             textareas = list(elements(root, "textarea"))
-            self.assertTrue(textareas, f"{relpath} has no fillable fields")
+            self.assertTrue(textareas, f"{path.relative_to(ROOT)} has no fillable fields")
             for field in textareas:
                 field_id = field.attrib.get("id", "")
                 help_id = field.attrib.get("aria-describedby", "")
-                self.assertTrue(help_id, f"{relpath}#{field_id} is missing aria-describedby")
-                help_text = next(
-                    (node for node in elements(root, "small") if node.attrib.get("id") == help_id),
-                    None,
-                )
-                self.assertIsNotNone(help_text, f"{relpath}#{field_id} has no visible help text")
-                self.assertIn("Ex.", text_content(help_text), f"{relpath}#{field_id} needs a concrete example")
+                self.assertTrue(help_id, f"{path.name}#{field_id} is missing aria-describedby")
+                help_text = next((node for node in elements(root, "small") if node.attrib.get("id") == help_id), None)
+                self.assertIsNotNone(help_text, f"{path.name}#{field_id} has no visible help text")
+                self.assertIn("Ex.", text_content(help_text), f"{path.name}#{field_id} needs a concrete example")
 
-    def test_readme_no_longer_claims_materials_are_pending(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertNotIn("Links de materiais pendentes", readme)
-        self.assertNotIn("Alguns materiais externos ainda exibem", readme)
+    def test_apps_script_package_has_setup_faq_and_certificate_controls(self):
+        setup = (ROOT / "apps-script" / "Setup.gs").read_text(encoding="utf-8")
+        backend = (ROOT / "apps-script" / "Backend.gs").read_text(encoding="utf-8")
+        faq = (ROOT / "apps-script" / "FAQ.gs").read_text(encoding="utf-8")
+        for sheet_name in ["Cursos", "Progresso", "FAQ", "PerguntasFAQ", "Certificados"]:
+            self.assertIn(sheet_name, setup)
+        for toggle in ["BACKEND_ENABLED", "FAQ_ENABLED", "CERTIFICATE_VALIDATION_ENABLED"]:
+            self.assertIn(toggle, setup)
+        self.assertIn("instalarGatilhoRevisaoFAQ", faq)
+        self.assertIn("everyMinutes(15)", faq)
+        self.assertIn("GEMINI_API_KEY", faq)
+        self.assertIn("x-goog-api-key", faq)
+        self.assertIn("deleteMyData", backend)
+        self.assertIn("EU-", backend)
+        self.assertIn("mascararNome_", backend)
+        self.assertIn("ALLOWED_SITE_ORIGINS", backend)
+        self.assertNotRegex(faq, r"AIza[0-9A-Za-z_-]{20,}")
 
-    def test_module_hours_match_the_announced_total(self):
+    def test_module_hours_match_announced_total(self):
         hours = []
         for number in range(1, 9):
-            page = (ROOT / "modulos" / f"modulo{number}.html").read_text(encoding="utf-8")
+            page = (COURSE / "modulos" / f"modulo{number}.html").read_text(encoding="utf-8")
             match = re.search(r"Tempo estimado:</strong>\s*([0-9]+(?:[.,][0-9]+)?) horas", page)
-            self.assertIsNotNone(match, f"Módulo {number} is missing its estimated duration")
+            self.assertIsNotNone(match, f"Module {number} is missing its estimated duration")
             hours.append(float(match.group(1).replace(",", ".")))
         self.assertEqual(19, sum(hours))
-        self.assertIn("19 horas", text_content(self.trees[ROOT / "index.html"]))
-        self.assertIn("19 horas", text_content(self.trees[ROOT / "certificado.html"]))
+        self.assertIn("19 horas", text_content(self.trees[COURSE / "index.html"]))
+        self.assertIn("19 horas", text_content(self.trees[COURSE / "certificado.html"]))
 
 
 if __name__ == "__main__":
