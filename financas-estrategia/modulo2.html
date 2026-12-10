@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 2 — Árvore de direcionadores: volume, mix e preço | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 2 DE 7</span>
+<h1>Árvore de direcionadores: volume, mix e preço</h1>
+<div class="card"><b>Objetivos</b><ul><li>Explicar o resultado, e não só reportá-lo.</li><li>Montar uma árvore de direcionadores.</li><li>Decompor a variação da margem em volume, mix e preço.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Direcionador</h3>
+<p>É a variável operacional que, ao mudar, move o resultado. Receita é consequência; clientes ativos, frequência, ticket, preço e perdas são direcionadores. Exemplo: receita = clientes ativos × pedidos por cliente × ticket médio.</p>
+<h3>2. Quatro princípios</h3>
+<p>(1) Cada nível soma ou multiplica o de cima, sem sobreposição. (2) Separe alavanca (você controla) de contexto. (3) Meça resultado, e não esforço. (4) Toda variação se explica por volume, preço e mix.</p>
+<h3>3. Decomposição da margem</h3>
+<p><b>Volume</b> = (unidades totais do mês 2 − do mês 1) × margem média por unidade do mês 1. <b>Mix</b> = unidades totais do mês 2 × soma de [(participação 2 − participação 1) × margem unitária do mês 1]. <b>Preço</b> = soma de [unidades do mês 2 × (margem unitária 2 − margem unitária 1)]. A soma dos três deve fechar com a variação total.</p>
+<h3>4. Correlação não é causa</h3>
+<p>Se o ticket subiu no mês em que você mudou o preço, é um indício. Compare com clientes não afetados e teste em parte da carteira.</p>
+<div class="card"><b>Reflexão</b><p>Qual resultado seu você explica por inércia ou sorte, sem uma decisão associada?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Distribuidora Vale Verde, mês 1 → mês 2 (preço · custo · unidades):</p>
+<table><tr><th>Produto</th><th>Mês 1</th><th>Mês 2</th></tr><tr><td>A Básicos</td><td>40 · 36 · 10.000</td><td>40 · 36 · 11.000</td></tr><tr><td>B Frios</td><td>60 · 48 · 4.000</td><td>60 · 48 · 3.000</td></tr><tr><td>C Bebidas</td><td>30 · 24 · 6.000</td><td>29 · 24 · 6.000</td></tr></table>
+<p class="mu">Margem total: R$ 124.000 → R$ 110.000. Calcule os efeitos (use sinal de menos para queda, como -8000).</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>Unidades totais</td><td>20.000 nos dois meses; margem unitária mês 1: A 4, B 12, C 6</td></tr><tr><td>Volume</td><td>(20.000 − 20.000) × 6,20 = <b>0</b></td></tr><tr><td>Mix</td><td>20.000 × (0,05×4 − 0,05×12 + 0) = <b>−8.000</b></td></tr><tr><td>Preço</td><td>6.000 × (5 − 6) = <b>−6.000</b></td></tr><tr><td>Conferência</td><td>0 − 8.000 − 6.000 = −14.000 = 110.000 − 124.000 ✅</td></tr></table><p>O volume de A subiu e foi comemorado, mas a margem caiu: menos Frios (mix) e desconto em Bebidas (preço).</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo3.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:2,quiz:[
+{q:"Um direcionador é:",o:["Qualquer número da DRE","A variável operacional que move o resultado","O total da receita","O custo fixo da área"],a:1,e:"Receita é consequência; o direcionador está antes dela."},
+{q:"Qual destes é um indicador de resultado, e não de esforço?",o:["Ligações realizadas","Propostas enviadas","Margem de contribuição","Visitas feitas"],a:2,e:"Esforço é o que se faz; resultado é o que se obtém."},
+{q:"O efeito mix aparece quando:",o:["O preço de todos os itens sobe","A composição das vendas muda entre itens de margens diferentes","O volume total cai","O prazo de recebimento aumenta"],a:1,e:"Vender mais do que paga mal e menos do que paga bem derruba a margem."},
+{q:"A soma dos efeitos volume, mix e preço deve ser igual a:",o:["À variação da receita","Ao custo fixo","À variação total da margem","A zero"],a:2,e:"Se não fechar, há erro de conta ou sobreposição."},
+{q:"O ticket subiu no mês em que a política de preço mudou. Isso é:",o:["Prova de causa","Um indício, que precisa de teste ou comparação","Irrelevante","Prova de erro"],a:1,e:"Correlação não é causa; compare com um grupo não afetado."}],
+caso:{campos:[{l:"Efeito volume (R$):",v:0,t:1},{l:"Efeito mix (R$):",v:-8000,t:1},{l:"Efeito preço (R$):",v:-6000,t:1}]}};modulo()</script></body></html>
