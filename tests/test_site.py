@@ -148,6 +148,8 @@ class SiteIntegrityTests(unittest.TestCase):
             root = self.trees[COURSE / "modulos" / f"modulo{number}.html"]
             body = next(elements(root, "body"))
             self.assertEqual(str(number), body.attrib.get("data-modulo"))
+            self.assertIn("../style.css?v=popup-2026-12-10", [node.attrib.get("href") for node in elements(root, "link")])
+            self.assertIn("../script.js?v=popup-2026-12-10", [node.attrib.get("src") for node in elements(root, "script")])
         js = (COURSE / "script.js").read_text(encoding="utf-8")
         self.assertIn("Cadastre-se para salvar seu andamento do curso", js)
         self.assertIn("Continuar sem cadastro", js)
