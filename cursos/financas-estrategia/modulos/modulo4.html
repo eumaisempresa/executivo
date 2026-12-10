@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 4 — Retorno sobre o capital e criação de valor | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 4 DE 7</span>
+<h1>Retorno sobre o capital e criação de valor</h1>
+<div class="card"><b>Objetivos</b><ul><li>Calcular ROIC e EVA de uma unidade.</li><li>Avaliar um investimento com VPL e payback.</li><li>Achar a premissa que derruba o projeto.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Lucro não prova valor</h3>
+<p>Só há criação de valor quando o retorno do capital supera o custo desse capital. <b>NOPAT</b> = EBIT × (1 − alíquota). <b>Capital empregado</b> = capital de giro líquido + ativos usados. <b>ROIC</b> = NOPAT ÷ capital empregado. <b>EVA</b> = NOPAT − (WACC × capital empregado).</p>
+<h3>2. Avaliar um investimento</h3>
+<p><b>VPL</b> = soma dos fluxos descontados − investimento. Cada fluxo é multiplicado pelo fator de desconto do ano. <b>Payback</b> é o tempo para recuperar o investimento, mas ignora o custo do capital e o que vem depois.</p>
+<h3>3. Premissa crítica</h3>
+<p>Queda máxima dos fluxos antes de o VPL zerar = 1 − (investimento ÷ soma dos valores presentes). Mostra onde concentrar a diligência.</p>
+<div class="card"><b>Reflexão</b><p>Que investimento da sua área você defenderia hoje? Que premissa, se errada, o derrubaria?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Atacado Horizonte. <b>A)</b> EBIT R$ 540.000; alíquota 34%; capital de giro líquido R$ 1.300.000; imobilizado R$ 1.100.000; WACC 12%. <b>B)</b> Investimento de R$ 1.000.000 em câmara fria, fluxos anuais de 250.000, 350.000, 400.000, 400.000 e 400.000, com fatores de desconto a 12% de 0,8929; 0,7972; 0,7118; 0,6355 e 0,5674.</p><p class="mu">Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>NOPAT</td><td>540.000 × 0,66 = 356.400</td></tr><tr><td>ROIC</td><td>356.400 ÷ 2.400.000 = <b>14,85%</b></td></tr><tr><td>EVA</td><td>356.400 − 0,12 × 2.400.000 = <b>68.400</b></td></tr><tr><td>Valores presentes</td><td>223.225 + 279.020 + 284.720 + 254.200 + 226.960 = 1.268.125</td></tr><tr><td>VPL</td><td>1.268.125 − 1.000.000 ≈ <b>268.100</b>; payback 3,0 anos</td></tr><tr><td>Queda máxima</td><td>1 − 1.000.000 ÷ 1.268.125 ≈ <b>21,1%</b></td></tr></table><p>O payback de 3 anos parece confortável, mas uma queda de pouco mais de um quinto nos fluxos zera o VPL. Teste a demanda antes de comprometer o capital.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo5.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:4,quiz:[
+{q:"O ROIC é calculado por:",o:["NOPAT ÷ capital empregado","EBIT ÷ receita","Lucro ÷ patrimônio","Receita ÷ capital"],a:0,e:"Mede o retorno do capital usado na operação."},
+{q:"O EVA é positivo quando:",o:["O payback é curto","O ROIC supera o WACC","A receita cresce","O EBIT é positivo"],a:1,e:"O retorno precisa superar o custo do capital."},
+{q:"O VPL de um investimento é:",o:["Soma dos fluxos sem desconto","Soma dos fluxos descontados menos o investimento","O investimento dividido pelo fluxo","O payback em reais"],a:1,e:"Traz os fluxos futuros a valor de hoje."},
+{q:"Um payback curto pode esconder um VPL negativo porque:",o:["Ignora o custo do capital e os fluxos posteriores","Usa taxas altas","Considera o imposto duas vezes","Só vale para projetos grandes"],a:0,e:"A recuperação rápida não prova criação de valor."},
+{q:"A queda máxima dos fluxos antes de o VPL zerar indica:",o:["O prazo de recebimento","A premissa crítica do projeto","O custo fixo","A alíquota"],a:1,e:"Mostra o quanto o projeto aguenta de erro."}],
+caso:{campos:[{l:"ROIC da unidade (%):",v:14.85,t:0.1},{l:"EVA (R$):",v:68400,t:100},{l:"VPL do investimento (R$):",v:268100,t:300},{l:"Queda máxima dos fluxos (%):",v:21.1,t:0.3}]}};modulo()</script></body></html>

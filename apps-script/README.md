@@ -67,3 +67,12 @@ O certificado local atual continua sem número verificável. A base do servidor 
 A implantação atual do site continua com `syncEnabled: false`, `certificateValidationEnabled: false` e `shareAssessmentAnswers: false`. Não altere esses valores durante a preparação. Depois de configurar o domínio, testar os caminhos, verificar a política de privacidade e testar leitura e exclusão, publique o web app como **Executar como: eu** e limite o acesso às pessoas que usam o site. Em seguida, habilite um recurso de cada vez e verifique a implantação publicada.
 
 A documentação oficial do Apps Script descreve as chamadas HTTP em [`UrlFetchApp`](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app), as propriedades em [`PropertiesService`](https://developers.google.com/apps-script/guides/properties) e os gatilhos em [Installable Triggers](https://developers.google.com/apps-script/guides/triggers/installable).
+
+
+## Diagnóstico do domínio e do acesso ao Apps Script
+
+O CNAME e o GitHub Pages apenas fazem o domínio abrir o site estático. Eles não copiam os arquivos `.gs`, não implantam o Apps Script e não alteram as Script Properties. Por isso, o site pode funcionar normalmente enquanto o salvamento remoto continua desligado.
+
+Para visitantes sem conta Google, o web app precisa abrir a URL `/exec` sem redirecionar para uma tela de login. No Apps Script, publique uma implantação do tipo **App da Web**, executada como o proprietário, com acesso **Qualquer pessoa** (sem exigir login), se essa opção estiver disponível para sua conta. Se o Google Workspace não oferecer acesso anônimo, não ative o salvamento: será necessário ajustar a política da conta ou escolher outra ponte. A página da ponte só aceita mensagens das origens listadas em `ALLOWED_SITE_ORIGINS`; inclua `https://formacaoexecutiva.eumaisempresa.com.br` sem barra final depois de confirmar o domínio.
+
+Um redirecionamento de `/exec` para `accounts.google.com` significa que a implantação atual ainda exige login ou não está publicada para acesso anônimo. Não é prova de falha do DNS do site. Antes de ativar o serviço, confirme a instalação dos arquivos, a planilha e as propriedades protegidas; teste a ponte sem login e, numa configuração controlada, salvar, restaurar com a chave e excluir um registro. Mantenha `BACKEND_ENABLED=false` e `syncEnabled: false` no site até concluir essas verificações; não cole segredos no HTML, JavaScript público ou repositório.

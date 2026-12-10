@@ -5,6 +5,7 @@
 
   const STORAGE_KEY = 'euplus.executivo.v2';
   const SYNC_IDENTITY_KEY = 'euplus.executivo.sync-identity.v1';
+  const PROMPTED_MODULES_KEY = 'euplus.executivo.signup-prompted-modules.v1';
   const COURSE_ID = 'lideranca-executiva-001';
   const TOTAL_MODULOS = 8;
   const LIMIAR_APROVACAO = 0.7;
@@ -56,6 +57,7 @@
     if (!status) return;
     status.textContent = mensagem;
     status.className = erro ? 'aviso-sincronizacao status-erro' : 'aviso-sincronizacao';
+    status.hidden = false;
   }
 
   function programarSincronizacao() {
@@ -407,34 +409,115 @@
   }
 
   function inicializarPainelSincronizacao() {
-    const form = document.getElementById('formSincronizacao');
-    if (!form) return;
-    if (!backendPronto()) {
-      mostrarEstadoSincronizacao('Esse recurso está em preparação. A sincronização está desligada e este formulário não envia nem armazena seu e-mail.', false);
-      return;
-    }
+    const moduloAtual = String(document.body.dataset.modulo || '').trim();
+    if (!moduloAtual) return;
 
+    const dialog = document.createElement('dialog');
+    dialog.className = 'modal-salvamento';
+    dialog.setAttribute('aria-labelledby', 'tituloModalSalvamento');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.innerHTML = `
+      <section class="cartao-modal-salvamento">
+        <button id="fecharModalSalvamento" class="fechar-modal-salvamento" type="button" aria-label="Fechar convite">×</button>
+        <p class="sobretitulo-modal">EU⁺ Executivo · progresso opcional</p>
+        <h2 id="tituloModalSalvamento">Quer salvar seu andamento do curso?</h2>
+        <p class="texto-modal-salvamento">O curso continua gratuito e aberto. Você pode seguir sem cadastro, e-mail ou dados pessoais; salvar o progresso é uma escolha sua.</p>
+        <p id="statusSincronizacao" class="aviso-sincronizacao" role="status" aria-live="polite" hidden></p>
+        <form id="formSincronizacao" class="form-salvamento" novalidate>
+          <div id="camposRegistroOpcional" class="campos-registro-opcional" hidden>
+            <label for="emailFuturo">E-mail (opcional)</label>
+            <input id="emailFuturo" type="email" autocomplete="email" placeholder="Você pode deixar em branco" disabled>
+            <label class="consentimento-opcional"><input id="consentimentoEmail" type="checkbox" disabled> Quero incluir meu e-mail no registro. Ele não é necessário para salvar o progresso e não será usado para lembretes ou ofertas.</label>
+            <label class="consentimento-opcional"><input id="consentimentoProgresso" type="checkbox" disabled> Autorizo salvar meu progresso para continuar em outro dispositivo.</label>
+          </div>
+          <button id="botaoSalvarProgresso" type="submit" class="botao-cadastro-modal" aria-describedby="statusSincronizacao">Cadastre-se para salvar seu andamento do curso</button>
+        </form>
+        <button id="continuarSemCadastro" type="button" class="botao-continuar-sem-cadastro">Continuar sem cadastro</button>
+        <div id="painelChaveRecuperacao" class="painel-chave-recuperacao" hidden>
+          <hr>
+          <p>Já salvou seu progresso em outro dispositivo? Use sua chave para restaurá-lo aqui. Você também pode baixar a chave novamente ou apagar seus dados.</p>
+          <button id="botaoBaixarChave" type="button" class="botao botao-secundario" hidden>Baixar minha chave de acesso</button>
+          <label for="codigoRecuperacao">Chave de recuperação</label>
+          <input id="codigoRecuperacao" type="text" autocomplete="off" placeholder="Identificador:chave" disabled>
+          <button id="botaoRestaurarProgresso" type="button" class="botao botao-secundario" disabled>Restaurar meu progresso</button>
+          <button id="botaoApagarDados" type="button" class="botao botao-secundario" hidden>Apagar meus dados salvos</button>
+        </div>
+      </section>`;
+    document.body.appendChild(dialog);
+
+    const form = document.getElementById('formSincronizacao');
     const email = document.getElementById('emailFuturo');
     const consentimentoEmail = document.getElementById('consentimentoEmail');
     const consentimentoProgresso = document.getElementById('consentimentoProgresso');
     const botaoSalvar = document.getElementById('botaoSalvarProgresso');
+    const camposRegistro = document.getElementById('camposRegistroOpcional');
     const codigo = document.getElementById('codigoRecuperacao');
     const botaoRestaurar = document.getElementById('botaoRestaurarProgresso');
-    [consentimentoEmail, consentimentoProgresso, codigo, botaoRestaurar, botaoSalvar].forEach((controle) => { if (controle) controle.disabled = false; });
+    const painelChave = document.getElementById('painelChaveRecuperacao');
     const identidadeSalva = lerIdentidadeRemota();
-    mostrarChaveDeRecuperacao(identidadeSalva);
-    if (identidadeSalva) {
-      consentimentoEmail.checked = identidadeSalva.emailConsent === true;
-      email.value = identidadeSalva.email || '';
-      email.disabled = !consentimentoEmail.checked;
+    const sincronizacaoAtiva = backendPronto();
+    const cabecalho = document.querySelector('.barra-identidade-modulo');
+    const atalhoCadastro = document.createElement('button');
+    atalhoCadastro.type = 'button';
+    atalhoCadastro.className = 'botao-salvamento-modulo';
+
+    function atualizarAtalhoCadastro() {
+      atalhoCadastro.textContent = lerIdentidadeRemota() ? 'Gerenciar meu progresso' : 'Salvar meu progresso';
     }
-    consentimentoEmail.addEventListener('change', () => {
-      email.disabled = !consentimentoEmail.checked;
-      if (!consentimentoEmail.checked) email.value = '';
-    });
+    function obterModulosPerguntados() {
+      try {
+        const lista = JSON.parse(window.localStorage.getItem(PROMPTED_MODULES_KEY) || '[]');
+        return Array.isArray(lista) ? lista.map(String) : [];
+      } catch (erro) { return []; }
+    }
+    function marcarModuloPerguntado() {
+      const lista = new Set(obterModulosPerguntados());
+      lista.add(moduloAtual);
+      try { window.localStorage.setItem(PROMPTED_MODULES_KEY, JSON.stringify(Array.from(lista))); }
+      catch (erro) { console.warn('Não foi possível guardar a preferência de exibição do convite.', erro); }
+    }
+    function abrirModal() {
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else if (!dialog.hasAttribute('open')) dialog.setAttribute('open', '');
+    }
+    function fecharModal() {
+      marcarModuloPerguntado();
+      if (dialog.open && typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    atualizarAtalhoCadastro();
+    cabecalho?.appendChild(atalhoCadastro);
+    atalhoCadastro.addEventListener('click', abrirModal);
+    document.getElementById('fecharModalSalvamento').addEventListener('click', fecharModal);
+    document.getElementById('continuarSemCadastro').addEventListener('click', fecharModal);
+    dialog.addEventListener('cancel', (evento) => { evento.preventDefault(); fecharModal(); });
+    dialog.addEventListener('click', (evento) => { if (evento.target === dialog) fecharModal(); });
+
+    camposRegistro.hidden = !sincronizacaoAtiva;
+    if (sincronizacaoAtiva) {
+      [email, consentimentoEmail, consentimentoProgresso, codigo, botaoRestaurar].forEach((controle) => { controle.disabled = false; });
+      mostrarChaveDeRecuperacao(identidadeSalva);
+      if (identidadeSalva) {
+        consentimentoEmail.checked = identidadeSalva.emailConsent === true;
+        email.value = identidadeSalva.email || '';
+        email.disabled = !consentimentoEmail.checked;
+      }
+      consentimentoEmail.addEventListener('change', () => {
+        email.disabled = !consentimentoEmail.checked;
+        if (!consentimentoEmail.checked) email.value = '';
+      });
+    } else {
+      painelChave.hidden = true;
+    }
 
     form.addEventListener('submit', async (evento) => {
       evento.preventDefault();
+      if (!backendPronto()) {
+        mostrarEstadoSincronizacao('O domínio já pode abrir o site, mas o DNS não publica o Apps Script. O serviço de cadastro ainda precisa ser publicado com acesso autorizado e testado. Até isso acontecer, o curso segue aberto e nenhum e-mail ou progresso é enviado.', true);
+        return;
+      }
       if (!consentimentoProgresso.checked) {
         mostrarEstadoSincronizacao('Marque a autorização de salvamento para enviar o progresso. Você pode continuar o curso sem marcar essa opção.', true);
         consentimentoProgresso.focus();
@@ -461,6 +544,8 @@
           progress: formatarProgressoRemoto(lerEstado())
         });
         window.localStorage.setItem(SYNC_IDENTITY_KEY, JSON.stringify(identidade));
+        marcarModuloPerguntado();
+        atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(identidade);
         mostrarEstadoSincronizacao('Progresso salvo. Baixe e guarde sua chave para restaurá-lo em outro dispositivo.', false);
       } catch (erro) {
@@ -468,7 +553,7 @@
       } finally { botaoSalvar.disabled = false; }
     });
 
-    document.getElementById('botaoBaixarChave')?.addEventListener('click', baixarChaveDeRecuperacao);
+    document.getElementById('botaoBaixarChave').addEventListener('click', baixarChaveDeRecuperacao);
     botaoRestaurar.addEventListener('click', async () => {
       const partes = codigo.value.trim().split(':');
       if (partes.length !== 2) {
@@ -485,6 +570,8 @@
         unirProgressoRemoto(resultado.progress || {});
         atualizarPaginaInicial();
         certificadoElegivel();
+        marcarModuloPerguntado();
+        atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(identidade);
         mostrarEstadoSincronizacao('Progresso restaurado neste navegador. Baixe novamente sua chave e guarde-a em local seguro.', false);
         programarSincronizacao();
@@ -492,7 +579,7 @@
       finally { botaoRestaurar.disabled = false; }
     });
 
-    document.getElementById('botaoApagarDados')?.addEventListener('click', async () => {
+    document.getElementById('botaoApagarDados').addEventListener('click', async () => {
       const identidade = lerIdentidadeRemota();
       if (!identidade || !window.confirm('Apagar o progresso salvo e os certificados associados a este registro? A exclusão não pode ser desfeita.')) return;
       const botaoApagar = document.getElementById('botaoApagarDados');
@@ -501,6 +588,11 @@
         await window.EUPlusBackend.call('deleteMyData', { courseId: COURSE_ID, ...identidade });
         window.localStorage.removeItem(SYNC_IDENTITY_KEY);
         window.localStorage.removeItem(STORAGE_KEY);
+        consentimentoEmail.checked = false;
+        consentimentoProgresso.checked = false;
+        email.value = '';
+        email.disabled = true;
+        atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(null);
         atualizarPaginaInicial();
         certificadoElegivel();
@@ -510,6 +602,7 @@
     });
 
     if (identidadeSalva) restaurarProgressoAoAbrir();
+    if (!identidadeSalva && !obterModulosPerguntados().includes(moduloAtual)) abrirModal();
   }
 
   async function restaurarProgressoAoAbrir() {

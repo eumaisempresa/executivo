@@ -1,33 +1,18 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Módulo 7 — Decidir sob incerteza | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
-<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
-<main><span class="tag">MÓDULO 7 DE 7</span>
-<h1>Decidir sob incerteza</h1>
-<div class="card"><b>Objetivos</b><ul><li>Medir risco com cenários, valor esperado e pior caso.</li><li>Avaliar o valor de um piloto.</li><li>Reconhecer vieses e escrever um memo executivo.</li></ul></div>
-<h2>Conteúdo</h2>
-<h3>1. Cenários e valor esperado</h3>
-<p>Monte três cenários (base, otimista, pessimista), cada um com probabilidade e premissas. <b>Valor esperado</b> = soma de (probabilidade × resultado).</p>
-<h3>2. Teste de ruína</h3>
-<p>Um valor esperado positivo não basta: o pior caso cabe no limite de perda que a empresa suporta? Se não couber, desenhe uma alternativa em etapas.</p>
-<h3>3. Piloto e valor da informação</h3>
-<p>Um piloto custa pouco e revela o cenário antes do compromisso total. <b>Valor da informação</b> = valor esperado com piloto − valor esperado direto.</p>
-<h3>4. Vieses e pré-mortem</h3>
-<p>Custo afundado, ancoragem, excesso de confiança e aversão à perda distorcem decisões. No pré-mortem, imagine que a decisão falhou e liste as causas, cada uma com um gatilho de revisão mensurável.</p>
-<h3>5. Memo executivo</h3>
-<p>Recomendação na primeira linha, depois situação, complicação e resolução, com riscos e gatilhos.</p>
-<div class="card"><b>Reflexão</b><p>Que decisão sua hoje seria melhor com um piloto antes do compromisso total?</p></div>
-<h2>Quiz (5 questões)</h2><div id="quiz"></div>
-<h2>Estudo de caso com cálculo</h2>
-<div class="card"><p>Rede Vale do Sol avalia um centro de distribuição de R$ 2.000.000. A empresa suporta perda de até R$ 1.000.000.</p>
-<table><tr><th>Cenário</th><th>Probabilidade</th><th>VPL</th></tr><tr><td>Otimista</td><td>25%</td><td>+1.800.000</td></tr><tr><td>Base</td><td>45%</td><td>+500.000</td></tr><tr><td>Pessimista</td><td>30%</td><td>−1.200.000</td></tr></table>
-<p><b>Piloto:</b> 6 meses a custo não recuperável de R$ 250.000. Se o cenário for otimista ou base, a empresa faz o investimento (VPL do cenário menos o piloto); se for pessimista, abandona e perde só o piloto. Depois, refaça tudo com probabilidades de 15%, 35% e 50%.</p><p class="mu">Use o sinal de menos para valores negativos (por exemplo, -155000).</p><div id="campos"></div></div>
-<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>VE direto</td><td>450.000 + 225.000 − 360.000 = <b>315.000</b>; pior caso −1.200.000 (acima do limite de 1.000.000)</td></tr><tr><td>VE com piloto</td><td>0,25×1.550.000 + 0,45×250.000 + 0,30×(−250.000) = <b>425.000</b>; pior caso −250.000</td></tr><tr><td>Valor da informação</td><td>425.000 − 315.000 = <b>110.000</b></td></tr><tr><td>Direto (15/35/50)</td><td>270.000 + 175.000 − 600.000 = <b>−155.000</b></td></tr><tr><td>Piloto (15/35/50)</td><td>232.500 + 87.500 − 125.000 = <b>195.000</b></td></tr></table><p>O investimento completo tem valor esperado positivo, mas o pior caso estoura o limite de risco. O piloto resiste até a probabilidades bem mais pessimistas. Os R$ 300 mil já gastos em estudos são custo afundado e não entram na decisão.</p></div>
-<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="../autoavaliacao.html?t=2">Autoavaliação final →</a></p>
-</main><script src="../js/curso.js"></script>
-<script>window.MOD={n:7,quiz:[
-{q:"O valor esperado é:",o:["O melhor resultado possível","A soma de probabilidade × resultado de cada cenário","A média simples dos preços","O resultado do cenário base"],a:1,e:"Pondera cada resultado pela sua probabilidade."},
-{q:"O teste de ruína pergunta se:",o:["O valor esperado é positivo","O pior caso cabe no limite de perda da empresa","O projeto é rápido","O payback é curto"],a:1,e:"Mesmo com valor esperado positivo, um pior caso insuportável reprova."},
-{q:"O valor da informação de um piloto é:",o:["O custo do piloto","VE com piloto menos VE direto","O VPL do cenário base","A soma dos cenários"],a:1,e:"Mede quanto vale decidir depois de ver o cenário."},
-{q:"\"Já gastamos demais em estudos para desistir\" é um exemplo de:",o:["Ancoragem","Custo afundado","Excesso de confiança","Aversão à perda"],a:1,e:"O que já foi gasto não deve entrar na decisão."},
-{q:"Um memo executivo começa por:",o:["O histórico do problema","A recomendação","A lista de riscos","Os dados da empresa"],a:1,e:"Quem decide precisa ver a recomendação primeiro."}],
-caso:{campos:[{l:"VE do investimento direto (R$):",v:315000,t:1},{l:"VE com piloto (R$):",v:425000,t:1},{l:"Valor da informação (R$):",v:110000,t:1},{l:"VE direto com 15/35/50 (R$):",v:-155000,t:1},{l:"VE com piloto com 15/35/50 (R$):",v:195000,t:1}]}};modulo()</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Endereço atualizado — EU⁺ Executivo</title>
+</head>
+<body>
+  <p>Este módulo foi movido. <a href="../../cursos/financas-estrategia/modulos/modulo7.html">Abrir o módulo 7</a>.</p>
+  <script>
+    const destino = new URL('../../cursos/financas-estrategia/modulos/modulo7.html', window.location.href);
+    destino.search = window.location.search;
+    destino.hash = window.location.hash;
+    window.location.replace(destino.href);
+  </script>
+</body>
+</html>

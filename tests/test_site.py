@@ -95,6 +95,22 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
 
+    def test_finance_course_is_grouped_but_not_promoted_to_catalogue(self):
+        finance = ROOT / "cursos" / "financas-estrategia"
+        self.assertTrue((finance / "index.html").is_file())
+        self.assertEqual(7, len(list((finance / "modulos").glob("modulo*.html"))))
+        self.assertIn("../curso-executivo-lideranca/index.html", (finance / "index.html").read_text(encoding="utf-8"))
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        self.assertEqual(["lideranca-executiva-001"], [course["courseId"] for course in catalogue["cursos"]])
+        self.assertIn("permanece como recebido", (finance / "autoavaliacao.html").read_text(encoding="utf-8"))
+        self.assertIn("permanece como recebido", (finance / "certificado.html").read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "financas-estrategia" / "index.html").is_file())
+        for number in range(1, 8):
+            legacy = ROOT / "financas-estrategia" / "modulos" / f"modulo{number}.html"
+            self.assertTrue(legacy.is_file())
+            self.assertIn(f"../../cursos/financas-estrategia/modulos/modulo{number}.html",
+                          legacy.read_text(encoding="utf-8"))
+
     def test_legacy_routes_redirect_to_canonical_course(self):
         expected = {
             ROOT / "certificado.html": "cursos/curso-executivo-lideranca/certificado.html",
@@ -123,21 +139,24 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("pendenciasCertificado", js)
         self.assertIn("data-status-modulo", js)
 
-    def test_module_one_explains_optional_registration_and_no_collection_yet(self):
+    def test_optional_signup_popup_is_available_once_per_new_module(self):
         module = self.trees[COURSE / "modulos" / "modulo1.html"]
         text = text_content(module)
-        self.assertIn("Continuar sem cadastro", text)
-        self.assertIn("opcionais", text)
-        self.assertIn("não envia nem armazena seu e-mail", text)
-        inputs = list(elements(module, "input"))
-        email = next(node for node in inputs if node.attrib.get("id") == "emailFuturo")
-        self.assertIn("disabled", email.attrib)
-        self.assertIn("consentimentoEmail", {node.attrib.get("id") for node in inputs})
-        self.assertIn("consentimentoProgresso", {node.attrib.get("id") for node in inputs})
-        self.assertTrue(any(node.attrib.get("id") == "botaoSalvarProgresso" and "disabled" in node.attrib
-                            for node in elements(module, "button")))
-        self.assertTrue(any(node.attrib.get("id") == "botaoApagarDados" for node in elements(module, "button")))
+        self.assertNotIn("Esse recurso está em preparação", text)
+        self.assertNotIn("opcao-salvamento", {node.attrib.get("class", "") for node in elements(module, "aside")})
+        for number in range(1, 9):
+            root = self.trees[COURSE / "modulos" / f"modulo{number}.html"]
+            body = next(elements(root, "body"))
+            self.assertEqual(str(number), body.attrib.get("data-modulo"))
         js = (COURSE / "script.js").read_text(encoding="utf-8")
+        self.assertIn("Cadastre-se para salvar seu andamento do curso", js)
+        self.assertIn("Continuar sem cadastro", js)
+        self.assertIn("document.createElement('dialog')", js)
+        self.assertIn("PROMPTED_MODULES_KEY", js)
+        self.assertIn("dialog.showModal()", js)
+        self.assertIn("E-mail (opcional)", js)
+        self.assertIn("consentimentoEmail", js)
+        self.assertIn("consentimentoProgresso", js)
         self.assertIn("saveProgress", js)
         self.assertIn("getProgress", js)
         self.assertIn("deleteMyData", js)

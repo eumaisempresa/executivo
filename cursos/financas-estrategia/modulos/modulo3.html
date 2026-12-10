@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 3 — Rentabilidade por cliente e capital de giro | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 3 DE 7</span>
+<h1>Rentabilidade por cliente e capital de giro</h1>
+<div class="card"><b>Objetivos</b><ul><li>Medir a margem depois do custo do prazo.</li><li>Calcular ciclo financeiro e necessidade de capital de giro (NCG).</li><li>Transformar a análise em ação por cliente.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Vender a prazo é financiar o cliente</h3>
+<p><b>Custo financeiro do prazo</b> = receita × custo do dinheiro ao mês × (dias de prazo ÷ 30). A <b>margem após custo financeiro</b> é a margem em reais menos esse custo. Compare clientes por ela, e não só pelo percentual de margem.</p>
+<h3>2. Ciclo financeiro e NCG</h3>
+<p>Ciclo financeiro = prazo médio de recebimento (PMR) + de estocagem (PME) − de pagamento (PMP). NCG ≈ receita diária × ciclo financeiro. O PMR médio da carteira é ponderado pela receita.</p>
+<h3>3. Curva ABC</h3>
+<p>Ordene os clientes pela margem após custo financeiro e some o acumulado: A até cerca de 80%, B até cerca de 95%, C no restante.</p>
+<h3>4. Crescer consome caixa</h3>
+<p>Com os mesmos prazos, vendas 20% maiores exigem 20% mais capital de giro.</p>
+<div class="card"><b>Reflexão</b><p>Que cliente seu parece bom pela margem e ruim depois do prazo? O que você faria?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Atacadista Serra Azul. Custo do dinheiro: 2% ao mês; PME 20 dias; PMP 30 dias; mês de 30 dias.</p>
+<table><tr><th>Cliente</th><th>Receita</th><th>Margem</th><th>Prazo</th></tr><tr><td>C1</td><td>200.000</td><td>16%</td><td>15 dias</td></tr><tr><td>C2</td><td>150.000</td><td>20%</td><td>30 dias</td></tr><tr><td>C3</td><td>120.000</td><td>24%</td><td>45 dias</td></tr><tr><td>C4</td><td>100.000</td><td>28%</td><td>60 dias</td></tr><tr><td>C5</td><td>80.000</td><td>26%</td><td>120 dias</td></tr><tr><td>C6</td><td>50.000</td><td>22%</td><td>30 dias</td></tr></table>
+<p class="mu">Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>C5 margem em reais</td><td>80.000 × 26% = 20.800</td></tr><tr><td>C5 custo do prazo</td><td>80.000 × 2% × (120 ÷ 30) = 6.400</td></tr><tr><td>C5 após custo financeiro</td><td>20.800 − 6.400 = <b>14.400</b> (<b>18,0%</b>)</td></tr><tr><td>PMR ponderado</td><td>30.000.000 ÷ 700.000 ≈ <b>42,9 dias</b></td></tr><tr><td>Ciclo financeiro</td><td>42,9 + 20 − 30 ≈ 32,9 dias</td></tr><tr><td>NCG</td><td>(700.000 ÷ 30) × 32,9 ≈ <b>R$ 766.667</b></td></tr></table><p>C5 parecia o segundo melhor (26%) e cai para 18% por causa dos 120 dias. Encurtar o prazo para 60 dias libera R$ 160.000.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo4.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:3,quiz:[
+{q:"O custo financeiro do prazo é:",o:["Receita × taxa mensal × (prazo ÷ 30)","Margem × prazo","Receita ÷ prazo","Taxa mensal × 12"],a:0,e:"É o que custa financiar o cliente durante o prazo."},
+{q:"O ciclo financeiro é:",o:["PMR + PME − PMP","PMR − PME − PMP","PME − PMR + PMP","PMR + PMP"],a:0,e:"Recebimento mais estocagem, menos o prazo que o fornecedor concede."},
+{q:"Um cliente de margem alta e prazo muito longo pode:",o:["Nunca ficar abaixo de outro","Ficar abaixo de outro depois do custo do prazo","Ter custo financeiro zero","Reduzir a NCG"],a:1,e:"O prazo consome parte da margem e muda o ranking."},
+{q:"A NCG aproximada é:",o:["Receita diária × ciclo financeiro","Margem × prazo médio","Receita mensal ÷ ciclo","Custo fixo × 30"],a:0,e:"É o capital preso entre pagar e receber."},
+{q:"Com os mesmos prazos, as vendas sobem 20%. A NCG:",o:["Não muda","Cai 20%","Sobe cerca de 20%","Sobe 2%"],a:2,e:"Crescer exige capital proporcional."}],
+caso:{campos:[{l:"C5: margem após custo financeiro (R$):",v:14400,t:1},{l:"C5: margem após custo (%):",v:18,t:0.2},{l:"PMR ponderado (dias):",v:42.9,t:0.2},{l:"NCG aproximada (R$):",v:766667,t:1000}]}};modulo()</script></body></html>
