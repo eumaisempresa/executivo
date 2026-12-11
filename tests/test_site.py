@@ -69,6 +69,10 @@ class SiteIntegrityTests(unittest.TestCase):
                     target = (page.parent / unquote(parts.path)).resolve()
                     self.assertTrue(target.is_file(), f"{page.relative_to(ROOT)} loads missing {value}")
 
+    def test_legacy_course_assets_are_not_kept_loose_at_repository_root(self):
+        for name in ["script.js", "style.css", "avaliacoes.js"]:
+            self.assertFalse((ROOT / name).exists(), f"Move course-specific asset into its course folder: {name}")
+
     def test_apps_script_configs_stay_disabled_and_secret_free(self):
         expected_url = 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec'
         for path in [ROOT / "backend-config.js", COURSE / "backend-config.js"]:
