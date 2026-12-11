@@ -1,0 +1,46 @@
+# Organização da trilha EU⁺ Executivo
+
+## Uma pasta canônica por curso
+
+Cada curso deve ter um slug curto e estável em minúsculas, sem acentos e separado por hífens, dentro de `cursos/`. Como o portal já se chama EU⁺ Executivo, não é necessário repetir `curso-` ou `executivo-` no nome da pasta. Exemplos: `lideranca`, `financas-estrategia` e `governanca-carreira`.
+
+Estrutura recomendada para novos cursos:
+
+```text
+cursos/<slug>/
+├── index.html
+├── modulos/
+├── materiais/       # quando houver
+├── avaliacoes/      # quando houver
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── img/
+├── certificado.html # quando houver
+├── referencias.html # quando houver
+└── README.md        # opcional, notas de manutenção do curso
+```
+
+O conteúdo e os assets exclusivos de um curso pertencem à sua pasta. A home do curso deve apontar para arquivos internos usando caminhos relativos; evite depender dos diretórios legados na raiz. A estrutura interna de cursos existentes pode ser normalizada gradualmente, sem reescrever aulas como parte de uma simples mudança de pasta.
+
+## Catálogo e identidade de progresso
+
+- `index.html` na raiz é o catálogo global; `catalogo-cursos.json` determina quais cursos aparecem nele.
+- Só incluir um curso no catálogo quando sua entrada estiver pronta e houver autorização para publicação.
+- O campo `slug` acompanha o nome da pasta e `url` aponta para `cursos/<slug>/index.html`.
+- `courseId` é uma identidade persistente para o Apps Script e o progresso remoto. Deve ser único por curso e não deve mudar quando um título ou caminho público for ajustado.
+- O progresso local e remoto precisa ser separado por curso: usar uma chave de armazenamento local específica e o `courseId` correspondente no backend. A sincronização permanece desligada até configuração e testes autorizados.
+
+## Arquivos globais e caminhos antigos
+
+Catálogo, validação de certificados, configuração compartilhada, Apps Script e testes são do site inteiro, não de um curso específico. As pastas antigas na raiz e `cursos/curso-executivo-lideranca/` são apenas aliases de compatibilidade para endereços já divulgados; não são fontes canônicas e não devem receber novas aulas. A fonte atual do primeiro curso é `cursos/lideranca/`.
+
+## Entrada de novos cursos
+
+Quando arquivos preparados em outra ferramenta chegarem, registrar o slug pretendido e o inventário recebido; preservar os originais durante a organização. Primeiro fazer a triagem estrutural (arquivos, links locais, sequência e quantidade de módulos, assets e navegação). Não reescrever nem avaliar conteúdo didático sem solicitação específica. Depois da decisão de publicação, validar a pasta, os links e os testes; somente então adicionar o curso ao catálogo e planejar seu registro próprio no Apps Script.
+
+## Cursos desta trilha
+
+- `lideranca/` — primeiro curso, conteúdo canônico e publicado.
+- `financas-estrategia/` — segundo curso, mantido como recebido; ainda não promovido ao catálogo.
+- `governanca-carreira/` — terceiro curso em preparação, ainda sem páginas de aula e fora do catálogo.

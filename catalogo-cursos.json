@@ -2,13 +2,13 @@
   "cursos": [
     {
       "courseId": "lideranca-executiva-001",
-      "slug": "curso-executivo-lideranca",
+      "slug": "lideranca",
       "titulo": "Curso Executivo de Liderança",
       "descricao": "Oito módulos, exercícios, duas autoavaliações educativas e materiais práticos para aplicar no trabalho.",
       "duracao": "19 horas",
       "gratuito": true,
       "disponivel": true,
-      "url": "cursos/curso-executivo-lideranca/index.html"
+      "url": "cursos/lideranca/index.html"
     }
   ]
 }

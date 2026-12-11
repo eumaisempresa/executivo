@@ -1,64 +1,20 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060E18">
-  <title>Preferências de comportamento | Curso EU+</title>
-  <link rel="stylesheet" href="../style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <script src="../backend-config.js" defer></script>
-  <script src="../backend-client.js" defer></script>
-  <script src="../script.js" defer></script>
-  <script src="../avaliacoes.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=../../lideranca/avaliacoes/perfil.html">
+  <link rel="canonical" href="../../lideranca/avaliacoes/perfil.html">
+  <title>Página movida | EU⁺ Executivo</title>
 </head>
-<body class="pagina-ferramenta">
-  <header class="topbar"><a class="marca" href="../index.html"><span class="marca-simbolo">EU<sup>+</sup></span><span class="marca-divisor" aria-hidden="true"></span><span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span></a><a class="texto-link" href="../index.html#avaliacoes">← Voltar ao curso</a></header>
-  <main class="pagina-conteudo">
-    <div class="trilha"><a href="../index.html">Início</a><span>/</span><a href="../index.html#avaliacoes">Autoavaliações</a><span>/</span><span>Preferências</span></div>
-    <section id="introducaoDISC" class="painel-introducao">
-      <p class="sobretitulo">AUTOREFLEXÃO · 5–8 MIN</p><h1>Preferências de comportamento</h1>
-      <p>Responda pensando em como você costuma agir no trabalho. As escolhas ajudam a observar tendências, não definem sua personalidade nem determinam como você deve liderar.</p>
-      <div class="nota-citacao"><strong>Importante:</strong> este questionário educativo foi criado para apoiar reflexão e não é um instrumento DISC validado. Não deve ser usado em seleção, promoção, diagnóstico ou decisões sobre outras pessoas. Cada pessoa pode agir de maneiras diferentes conforme a situação.</div>
-      <button type="button" class="botao botao-principal" onclick="iniciarTeste()">Começar a reflexão →</button>
-    </section>
-    <section id="questionarioDISC" class="painel-questionario" tabindex="-1" hidden aria-labelledby="tituloPerguntasDISC">
-      <p class="sobretitulo">12 PERGUNTAS · UMA RESPOSTA POR PERGUNTA</p><h1 id="tituloPerguntasDISC">Como você tende a agir?</h1>
-      <p>Não existe alternativa certa. Escolha a opção que mais se aproxima do seu comportamento habitual, não do que você considera ideal.</p>
-      <p id="statusPerguntasDISC" class="status-pergunta" role="status"></p>
-      <div id="listaPerguntasDISC"></div>
-      <button type="button" id="botaoResultadoDISC" class="botao botao-principal" onclick="calcularResultado()">Ver tendências →</button>
-    </section>
-    <section id="resultadoDISC" class="painel-resultado" tabindex="-1" hidden aria-labelledby="tituloResultadoDISC">
-      <p class="sobretitulo">SEU RESUMO</p><h1 id="tituloResultadoDISC">Tendências nas suas respostas</h1>
-      <p id="resumoDISC" class="resumo-resultado"></p><div id="resultadosDISC" class="lista-resultados"></div>
-      <div class="nota-citacao"><strong>Como usar:</strong> compare o resultado com exemplos reais, peça a perspectiva de alguém de confiança e escolha uma prática para experimentar. Empates ou mudanças de resposta não são erros.</div>
-      <div class="acoes-resultado"><button type="button" class="botao botao-secundario" onclick="reiniciarTeste()">Refazer questionário</button><button type="button" class="botao botao-principal" onclick="window.print()">Imprimir / salvar em PDF</button><a class="texto-link" href="../index.html#avaliacoes">Voltar às autoavaliações</a></div>
-    </section>
-  </main>
-  <footer class="rodape-site">
-  <div class="rodape-hierarquia" aria-label="Hierarquia institucional">
-    <span>Ecossistema EU⁺</span><span aria-hidden="true">›</span>
-    <span>EU⁺ Empresa</span><span aria-hidden="true">›</span>
-    <strong>EU⁺ Executivo</strong><span aria-hidden="true">›</span>
-    <span>Curso Executivo de Liderança</span>
-  </div>
-  <p class="rodape-slogan">“Você é o EU. Nós somos o + que soma com você.”</p>
-  <nav class="rodape-canais" aria-label="Contatos e canais oficiais">
-    <a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Portal EU⁺ Empresa</a>
-    <a href="https://www.linkedin.com/company/eumaisempresa/" target="_blank" rel="noopener noreferrer">LinkedIn · EU⁺ Empresa</a>
-    <a href="https://www.instagram.com/eumaisempresa/" target="_blank" rel="noopener noreferrer">Instagram · @eumaisempresa</a>
-    <a href="https://www.instagram.com/eumaisexecutivo/" target="_blank" rel="noopener noreferrer">Instagram · @eumaisexecutivo</a>
-    <a href="https://wa.me/5527998131806" target="_blank" rel="noopener noreferrer">WhatsApp · +55 27 99813-1806</a>
-    <a href="mailto:eumaisempresa@gmail.com">E-mail · eumaisempresa@gmail.com</a>
-  </nav>
-  <nav class="rodape-apoio" aria-label="Links do curso">
-    <a href="../index.html#inicio">Início do curso</a>
-    <a href="../referencias.html">Fontes e referências</a>
-  </nav>
-  <small class="rodape-copyright">© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
-</footer>
+<body>
+  <p>Esta página mudou de endereço. <a href="../../lideranca/avaliacoes/perfil.html">Abrir a página atual</a>.</p>
+  <script>
+    const destino = new URL('../../lideranca/avaliacoes/perfil.html', window.location.href);
+    destino.search = window.location.search;
+    destino.hash = window.location.hash;
+    window.location.replace(destino.href);
+  </script>
 </body>
 </html>

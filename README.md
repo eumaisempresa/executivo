@@ -4,7 +4,7 @@ Site educacional estático, gratuito e aberto. A raiz do site agora é o catálo
 
 ## Abrir o curso localmente
 
-É possível abrir `index.html` no navegador, mas executar um servidor local evita diferenças de comportamento entre navegadores e permite testar os caminhos como no site publicado. A home do catálogo é `index.html`; a página do curso fica em `cursos/curso-executivo-lideranca/index.html`. Com Python 3 instalado, na pasta do projeto execute:
+É possível abrir `index.html` no navegador, mas executar um servidor local evita diferenças de comportamento entre navegadores e permite testar os caminhos como no site publicado. A home do catálogo é `index.html`; a página do curso fica em `cursos/lideranca/index.html`. Com Python 3 instalado, na pasta do projeto execute:
 
 ```bash
 python3 -m http.server 8000
@@ -26,22 +26,27 @@ A verificação cobre os caminhos antigos e novos, os links internos, o catálog
 ## Estrutura do projeto
 
 - `index.html`: catálogo geral, preenchido a partir de `catalogo-cursos.json`.
-- `cursos/curso-executivo-lideranca/`: pasta canônica do curso atual, com suas páginas, scripts, estilos, avaliações, materiais e certificado.
+- `cursos/lideranca/`: pasta canônica do curso atual, com suas páginas, scripts, estilos, avaliações, materiais e certificado.
 - `curso-executivo-lideranca.html`: atalho para a página do curso.
 - `catalogo.css` e `catalogo.js`: apresentação e leitura segura dos dados públicos do catálogo.
 - `validar-certificado.html`: consulta preparada, desativada até a publicação e os testes do backend.
 - `backend-config.js`: URL pública do Apps Script e controles desligados. Nunca coloque chaves secretas neste arquivo.
+- `backend-client.js`: ponte de integração compartilhada do portal e da validação de certificados.
 - `apps-script/`: arquivos `.gs`, HTML de ponte, manifesto e instruções de instalação para a planilha.
-- As rotas antigas de módulos, avaliações e materiais foram preservadas como redirecionamentos. PDFs anteriores continuam disponíveis.
+- `CNAME`: configuração do domínio próprio; preserve este arquivo ao organizar pastas.
+- `cursos/README.md`: padrão para nomes de pastas, recebimento e organização dos próximos cursos.
+- `cursos/governanca-carreira/`: scaffold do terceiro curso, ainda sem aulas e fora do catálogo.
+- `cursos/curso-executivo-lideranca/` e as pastas antigas da raiz: aliases de compatibilidade; não são fontes canônicas. Os PDFs anteriores continuam disponíveis.
+- `script.js`, `style.css` e `avaliacoes.js` soltos na raiz: arquivos herdados da organização antiga. A home/catálogo usa os próprios assets, e a fonte vigente de Liderança fica em `cursos/lideranca/`; manter os arquivos antigos evita quebrar referências históricas.
 - `tests/`: testes automáticos para regressões estruturais e curriculares.
 
 ## Como editar com segurança
 
-Ao alterar cores, tipografia, espaçamento, botões ou componentes comuns, edite `style.css`; não volte a inserir blocos extensos de `<style>` em cada módulo. O arquivo compartilhado contém regras-base e ajustes específicos de componentes, porque alguns módulos têm diagramas e cartões próprios.
+Ao alterar cores, tipografia, espaçamento, botões ou componentes comuns de Liderança, edite `cursos/lideranca/style.css`; não volte a inserir blocos extensos de `<style>` em cada módulo. O arquivo compartilhado contém regras-base e ajustes específicos de componentes, porque alguns módulos têm diagramas e cartões próprios.
 
-As páginas em `cursos/curso-executivo-lideranca/modulos/` usam `../style.css` e carregam `../backend-config.js`, `../backend-client.js` e `../script.js`. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
+As páginas em `cursos/lideranca/modulos/` usam `../style.css` e carregam `../backend-config.js`, `../backend-client.js` e `../script.js`. Preserve em cada `<body>` o atributo `data-modulo` com o número correspondente. Mantenha as questões dentro de `.area-quiz`, as perguntas em `.pergunta-quiz`, as alternativas em `.opcao-quiz` com `data-correta="true"` em uma única alternativa, e o botão `.botao-concluir`. O JavaScript exige que todas as questões sejam respondidas e que pelo menos 70% estejam corretas. Nos quizzes atuais de cinco questões, isso equivale a quatro acertos.
 
-As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `cursos/curso-executivo-lideranca/avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas na página do curso, no certificado, na página de conclusão e nos testes.
+As autoavaliações carregam `backend-config.js`, `backend-client.js`, `script.js` e `avaliacoes.js`, nessa ordem. Para alterar itens, interpretações ou ações sugeridas, edite os arrays em `cursos/lideranca/avaliacoes.js` e não apresente os questionários como instrumentos validados. Atualizações dos elementos curriculares devem ser refletidas na página do curso, no certificado, na página de conclusão e nos testes.
 
 ## Materiais de apoio
 
@@ -63,4 +68,4 @@ O pacote do Apps Script mantém `BACKEND_ENABLED`, `FAQ_ENABLED` e `CERTIFICATE_
 
 ## Conteúdo e referências
 
-As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `cursos/curso-executivo-lideranca/referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.
+As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `cursos/lideranca/referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.

@@ -13,7 +13,7 @@ const EU = Object.freeze({
   COURSE: {
     id: 'lideranca-executiva-001',
     title: 'Curso Executivo de Liderança',
-    slug: 'curso-executivo-lideranca',
+    slug: 'lideranca',
     certificateCode: 'LID'
   },
   HEADERS: {

@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 import html5lib
 
 ROOT = Path(__file__).resolve().parents[1]
-COURSE = ROOT / "cursos" / "curso-executivo-lideranca"
+COURSE = ROOT / "cursos" / "lideranca"
 HTML_NS = "{http://www.w3.org/1999/xhtml}"
 
 
@@ -90,10 +90,25 @@ class SiteIntegrityTests(unittest.TestCase):
     def test_catalogue_lists_the_canonical_course(self):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
         self.assertEqual("lideranca-executiva-001", catalogue["cursos"][0]["courseId"])
+        self.assertEqual("lideranca", catalogue["cursos"][0]["slug"])
+        self.assertEqual("cursos/lideranca/index.html", catalogue["cursos"][0]["url"])
         target = ROOT / catalogue["cursos"][0]["url"]
         self.assertTrue(target.is_file())
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
+
+    def test_future_governance_course_is_scaffolded_but_not_catalogued(self):
+        course = ROOT / "cursos" / "governanca-carreira"
+        metadata = json.loads((course / "curso.json").read_text(encoding="utf-8"))
+        self.assertEqual("governanca-carreira", metadata["slug"])
+        self.assertEqual("governanca-carreira-003", metadata["courseId"])
+        self.assertEqual(7, metadata["modulosPrevistos"])
+        self.assertFalse(metadata["catalogoAtivo"])
+        self.assertFalse((course / "index.html").exists())
+        for directory in ["modulos", "materiais", "avaliacoes", "assets/css", "assets/js", "assets/img"]:
+            self.assertTrue((course / directory / ".gitkeep").is_file())
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        self.assertNotIn(metadata["courseId"], [item["courseId"] for item in catalogue["cursos"]])
 
     def test_finance_course_is_grouped_but_not_promoted_to_catalogue(self):
         finance = ROOT / "cursos" / "financas-estrategia"
@@ -113,18 +128,32 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_legacy_routes_redirect_to_canonical_course(self):
         expected = {
-            ROOT / "certificado.html": "cursos/curso-executivo-lideranca/certificado.html",
-            ROOT / "concluido.html": "cursos/curso-executivo-lideranca/concluido.html",
-            ROOT / "referencias.html": "cursos/curso-executivo-lideranca/referencias.html",
+            ROOT / "certificado.html": "cursos/lideranca/certificado.html",
+            ROOT / "concluido.html": "cursos/lideranca/concluido.html",
+            ROOT / "referencias.html": "cursos/lideranca/referencias.html",
         }
         for number in range(1, 9):
-            expected[ROOT / "modulos" / f"modulo{number}.html"] = f"../cursos/curso-executivo-lideranca/modulos/modulo{number}.html"
+            expected[ROOT / "modulos" / f"modulo{number}.html"] = f"../cursos/lideranca/modulos/modulo{number}.html"
         for name in ["perfil", "diagnostico"]:
-            expected[ROOT / "avaliacoes" / f"{name}.html"] = f"../cursos/curso-executivo-lideranca/avaliacoes/{name}.html"
+            expected[ROOT / "avaliacoes" / f"{name}.html"] = f"../cursos/lideranca/avaliacoes/{name}.html"
         for page, target in expected.items():
             self.assertTrue(page.is_file())
             self.assertIn(target, page.read_text(encoding="utf-8"))
         self.assertTrue((ROOT / "curso-executivo-lideranca.html").is_file())
+        self.assertIn("cursos/lideranca/index.html", (ROOT / "curso-executivo-lideranca.html").read_text(encoding="utf-8"))
+
+    def test_previous_course_folder_urls_redirect_and_keep_assets(self):
+        legacy = ROOT / "cursos" / "curso-executivo-lideranca"
+        for page in COURSE.rglob("*.html"):
+            alias = legacy / page.relative_to(COURSE)
+            self.assertTrue(alias.is_file(), f"Missing legacy route for {page.relative_to(COURSE)}")
+            alias_text = alias.read_text(encoding="utf-8")
+            self.assertIn("window.location.replace", alias_text)
+            self.assertIn("Esta página mudou de endereço", alias_text)
+        for relative in ["style.css", "script.js", "avaliacoes.js", "backend-client.js", "backend-config.js", "favicon.svg"]:
+            self.assertEqual((COURSE / relative).read_bytes(), (legacy / relative).read_bytes())
+        for pdf in (COURSE / "materiais").glob("*.pdf"):
+            self.assertEqual(pdf.read_bytes(), (legacy / "materiais" / pdf.name).read_bytes())
 
     def test_course_home_identifies_modules_and_assessment_requirements(self):
         home = self.trees[COURSE / "index.html"]
@@ -242,6 +271,8 @@ class SiteIntegrityTests(unittest.TestCase):
         setup = (ROOT / "apps-script" / "Setup.gs").read_text(encoding="utf-8")
         backend = (ROOT / "apps-script" / "Backend.gs").read_text(encoding="utf-8")
         faq = (ROOT / "apps-script" / "FAQ.gs").read_text(encoding="utf-8")
+        self.assertIn("id: 'lideranca-executiva-001'", setup)
+        self.assertIn("slug: 'lideranca'", setup)
         for sheet_name in ["Cursos", "Progresso", "FAQ", "PerguntasFAQ", "Certificados"]:
             self.assertIn(sheet_name, setup)
         for toggle in ["BACKEND_ENABLED", "FAQ_ENABLED", "CERTIFICATE_VALIDATION_ENABLED"]:
