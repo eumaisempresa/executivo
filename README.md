@@ -35,12 +35,12 @@ A verificação cobre os caminhos antigos e novos, os links internos, o catálog
 - `apps-script/`: arquivos `.gs`, HTML de ponte, manifesto e instruções de instalação para a planilha.
 - `CNAME`: configuração do domínio próprio; preserve este arquivo ao organizar pastas.
 - `cursos/README.md`: padrão para nomes de pastas, recebimento e organização dos próximos cursos.
-- `cursos/governanca-carreira/`: scaffold do terceiro curso, ainda sem aulas e fora do catálogo.
-- `cursos/curso-executivo-lideranca/` e as pastas antigas da raiz: aliases de compatibilidade; não são fontes canônicas. Os PDFs anteriores continuam disponíveis.
-- `avaliacoes/`, `materiais/`, `modulos/` e `financas-estrategia/` na raiz: páginas de redirecionamento para endereços antigos; não editar conteúdo de curso nesses locais.
+- `cursos/governanca-carreira/`: terceiro curso com páginas preliminares, ainda em revisão e fora do catálogo.
+- `cursos/curso-executivo-lideranca/` e as rotas antigas de Liderança na raiz: aliases de compatibilidade; não são fontes canônicas. Os PDFs anteriores continuam disponíveis.
+- `avaliacoes/`, `materiais/` e `modulos/` na raiz: páginas de redirecionamento de Liderança para endereços antigos; não editar conteúdo de curso nesses locais.
 - `tests/`: testes automáticos para regressões estruturais e curriculares.
 
-Os arquivos de aula, avaliações, materiais, estilos e scripts mantidos de cada curso ficam dentro de sua pasta em `cursos/`. No nível raiz permanecem o catálogo, os componentes compartilhados do portal, a integração geral, a validação de certificados e os redirecionamentos necessários para URLs já divulgadas.
+Os arquivos de aula, avaliações, materiais, estilos e scripts mantidos de cada curso ficam dentro de sua pasta em `cursos/`. No nível raiz permanecem o catálogo, os componentes compartilhados do portal, a integração geral, a validação de certificados e os redirecionamentos legados de Liderança.
 
 ## Como editar com segurança
 

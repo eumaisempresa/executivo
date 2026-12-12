@@ -33,7 +33,7 @@ O conteúdo e os assets exclusivos de um curso pertencem à sua pasta. A home do
 
 ## Arquivos globais e caminhos antigos
 
-Catálogo, validação de certificados, configuração compartilhada, Apps Script e testes são do site inteiro, não de um curso específico. As pastas antigas na raiz e `cursos/curso-executivo-lideranca/` são apenas aliases de compatibilidade para endereços já divulgados; não são fontes canônicas e não devem receber novas aulas. A fonte atual do primeiro curso é `cursos/lideranca/`.
+Catálogo, validação de certificados, configuração compartilhada, Apps Script e testes são do site inteiro, não de um curso específico. As pastas antigas de Liderança na raiz e `cursos/curso-executivo-lideranca/` são apenas aliases de compatibilidade para endereços já divulgados; não são fontes canônicas e não devem receber novas aulas. Finanças tem uma única pasta, `cursos/financas-estrategia/`; seus antigos redirecionamentos na raiz foram removidos. A fonte atual do primeiro curso é `cursos/lideranca/`.
 
 ## Entrada de novos cursos
 
@@ -43,4 +43,4 @@ Quando arquivos preparados em outra ferramenta chegarem, registrar o slug preten
 
 - `lideranca/` — primeiro curso, conteúdo canônico e publicado.
 - `financas-estrategia/` — segundo curso, mantido como recebido; ainda não promovido ao catálogo.
-- `governanca-carreira/` — terceiro curso em preparação, ainda sem páginas de aula e fora do catálogo.
+- `governanca-carreira/` — terceiro curso em preparação, com páginas preliminares ainda não revisadas e fora do catálogo.
