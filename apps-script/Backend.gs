@@ -181,11 +181,8 @@ function cursoAtivo_(courseId) {
   const row = rows.slice(1).find((item) => item[0] === id && String(item[4]).toUpperCase() === 'TRUE');
   if (!row) throw new Error('O curso solicitado não está cadastrado ou ativo.');
   const config = EU.COURSES.find((item) => item.id === row[0]);
-  return {
-    id: row[0], title: row[1], certificateCode: row[3],
-    moduleCount: config?.moduleCount || 8,
-    assessmentIds: config?.assessmentIds || ['disc', 'diagnostico']
-  };
+  if (!config) throw new Error('A configuração do curso não está disponível no código do Apps Script.');
+  return { id: row[0], title: row[1], certificateCode: row[3], moduleCount: config.moduleCount, assessmentIds: config.assessmentIds };
 }
 
 function validarRecordId_(value) {

@@ -158,6 +158,7 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIn("Ex.: ", text_content(help_text))
         self.assertIn("deleteLocal", (DRAFT_COURSE / "index.html").read_text(encoding="utf-8"))
         self.assertIn("localStorage.removeItem(COURSE_KEY)", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
+        self.assertIn("replace(',','.')", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
 
     def test_finance_course_has_one_canonical_folder_and_is_not_catalogued(self):
         finance = ROOT / "cursos" / "financas-estrategia"
@@ -318,6 +319,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("id: 'lideranca-executiva-001'", setup)
         self.assertIn("slug: 'lideranca'", setup)
         self.assertIn("governanca-carreira-003", setup)
+        self.assertIn("moduleCount: 8", setup)
         self.assertIn("moduleCount: 7", setup)
         self.assertIn("props.setProperty('BACKEND_ENABLED', 'false')", setup)
         self.assertIn("props.setProperty('CERTIFICATE_VALIDATION_ENABLED', 'false')", setup)
