@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 1 — Estrutura, incentivos e indicadores | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 1 DE 7</span>
+<h1>Estrutura, incentivos e indicadores</h1>
+<div class="card"><b>Objetivos</b><ul><li>Descobrir o que um sistema de incentivos realmente premia.</li><li>Montar um painel de indicadores resistente à manipulação.</li><li>Reduzir a dependência de uma pessoa-chave.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Incentivo dita comportamento</h3>
+<p>Comissão sobre a receita premia quem vende mais, mesmo com desconto. Comissão sobre a margem premia quem gera valor. Antes de mudar, simule o ganho de cada perfil nos dois esquemas.</p>
+<h3>2. Lei de Goodhart</h3>
+<p>Quando uma medida vira meta, deixa de ser boa medida. Todo indicador pode ser manipulado; planeje como detectar (duração das ligações, conferência com a controladoria, margem após custo financeiro).</p>
+<h3>3. Painel enxuto</h3>
+<p>De 8 a 10 indicadores, classificados em esforço (o que se faz), direcionador (o que move o resultado) e resultado (o que se obtém). No máximo dois de esforço, e ao menos um de saúde da equipe.</p>
+<h3>4. Responsabilidades (RACI)</h3>
+<p>R executa, A responde (um só por decisão), C é consultado, I é informado. Se o gerente é "A" de tudo, ele é o gargalo e uma dependência de pessoa-chave.</p>
+<div class="card"><b>Reflexão</b><p>O que o seu sistema de incentivos premia hoje, na prática? Que decisão só você toma?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Atacadista Pedra Branca. Comissão atual: 2% sobre a receita. Proposta: 10% sobre a margem de contribuição.</p>
+<table><tr><th>Vendedor</th><th>Receita</th><th>Margem</th></tr><tr><td>V1</td><td>150.000</td><td>12%</td></tr><tr><td>V2</td><td>120.000</td><td>18%</td></tr><tr><td>V3</td><td>100.000</td><td>24%</td></tr><tr><td>V4</td><td>90.000</td><td>26%</td></tr><tr><td>V5</td><td>80.000</td><td>15%</td></tr><tr><td>V6</td><td>60.000</td><td>28%</td></tr></table>
+<p class="mu">A margem total atual é R$ 115.800. Se V1 e V5 entregassem 20% de margem com a mesma receita, qual seria o ganho? Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>V1 hoje</td><td>2% × 150.000 = <b>3.000</b></td></tr><tr><td>V1 no novo esquema</td><td>10% × (150.000 × 12%) = 10% × 18.000 = <b>1.800</b></td></tr><tr><td>Total no novo esquema</td><td>10% × 115.800 = <b>11.580</b> (hoje: 12.000)</td></tr><tr><td>Ganho de margem</td><td>V1: 30.000 − 18.000 = 12.000; V5: 16.000 − 12.000 = 4.000 → <b>16.000</b></td></tr><tr><td>Em percentual</td><td>16.000 ÷ 115.800 = <b>13,8%</b></td></tr></table><p>O esquema atual paga mais a V1, que entrega a pior margem. A mudança custa menos e inverte o incentivo, mas exige salvaguardas contra manipulação e uma garantia temporária para quem perde.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo2.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:1,quiz:[
+{q:"A comissão sobre a receita tende a premiar:",o:["Quem protege a margem","Quem vende mais, mesmo concedendo desconto","Quem tem menos clientes","Quem entrega mais rápido"],a:1,e:"Paga pelo volume e não olha a margem."},
+{q:"A lei de Goodhart diz que:",o:["Todo indicador é confiável","Quando uma medida vira meta, deixa de ser boa medida","Metas devem ser mensais","Indicadores de esforço são os melhores"],a:1,e:"Por isso é preciso planejar como detectar a manipulação."},
+{q:"Qual é um indicador de esforço?",o:["Margem de contribuição","Clientes ativos","Ligações realizadas","Inadimplência"],a:2,e:"Esforço é o que se faz, e não o que se obtém."},
+{q:"Em uma matriz RACI, cada decisão deve ter:",o:["Vários A","Um único A","Nenhum A","Apenas R"],a:1,e:"Um só responsável final evita decisão sem dono."},
+{q:"Dependência de pessoa-chave é:",o:["Um sinal de controle","Conhecimento ou decisão que existe só em uma pessoa","Algo que só existe em empresas grandes","Um indicador financeiro"],a:1,e:"É um risco de negócio, e não um ativo."}],
+caso:{campos:[{l:"Comissão atual de V1 (R$):",v:3000,t:1},{l:"Comissão de V1 no novo esquema (R$):",v:1800,t:1},{l:"Total de comissões no novo esquema (R$):",v:11580,t:1},{l:"Ganho de margem com V1 e V5 a 20% (R$):",v:16000,t:1},{l:"Ganho em percentual (%):",v:13.8,t:0.2}]}};modulo()</script></body></html>
