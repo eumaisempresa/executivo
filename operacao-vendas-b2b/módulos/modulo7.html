@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 7 — Economia da operação e plano de escala | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 7 DE 7</span>
+<h1>Economia da operação e plano de escala</h1>
+<div class="card"><b>Objetivos</b><ul><li>Calcular CAC, vida média, LTV e payback do CAC.</li><li>Definir gatilhos para escalar.</li><li>Montar um plano de 12 meses.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. A conta de cada cliente</h3>
+<p><b>CAC</b> = custo de aquisição do período ÷ clientes novos do período. <b>Vida média</b> = 1 ÷ churn mensal. <b>LTV</b> (em margem) = margem mensal por cliente × vida média. <b>Payback do CAC</b> = CAC ÷ margem mensal por cliente.</p>
+<h3>2. Relação LTV/CAC</h3>
+<p>Mostra quanto cada real investido para conquistar um cliente retorna ao longo da vida dele. Os valores dependem de premissas, principalmente o churn: sempre faça o cálculo também com um churn pior.</p>
+<h3>3. Gatilhos para escalar</h3>
+<p>Escalar antes de validar queima caixa. Defina gatilhos mensuráveis: payback do CAC abaixo de um limite (por exemplo, 6 meses), churn estável, conversão do funil estabilizada e capacidade do time disponível. Só então amplie caçadores, território e estoque.</p>
+<h3>4. Plano de 12 meses</h3>
+<p>Meses 1 a 3: validar (poucos segmentos, medir conversão, ticket e margem). Meses 4 a 6: estruturar (processo, rotina, contratação por rampa). Meses 7 a 12: escalar conforme os gatilhos, revisando a conta a cada trimestre.</p>
+<div class="card"><b>Reflexão</b><p>Você sabe o CAC e o churn da sua operação? Que gatilho precisaria estar atendido para você contratar mais um caçador?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>No mês, a operação gastou R$ 36.000 para conquistar clientes (caçadores, ferramentas e comissão de novos) e fechou 15 clientes novos. A margem de contribuição por cliente é de R$ 630 por mês. O churn é de 2% ao mês.</p><p class="mu">Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>CAC</td><td>36.000 ÷ 15 = <b>R$ 2.400</b></td></tr><tr><td>Payback do CAC</td><td>2.400 ÷ 630 ≈ <b>3,8 meses</b></td></tr><tr><td>Vida média</td><td>1 ÷ 2% = <b>50 meses</b></td></tr><tr><td>LTV (margem)</td><td>630 × 50 = <b>R$ 31.500</b></td></tr><tr><td>LTV/CAC</td><td>31.500 ÷ 2.400 ≈ <b>13,1</b></td></tr></table><p>A conta é boa, mas depende do churn de 2%. Com churn de 5%, a vida média cai para 20 meses, o LTV para R$ 12.600 e o LTV/CAC para 5,3: ainda saudável, mas bem menor. Antes de escalar, confirme o churn com dados de pelo menos um semestre.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="../autoavaliacao.html?t=2">Autoavaliação final →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:7,quiz:[
+{q:"O CAC é calculado por:",o:["Custo de aquisição ÷ clientes novos","Receita ÷ clientes","Margem ÷ churn","Meta ÷ equipe"],a:0,e:"Quanto custou, em média, conquistar cada cliente."},
+{q:"A vida média de um cliente, com churn mensal de 2%, é:",o:["2 meses","12 meses","50 meses","24 meses"],a:2,e:"1 ÷ 0,02 = 50."},
+{q:"O payback do CAC é:",o:["CAC ÷ margem mensal por cliente","Margem ÷ CAC","Meta ÷ CAC","Churn × CAC"],a:0,e:"Em quantos meses a margem do cliente devolve o que custou conquistá-lo."},
+{q:"Antes de escalar, o ideal é:",o:["Contratar o máximo de caçadores","Atender gatilhos mensuráveis, como payback, churn estável e capacidade","Reduzir o preço","Esperar um ano sem fazer nada"],a:1,e:"Escalar antes de validar queima caixa."},
+{q:"Se o churn dobra, a vida média:",o:["Dobra","Cai pela metade","Não muda","Zera"],a:1,e:"Vida média é 1 ÷ churn."}],
+caso:{campos:[{l:"CAC (R$):",v:2400,t:1},{l:"Payback do CAC (meses):",v:3.8,t:0.1},{l:"Vida média do cliente (meses):",v:50,t:0},{l:"LTV em margem (R$):",v:31500,t:1},{l:"LTV/CAC:",v:13.1,t:0.1}]}};modulo()</script></body></html>
