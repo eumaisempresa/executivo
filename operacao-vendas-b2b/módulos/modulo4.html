@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 4 — Funil, pipeline e previsão de vendas | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 4 DE 7</span>
+<h1>Funil, pipeline e previsão de vendas</h1>
+<div class="card"><b>Objetivos</b><ul><li>Ler um funil e achar o gargalo.</li><li>Calcular quantos contatos a meta exige.</li><li>Fazer uma previsão ponderada e medir a cobertura do pipeline.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. O funil por etapas</h3>
+<p>Cada oportunidade passa por etapas (contato qualificado, proposta, negociação, fechamento). A <b>taxa de conversão de uma etapa</b> é o número que avança dividido pelo número que entrou nela. A conversão global é o produto das taxas.</p>
+<h3>2. Gargalo</h3>
+<p>É a etapa em que o funil perde mais, em geral a de menor conversão, ou onde as oportunidades ficam paradas. Atacar o gargalo rende mais do que aumentar o volume no topo.</p>
+<h3>3. Quantos contatos a meta exige</h3>
+<p>Contatos necessários = clientes novos desejados ÷ conversão global. Se a conversão cai, a mesma meta exige mais contatos.</p>
+<h3>4. Previsão ponderada e cobertura</h3>
+<p><b>Previsão ponderada</b> = soma de (valor da oportunidade × probabilidade da etapa). <b>Cobertura de pipeline</b> = pipeline bruto ÷ meta. Muitas operações usam como referência de 3 a 4 vezes a meta, mas calibre com o seu histórico. As probabilidades devem vir da taxa histórica de cada etapa, e não da opinião do vendedor.</p>
+<div class="card"><b>Reflexão</b><p>Em que etapa do seu funil as oportunidades mais travam? Você sabe a taxa histórica de cada etapa, ou trabalha com impressão?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p><b>A) Funil do mês:</b> 400 contatos qualificados → 160 propostas → 80 negociações → 24 clientes fechados. A meta do mês seguinte é de 40 clientes novos.</p>
+<p><b>B) Oportunidades abertas</b> (meta de vendas do mês: R$ 120.000):</p>
+<table><tr><th>Oportunidade</th><th>Valor</th><th>Probabilidade</th></tr><tr><td>O1</td><td>R$ 100.000</td><td>70%</td></tr><tr><td>O2</td><td>R$ 80.000</td><td>50%</td></tr><tr><td>O3</td><td>R$ 60.000</td><td>30%</td></tr><tr><td>O4</td><td>R$ 40.000</td><td>10%</td></tr></table><p class="mu">Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>Conversões por etapa</td><td>160 ÷ 400 = 40%; 80 ÷ 160 = 50%; 24 ÷ 80 = <b>30%</b></td></tr><tr><td>Conversão global</td><td>24 ÷ 400 = <b>6%</b></td></tr><tr><td>Contatos para 40 clientes</td><td>40 ÷ 6% ≈ <b>667</b></td></tr><tr><td>Previsão ponderada</td><td>70.000 + 40.000 + 18.000 + 4.000 = <b>R$ 132.000</b></td></tr><tr><td>Cobertura do pipeline</td><td>280.000 ÷ 120.000 ≈ <b>2,33 vezes</b></td></tr></table><p>O gargalo é a negociação para o fechamento (30%). A previsão ponderada cobre a meta (110%), mas depende de O1 e O2: sem elas, a previsão cai para 22.000. A cobertura de 2,3 vezes é baixa para a referência de 3 a 4 vezes, o que indica que o topo do funil precisa de mais volume além de melhorar o fechamento.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo5.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:4,quiz:[
+{q:"A taxa de conversão de uma etapa é:",o:["Valor da proposta ÷ meta","Quantos avançam ÷ quantos entraram na etapa","Contatos ÷ dias","Fechados ÷ meta"],a:1,e:"É medida etapa a etapa."},
+{q:"O gargalo do funil é:",o:["A etapa com mais oportunidades","A etapa em que ele mais perde ou onde as oportunidades travam","O primeiro contato","O fechamento sempre"],a:1,e:"Atacá-lo rende mais do que só aumentar o volume."},
+{q:"A previsão ponderada é a soma de:",o:["Valor × probabilidade de cada oportunidade","Todas as propostas","As metas dos vendedores","Os contratos já fechados"],a:0,e:"Pondera cada oportunidade pela chance de fechar."},
+{q:"A cobertura de pipeline é:",o:["Pipeline bruto ÷ meta","Meta ÷ pipeline bruto","Previsão ÷ equipe","Fechamentos ÷ contatos"],a:0,e:"Mostra quantas vezes o pipeline cobre a meta."},
+{q:"As probabilidades por etapa devem vir:",o:["Da opinião do vendedor mais otimista","Da taxa histórica de cada etapa","Da meta","Do concorrente"],a:1,e:"O histórico corrige o otimismo."}],
+caso:{campos:[{l:"Conversão da negociação para o fechamento (%):",v:30,t:0.1},{l:"Conversão global (%):",v:6,t:0.1},{l:"Contatos necessários para 40 clientes:",v:667,t:1},{l:"Previsão ponderada (R$):",v:132000,t:1},{l:"Cobertura do pipeline (vezes):",v:2.33,t:0.02}]}};modulo()</script></body></html>
