@@ -43,7 +43,7 @@ function salvarProgresso_(payload) {
   const recordId = validarRecordId_(payload.recordId);
   const accessKey = validarAccessKey_(payload.accessKey);
   if (payload.consent !== true) throw new Error('É necessário confirmar a opção de salvar o progresso.');
-  const cleanProgress = normalizarProgresso_(payload.progress);
+  const cleanProgress = normalizarProgresso_(payload.progress, course);
   const progressJson = JSON.stringify(cleanProgress);
   if (progressJson.length > 12000) throw new Error('O progresso excede o limite permitido.');
 
@@ -111,9 +111,9 @@ function emitirCertificado_(payload) {
   const row = localizarRegistro_({ recordId, accessKey }, course.id);
   if (!row) throw new Error('Não há progresso salvo para este registro.');
   const progress = JSON.parse(row.progressJson);
-  const modulesComplete = Array.from({ length: 8 }, (_, i) => progress.modulos[String(i + 1)]?.concluido === true).every(Boolean);
-  const evaluationsComplete = progress.avaliacoes.disc?.concluida === true && progress.avaliacoes.diagnostico?.concluida === true;
-  if (!modulesComplete || !evaluationsComplete) throw new Error('Os oito módulos e as duas autoavaliações precisam constar no progresso salvo.');
+  const modulesComplete = Array.from({ length: course.moduleCount }, (_, i) => progress.modulos[String(i + 1)]?.concluido === true).every(Boolean);
+  const evaluationsComplete = course.assessmentIds.every((id) => progress.avaliacoes[id]?.concluida === true);
+  if (!modulesComplete || !evaluationsComplete) throw new Error('Os módulos e as duas autoavaliações deste curso precisam constar no progresso salvo.');
 
   const certSheet = sheet_(EU.SHEETS.CERTS);
   const lock = LockService.getScriptLock();
@@ -159,17 +159,17 @@ function localizarRegistro_(payload, courseId) {
   return { recordId: row[0], courseId: row[1], progressJson: String(row[5] || '{}'), updatedAt: row[7] };
 }
 
-function normalizarProgresso_(input) {
+function normalizarProgresso_(input, course) {
   if (!input || typeof input !== 'object') throw new Error('O progresso informado é inválido.');
   const modulesIn = input.modulos && typeof input.modulos === 'object' ? input.modulos : {};
   const evaluationsIn = input.avaliacoes && typeof input.avaliacoes === 'object' ? input.avaliacoes : {};
   const modulos = {};
-  for (let n = 1; n <= 8; n += 1) {
+  for (let n = 1; n <= course.moduleCount; n += 1) {
     const item = modulesIn[String(n)];
     if (item?.concluido === true) modulos[String(n)] = { concluido: true };
   }
   const avaliacoes = {};
-  ['disc', 'diagnostico'].forEach((name) => {
+  course.assessmentIds.forEach((name) => {
     if (evaluationsIn[name]?.concluida === true) avaliacoes[name] = { concluida: true };
   });
   return { modulos, avaliacoes };
@@ -180,7 +180,12 @@ function cursoAtivo_(courseId) {
   const rows = sheet_(EU.SHEETS.COURSES).getDataRange().getValues();
   const row = rows.slice(1).find((item) => item[0] === id && String(item[4]).toUpperCase() === 'TRUE');
   if (!row) throw new Error('O curso solicitado não está cadastrado ou ativo.');
-  return { id: row[0], title: row[1], certificateCode: row[3] };
+  const config = EU.COURSES.find((item) => item.id === row[0]);
+  return {
+    id: row[0], title: row[1], certificateCode: row[3],
+    moduleCount: config?.moduleCount || 8,
+    assessmentIds: config?.assessmentIds || ['disc', 'diagnostico']
+  };
 }
 
 function validarRecordId_(value) {

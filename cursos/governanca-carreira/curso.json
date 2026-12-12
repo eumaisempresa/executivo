@@ -3,6 +3,9 @@
   "slug": "governanca-carreira",
   "titulo": "Liderança Executiva: governança, sucessão e carreira",
   "modulosPrevistos": 7,
-  "status": "em-preparacao",
-  "catalogoAtivo": false
+  "status": "publicado",
+  "catalogoAtivo": true,
+  "progressoLocal": true,
+  "backendAtivo": false,
+  "certificadoVerificavel": false
 }

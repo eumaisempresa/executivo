@@ -9,6 +9,16 @@
       "gratuito": true,
       "disponivel": true,
       "url": "cursos/lideranca/index.html"
+    },
+    {
+      "courseId": "governanca-carreira-003",
+      "slug": "governanca-carreira",
+      "titulo": "Liderança Executiva: governança, sucessão e carreira",
+      "descricao": "Sete módulos gratuitos sobre governança, sucessão, marca executiva, rede de pares e decisões de carreira.",
+      "duracao": "7 módulos · atividades e autoavaliações",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/governanca-carreira/index.html"
     }
   ]
 }

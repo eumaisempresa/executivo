@@ -10,12 +10,10 @@ const EU = Object.freeze({
     FAQ_INBOX: 'PerguntasFAQ',
     CERTS: 'Certificados'
   },
-  COURSE: {
-    id: 'lideranca-executiva-001',
-    title: 'Curso Executivo de Liderança',
-    slug: 'lideranca',
-    certificateCode: 'LID'
-  },
+  COURSES: [
+    { id: 'lideranca-executiva-001', title: 'Curso Executivo de Liderança', slug: 'lideranca', certificateCode: 'LID' },
+    { id: 'governanca-carreira-003', title: 'Liderança Executiva: governança, sucessão e carreira', slug: 'governanca-carreira', certificateCode: 'GOV', moduleCount: 7, assessmentIds: ['auto1', 'auto2'] }
+  ],
   HEADERS: {
     Cursos: ['courseId', 'titulo', 'slug', 'codigoCertificado', 'ativo', 'criadoEm'],
     Progresso: ['recordId', 'courseId', 'accessKeyHash', 'email', 'consentimentoEmail', 'progressJson', 'criadoEm', 'atualizadoEm'],
@@ -30,9 +28,10 @@ function setupBase() {
   if (!ss) throw new Error('Abra o Apps Script a partir da planilha que será usada pelo curso.');
   const props = PropertiesService.getScriptProperties();
   props.setProperty('SPREADSHEET_ID', ss.getId());
-  props.setProperty('BACKEND_ENABLED', props.getProperty('BACKEND_ENABLED') || 'false');
-  props.setProperty('CERTIFICATE_VALIDATION_ENABLED', props.getProperty('CERTIFICATE_VALIDATION_ENABLED') || 'false');
-  props.setProperty('FAQ_ENABLED', props.getProperty('FAQ_ENABLED') || 'false');
+  // setupBase nunca ativa integrações; reexecute somente depois de planejar essa desativação.
+  props.setProperty('BACKEND_ENABLED', 'false');
+  props.setProperty('CERTIFICATE_VALIDATION_ENABLED', 'false');
+  props.setProperty('FAQ_ENABLED', 'false');
 
   Object.keys(EU.HEADERS).forEach((name) => ensureSheet_(ss, name, EU.HEADERS[name]));
   seedCourse_(ss);
@@ -59,10 +58,10 @@ function ensureSheet_(ss, name, headers) {
 function seedCourse_(ss) {
   const sheet = ss.getSheetByName(EU.SHEETS.COURSES);
   const values = sheet.getDataRange().getDisplayValues();
-  const exists = values.slice(1).some((row) => row[0] === EU.COURSE.id);
-  if (!exists) {
-    sheet.appendRow([EU.COURSE.id, EU.COURSE.title, EU.COURSE.slug, EU.COURSE.certificateCode, 'TRUE', new Date()]);
-  }
+  EU.COURSES.forEach((course) => {
+    const exists = values.slice(1).some((row) => row[0] === course.id);
+    if (!exists) sheet.appendRow([course.id, course.title, course.slug, course.certificateCode, 'TRUE', new Date()]);
+  });
 }
 
 /**

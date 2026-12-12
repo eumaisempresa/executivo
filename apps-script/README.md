@@ -20,7 +20,7 @@ A chave Gemini fica somente nas Script Properties. O código consulta `GEMINI_AP
 4. Para instalar o manifesto, abra **Configurações do projeto**, ative a opção de exibir o arquivo `appsscript.json` e substitua o conteúdo pelo manifesto deste pacote.
 5. No menu de funções, selecione `setupBase` e clique em **Executar**. Na primeira execução, o Google pedirá autorização. A função cria as abas `Cursos`, `Progresso`, `FAQ`, `PerguntasFAQ` e `Certificados`. Se uma aba já tiver cabeçalhos diferentes, a função interrompe sem apagar o conteúdo.
 
-O identificador deste curso será `lideranca-executiva-001`. Cursos futuros terão outro `courseId`, mas poderão usar as mesmas abas.
+O setup cadastra Liderança (`lideranca-executiva-001`, oito módulos, avaliações `disc`/`diagnostico`) e Curso 3 (`governanca-carreira-003`, sete módulos, avaliações `auto1`/`auto2`) nas mesmas abas. Essa configuração apenas prepara o servidor; os controles continuam desligados e a implantação do Curso 3 precisa de teste real antes de qualquer emissão central.
 
 ## Propriedades protegidas
 
@@ -31,7 +31,7 @@ No Apps Script, abra **Configurações do projeto → Propriedades do script**. 
 | `GEMINI_API_KEY` | A chave que você já cadastrou | Segredo da API Gemini; mantenha somente nas propriedades do script. |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Modelo usado pelo FAQ; pode ser alterado aqui sem editar o site. |
 | `GEMINI_DAILY_LIMIT` | `30` | Limite diário interno para chamadas de resposta e revisão. |
-| `ALLOWED_SITE_ORIGINS` | `https://eumaisempresa.github.io` | Origens autorizadas, separadas por vírgula. Acrescente o domínio personalizado somente depois que o DNS e o GitHub Pages estiverem funcionando nele. |
+| `ALLOWED_SITE_ORIGINS` | `https://formacaoexecutiva.eumaisempresa.com.br,https://eumaisempresa.github.io` | Origens autorizadas, separadas por vírgula. Confirme cada origem no GitHub Pages antes de ativar. |
 | `BACKEND_ENABLED` | `false` | Salvamento, leitura e exclusão de progresso. |
 | `FAQ_ENABLED` | `false` | Atendimento e revisão com Gemini. |
 | `CERTIFICATE_VALIDATION_ENABLED` | `false` | Emissão e consulta pública de números. |
@@ -58,9 +58,9 @@ A função `deleteMyData` apaga o registro de progresso e os certificados associ
 
 ## Numeração e validação dos certificados
 
-O servidor emite um número no padrão `EU-LID-AAAA-000001`, em que o ano e o contador são atribuídos no servidor com bloqueio contra duplicidade. A aba `Certificados` mantém o nome completo para a administração, um nome mascarado para consulta pública, o curso, o registro associado e as datas. A busca pública retorna somente o número, o nome mascarado, o curso e a data de conclusão.
+O servidor emite um número no padrão `EU-LID-AAAA-000001` para Liderança e `EU-GOV-AAAA-000001` para o Curso 3, em que o ano e o contador são atribuídos no servidor com bloqueio contra duplicidade. A aba `Certificados` mantém o nome completo para a administração, um nome mascarado para consulta pública, o curso, o registro associado e as datas. A busca pública retorna somente o número, o nome mascarado, o curso e a data de conclusão.
 
-O certificado local atual continua sem número verificável. A base do servidor só poderá emitir quando houver progresso salvo. Como o curso é estático e os quizzes são respondidos no navegador, o progresso recebido ainda pode ser falsificado por alguém com conhecimento técnico. A consulta comprova que um registro foi emitido e continua ativo; ela não prova que a execução do curso foi fiscalizada. Para exigir prova forte, a correção dos quizzes precisa ser validada no servidor.
+O certificado local do Curso 3 continua sem número verificável. A integração multi-curso foi preparada no código, mas não testada na planilha nem na implantação; portanto, não habilite emissão ou validação central. A base do servidor só poderá emitir quando houver progresso salvo. Como o curso é estático e os quizzes são respondidos no navegador, o progresso recebido ainda pode ser falsificado por alguém com conhecimento técnico. A consulta comprova que um registro foi emitido e continua ativo; ela não prova que a execução do curso foi fiscalizada. Para exigir prova forte, a correção dos quizzes precisa ser validada no servidor.
 
 ## Implantação e ativação posterior
 

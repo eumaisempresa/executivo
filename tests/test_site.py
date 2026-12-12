@@ -38,8 +38,6 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_internal_links_and_fragments_resolve(self):
         for page, root in self.trees.items():
-            if DRAFT_COURSE in page.parents:
-                continue  # Draft course is not published; its remaining assets are not in place yet.
             ids = {node.attrib["id"] for node in root.iter() if "id" in node.attrib}
             for anchor in elements(root, "a"):
                 href = anchor.attrib.get("href", "").strip()
@@ -62,8 +60,6 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_local_scripts_and_stylesheets_exist(self):
         for page, root in self.trees.items():
-            if DRAFT_COURSE in page.parents:
-                continue  # Draft course is not published; its remaining assets are not in place yet.
             for tag in ("script", "link"):
                 for node in elements(root, tag):
                     attr = "src" if tag == "script" else "href"
@@ -106,19 +102,62 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
 
-    def test_governance_course_drafts_are_unpublished_and_kept_in_their_folder(self):
+    def test_governance_course_is_published_with_separate_local_progress(self):
         course = DRAFT_COURSE
         metadata = json.loads((course / "curso.json").read_text(encoding="utf-8"))
-        self.assertEqual("governanca-carreira", metadata["slug"])
         self.assertEqual("governanca-carreira-003", metadata["courseId"])
         self.assertEqual(7, metadata["modulosPrevistos"])
-        self.assertFalse(metadata["catalogoAtivo"])
-        self.assertTrue((course / "index.html").is_file())
+        self.assertTrue(metadata["catalogoAtivo"])
+        self.assertFalse(metadata["backendAtivo"])
+        self.assertFalse(metadata["certificadoVerificavel"])
         self.assertEqual(7, len(list((course / "modulos").glob("modulo*.html"))))
-        for directory in ["modulos", "materiais", "avaliacoes", "assets/css", "assets/js", "assets/img"]:
-            self.assertTrue((course / directory / ".gitkeep").is_file())
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        self.assertNotIn(metadata["courseId"], [item["courseId"] for item in catalogue["cursos"]])
+        item = next(c for c in catalogue["cursos"] if c["courseId"] == metadata["courseId"])
+        self.assertTrue(item["disponivel"])
+        self.assertEqual("cursos/governanca-carreira/index.html", item["url"])
+        self.assertTrue((course / "assets/css/curso.css").is_file())
+        self.assertTrue((course / "assets/js/curso.js").is_file())
+        js = (course / "assets/js/curso.js").read_text(encoding="utf-8")
+        self.assertIn("eu-progress:'+COURSE_ID", js)
+        self.assertIn("governanca-carreira-003", js)
+        config = (course / "backend-config.js").read_text(encoding="utf-8")
+        self.assertIn("syncEnabled: false", config)
+        self.assertIn("certificateValidationEnabled: false", config)
+
+    def test_governance_modules_have_confidentiality_and_practical_deliverables(self):
+        for number in range(1, 8):
+            path = DRAFT_COURSE / "modulos" / f"modulo{number}.html"
+            root = self.trees[path]
+            text = text_content(root)
+            self.assertEqual(str(number), next(elements(root, "body")).attrib.get("data-modulo"))
+            self.assertIn("Privacidade e confidencialidade", text)
+            self.assertIn("Atividade prática", text)
+            self.assertIn("assets/css/curso.css", path.read_text(encoding="utf-8"))
+            self.assertIn("assets/js/curso.js", path.read_text(encoding="utf-8"))
+        m2 = text_content(self.trees[DRAFT_COURSE / "modulos" / "modulo2.html"])
+        self.assertIn("alta = 12–25", m2)
+        self.assertIn("Quatro riscos ficam na faixa alta", m2)
+        self.assertIn("R2 e R4", m2)
+        self.assertIn("R5 e R6", m2)
+        m4 = text_content(self.trees[DRAFT_COURSE / "modulos" / "modulo4.html"])
+        self.assertNotIn("condicione a permanência", m4.lower())
+        self.assertNotIn("sucessor natural", m4.lower())
+        m5 = text_content(self.trees[DRAFT_COURSE / "modulos" / "modulo5.html"])
+        self.assertIn("calendário de 90 dias", m5)
+        m7 = text_content(self.trees[DRAFT_COURSE / "modulos" / "modulo7.html"])
+        self.assertIn("dias 1–30", m7)
+        self.assertIn("gatilho observável", m7)
+        for number in range(1, 8):
+            root = self.trees[DRAFT_COURSE / "modulos" / f"modulo{number}.html"]
+            field = next(elements(root, "textarea"), None)
+            self.assertIsNotNone(field, f"Módulo {number} needs a fillable practice field")
+            help_id = field.attrib.get("aria-describedby")
+            self.assertTrue(help_id)
+            help_text = next((node for node in elements(root, "small") if node.attrib.get("id") == help_id), None)
+            self.assertIsNotNone(help_text)
+            self.assertIn("Ex.: ", text_content(help_text))
+        self.assertIn("deleteLocal", (DRAFT_COURSE / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("localStorage.removeItem(COURSE_KEY)", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
 
     def test_finance_course_has_one_canonical_folder_and_is_not_catalogued(self):
         finance = ROOT / "cursos" / "financas-estrategia"
@@ -126,7 +165,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertEqual(7, len(list((finance / "modulos").glob("modulo*.html"))))
         self.assertIn("../curso-executivo-lideranca/index.html", (finance / "index.html").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        self.assertEqual(["lideranca-executiva-001"], [course["courseId"] for course in catalogue["cursos"]])
+        self.assertEqual(["lideranca-executiva-001", "governanca-carreira-003"], [course["courseId"] for course in catalogue["cursos"]])
         self.assertIn("permanece como recebido", (finance / "autoavaliacao.html").read_text(encoding="utf-8"))
         self.assertIn("permanece como recebido", (finance / "certificado.html").read_text(encoding="utf-8"))
         self.assertFalse((ROOT / "financas-estrategia").exists())
@@ -278,6 +317,14 @@ class SiteIntegrityTests(unittest.TestCase):
         faq = (ROOT / "apps-script" / "FAQ.gs").read_text(encoding="utf-8")
         self.assertIn("id: 'lideranca-executiva-001'", setup)
         self.assertIn("slug: 'lideranca'", setup)
+        self.assertIn("governanca-carreira-003", setup)
+        self.assertIn("moduleCount: 7", setup)
+        self.assertIn("props.setProperty('BACKEND_ENABLED', 'false')", setup)
+        self.assertIn("props.setProperty('CERTIFICATE_VALIDATION_ENABLED', 'false')", setup)
+        self.assertIn("props.setProperty('FAQ_ENABLED', 'false')", setup)
+        self.assertIn("assessmentIds: ['auto1', 'auto2']", setup)
+        self.assertIn("course.moduleCount", backend)
+        self.assertIn("course.assessmentIds", backend)
         for sheet_name in ["Cursos", "Progresso", "FAQ", "PerguntasFAQ", "Certificados"]:
             self.assertIn(sheet_name, setup)
         for toggle in ["BACKEND_ENABLED", "FAQ_ENABLED", "CERTIFICATE_VALIDATION_ENABLED"]:

@@ -71,3 +71,10 @@ O pacote do Apps Script mantém `BACKEND_ENABLED`, `FAQ_ENABLED` e `CERTIFICATE_
 ## Conteúdo e referências
 
 As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `cursos/lideranca/referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.
+
+
+## Curso 3 — governança, sucessão e carreira
+
+O curso está no catálogo e mantém acesso gratuito, sem cadastro, e-mail ou pagamento. Seu progresso e respostas ficam apenas no navegador até configuração posterior do Apps Script. As Script Properties continuam com `BACKEND_ENABLED=false`, `FAQ_ENABLED=false` e `CERTIFICATE_VALIDATION_ENABLED=false`. O certificado disponível nesta versão é local, não recebe número de registro e não pode ser consultado externamente. A emissão central depende de configuração e teste reais da planilha.
+
+Os dois links institucionais de governança estão na página do curso: Código do IBGC (6ª edição, 2023) e Princípios G20/OCDE de 2023. A aula diferencia referências voluntárias de leis e regras aplicáveis.
