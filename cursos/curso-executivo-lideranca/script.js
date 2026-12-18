@@ -1,4 +1,4 @@
-/* EU+ | Curso Executivo de Liderança
+/* EU+ | Liderança
    Lógica comum do site estático. O progresso fica no navegador do aluno. */
 (function () {
   'use strict';

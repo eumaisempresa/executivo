@@ -3,8 +3,8 @@
     {
       "courseId": "lideranca-executiva-001",
       "slug": "lideranca",
-      "titulo": "Curso Executivo de Liderança",
-      "descricao": "Oito módulos, exercícios, duas autoavaliações educativas e materiais práticos para aplicar no trabalho.",
+      "titulo": "Liderança",
+      "descricao": "Fundamentos e prática em liderança: oito módulos, exercícios, duas autoavaliações educativas e materiais para aplicar no trabalho.",
       "duracao": "19 horas",
       "gratuito": true,
       "disponivel": true,
@@ -13,8 +13,8 @@
     {
       "courseId": "governanca-carreira-003",
       "slug": "governanca-carreira",
-      "titulo": "Liderança Executiva: governança, sucessão e carreira",
-      "descricao": "Sete módulos gratuitos sobre governança, sucessão, marca executiva, rede de pares e decisões de carreira.",
+      "titulo": "Governança e Carreira",
+      "descricao": "Sete módulos gratuitos sobre governança, sucessão e carreira executiva, incluindo marca executiva, rede de pares e decisões de carreira.",
       "duracao": "7 módulos · atividades e autoavaliações",
       "gratuito": true,
       "disponivel": true,

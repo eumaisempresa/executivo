@@ -1,4 +1,4 @@
-# Curso 3 — Liderança Executiva: governança, sucessão e carreira
+# Curso 3 — Governança e Carreira
 
 **Slug:** `governanca-carreira`
 **Pasta canônica:** `cursos/governanca-carreira/`
@@ -8,7 +8,7 @@
 **Integração remota:** desligada.
 **Certificado:** local, sem serial central ou validação pública.
 
-Este curso corresponde à segunda metade da trilha no Notion e é independente do curso de Finanças e Estratégia. Acesso gratuito e aberto, sem cadastro, e-mail ou pagamento. As avaliações e respostas livres ficam no navegador e usam uma chave local exclusiva deste `courseId`; a página inicial permite apagar os dados deste curso neste navegador.
+Este curso independente de Finanças e Estratégia aborda governança, sucessão, marca executiva e decisões de carreira. O acesso é gratuito e aberto, sem cadastro, e-mail ou pagamento. As avaliações e respostas livres ficam no navegador e usam uma chave local exclusiva deste `courseId`; a página inicial permite apagar os dados deste curso neste navegador.
 
 ## Arquivos
 

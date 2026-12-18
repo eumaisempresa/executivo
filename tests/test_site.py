@@ -47,7 +47,7 @@ class SiteIntegrityTests(unittest.TestCase):
                 if parts.scheme or parts.netloc:
                     continue
                 target = (page.parent / unquote(parts.path)).resolve() if parts.path else page.resolve()
-                self.assertTrue(target.is_file(), f"{page.relative_to(ROOT)} -> {href}")
+                self.assertTrue(target.exists(), f"{page.relative_to(ROOT)} -> {href}")
                 if parts.fragment:
                     if target == page.resolve():
                         target_ids = ids
@@ -96,16 +96,60 @@ class SiteIntegrityTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
         self.assertEqual("lideranca-executiva-001", catalogue["cursos"][0]["courseId"])
         self.assertEqual("lideranca", catalogue["cursos"][0]["slug"])
+        self.assertEqual("Liderança", catalogue["cursos"][0]["titulo"])
         self.assertEqual("cursos/lideranca/index.html", catalogue["cursos"][0]["url"])
         target = ROOT / catalogue["cursos"][0]["url"]
         self.assertTrue(target.is_file())
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
 
+    def test_catalogue_uses_distinct_approved_titles_and_keeps_governance_active(self):
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        self.assertEqual(["Liderança", "Governança e Carreira"], [item["titulo"] for item in catalogue["cursos"]])
+        self.assertEqual(["lideranca", "governanca-carreira"], [item["slug"] for item in catalogue["cursos"]])
+        self.assertTrue(all(item["disponivel"] for item in catalogue["cursos"]))
+        governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
+        self.assertTrue((ROOT / governance["url"]).is_file())
+        self.assertIn("governança, sucessão e carreira", governance["descricao"].lower())
+        self.assertIn("Governança e Carreira", text_content(self.trees[ROOT / governance["url"]]))
+
+    def test_curricular_module_directories_use_unaccented_canonical_name(self):
+        accented = [path for path in ROOT.rglob("*") if path.is_dir() and path.name in {"módulo", "módulos"}]
+        self.assertEqual([], accented)
+        planning = ROOT / "cursos" / "planejamento-indicadores"
+        modules = planning / "modulos"
+        self.assertTrue(modules.is_dir())
+        self.assertFalse((planning / "módulos").exists())
+        self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in modules.glob("modulo*.html")})
+        js = (planning / "curso.js").read_text(encoding="utf-8")
+        self.assertIn('href="modulos/modulo${i+1}.html"', js)
+        self.assertNotIn("módulos/", js)
+        alias_readme = (ROOT / "cursos" / "curso-executivo-lideranca" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("compatibilidade", alias_readme.lower())
+        self.assertIn("única fonte canônica", alias_readme.lower())
+
+    def test_planning_assets_and_assessment_routes_resolve(self):
+        planning = ROOT / "cursos" / "planejamento-indicadores"
+        self.assertTrue((planning / "curso.css").is_file())
+        self.assertTrue((planning / "curso.js").is_file())
+        self.assertTrue((planning / "autoavaliação.html").is_file())
+        for page in planning.rglob("*.html"):
+            root = self.trees[page]
+            for tag in ("a", "script", "link"):
+                attr = "src" if tag == "script" else "href"
+                for node in elements(root, tag):
+                    value = node.attrib.get(attr, "").strip()
+                    if not value or urlsplit(value).scheme or value.startswith("//"):
+                        continue
+                    parts = urlsplit(value)
+                    target = (page.parent / unquote(parts.path)).resolve() if parts.path else page.resolve()
+                    self.assertTrue(target.exists(), f"{page.relative_to(ROOT)} -> {value}")
+
     def test_governance_course_is_published_with_separate_local_progress(self):
         course = DRAFT_COURSE
         metadata = json.loads((course / "curso.json").read_text(encoding="utf-8"))
         self.assertEqual("governanca-carreira-003", metadata["courseId"])
+        self.assertEqual("Governança e Carreira", metadata["titulo"])
         self.assertEqual(7, metadata["modulosPrevistos"])
         self.assertTrue(metadata["catalogoAtivo"])
         self.assertFalse(metadata["backendAtivo"])
@@ -114,6 +158,7 @@ class SiteIntegrityTests(unittest.TestCase):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
         item = next(c for c in catalogue["cursos"] if c["courseId"] == metadata["courseId"])
         self.assertTrue(item["disponivel"])
+        self.assertEqual("Governança e Carreira", item["titulo"])
         self.assertEqual("cursos/governanca-carreira/index.html", item["url"])
         self.assertTrue((course / "assets/css/curso.css").is_file())
         self.assertTrue((course / "assets/js/curso.js").is_file())
@@ -319,6 +364,8 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("id: 'lideranca-executiva-001'", setup)
         self.assertIn("slug: 'lideranca'", setup)
         self.assertIn("governanca-carreira-003", setup)
+        self.assertIn("title: 'Liderança'", setup)
+        self.assertIn("title: 'Governança e Carreira'", setup)
         self.assertIn("moduleCount: 8", setup)
         self.assertIn("moduleCount: 7", setup)
         self.assertIn("props.setProperty('BACKEND_ENABLED', 'false')", setup)

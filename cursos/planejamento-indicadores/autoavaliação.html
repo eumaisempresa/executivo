@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Autoavaliação | Planejamento Estratégico e Gestão por Indicadores | EU⁺</title><link rel="stylesheet" href="css/curso.css"></head><body>
+<title>Autoavaliação | Planejamento Estratégico e Gestão por Indicadores | EU⁺</title><link rel="stylesheet" href="curso.css"></head><body>
 <header><b>EU⁺ EXECUTIVO</b><a href="index.html">← Índice do curso</a></header>
 <main><span class="tag" id="tg"></span><h1 id="tt"></h1>
 <p>Dê uma nota de 1 a 5 a cada afirmação: <b>1</b> = não sei fazer; <b>3</b> = faço com ajuda ou na minha área; <b>5</b> = faço e explico a outros com segurança. Seja rigoroso: a nota só ajuda se for honesta.</p>
 <div id="itens"></div><p><button id="bd">Ver meu diagnóstico</button></p><div id="res" class="card hid"></div>
-</main><script src="js/curso.js"></script>
+</main><script src="curso.js"></script>
 <script>
 const T=new URLSearchParams(location.search).get('t')==='2'?2:1;
 const I=[["Descrevo o ciclo de planejamento, fixo o ponto de partida e decomponho uma meta em efeitos de crescimento e de margem.",1],["Faço um diagnóstico do ano com dados e identifico concentração e lacunas de dado.",2],["Traduzo a estratégia em objetivos e resultados-chave e calculo o progresso de cada um.",3],["Escrevo a ficha de um indicador e controlo definição, fonte e dono.",4],["Construo um orçamento por direcionadores, com equilíbrio, margem de segurança e cenários.",5],["Monto um painel com semáforo e conduzo uma revisão com causa, ação, dono e prazo.",6],["Apresento o plano à diretoria e decido entre corrigir a rota e rever a meta.",7]];

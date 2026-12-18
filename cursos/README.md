@@ -21,7 +21,7 @@ cursos/<slug>/
 └── README.md        # opcional, notas de manutenção do curso
 ```
 
-O conteúdo e os assets exclusivos de um curso pertencem à sua pasta. A home do curso deve apontar para arquivos internos usando caminhos relativos; evite depender dos diretórios legados na raiz. A estrutura interna de cursos existentes pode ser normalizada gradualmente, sem reescrever aulas como parte de uma simples mudança de pasta.
+O conteúdo e os assets exclusivos de um curso pertencem à sua pasta. A home do curso deve apontar para arquivos internos usando caminhos relativos; evite depender dos diretórios legados na raiz. O diretório curricular deve se chamar exatamente `modulos/`, sem acento, mesmo quando o texto em português usa “módulos”. Em mudanças de caminho, preserve as aulas e atualize links, scripts e testes sem reescrever o conteúdo pedagógico.
 
 ## Catálogo e identidade de progresso
 
@@ -33,7 +33,7 @@ O conteúdo e os assets exclusivos de um curso pertencem à sua pasta. A home do
 
 ## Arquivos globais e caminhos antigos
 
-Catálogo, validação de certificados, configuração compartilhada, Apps Script e testes são do site inteiro, não de um curso específico. As pastas antigas de Liderança na raiz e `cursos/curso-executivo-lideranca/` são apenas aliases de compatibilidade para endereços já divulgados; não são fontes canônicas e não devem receber novas aulas. Finanças tem uma única pasta, `cursos/financas-estrategia/`; seus antigos redirecionamentos na raiz foram removidos. A fonte atual do primeiro curso é `cursos/lideranca/`.
+Catálogo, validação de certificados, configuração compartilhada, Apps Script e testes são do site inteiro, não de um curso específico. As pastas antigas de Liderança na raiz e `cursos/curso-executivo-lideranca/` são apenas aliases de compatibilidade para endereços já divulgados; não são fontes canônicas nem cursos adicionais e não devem receber novas aulas. A pasta `modulos/` na raiz contém somente redirecionamentos para os módulos canônicos, não conteúdo curricular. Finanças tem uma única pasta, `cursos/financas-estrategia/`; seus antigos redirecionamentos na raiz foram removidos. A fonte atual do primeiro curso é `cursos/lideranca/`.
 
 ## Entrada de novos cursos
 
@@ -41,6 +41,6 @@ Quando arquivos preparados em outra ferramenta chegarem, registrar o slug preten
 
 ## Cursos desta trilha
 
-- `lideranca/` — primeiro curso, conteúdo canônico e publicado.
+- `lideranca/` — **Liderança**, curso canônico e publicado; o slug e os links legados permanecem estáveis.
 - `financas-estrategia/` — segundo curso, mantido como recebido; ainda não promovido ao catálogo.
-- `governanca-carreira/` — terceiro curso em preparação, com páginas preliminares ainda não revisadas e fora do catálogo.
+- `governanca-carreira/` — **Governança e Carreira**, curso distinto e publicado no catálogo; rota ativa com sete módulos.

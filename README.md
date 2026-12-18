@@ -1,6 +1,6 @@
 # Catálogo EU⁺ Executivo
 
-Site educacional estático, gratuito e aberto. A raiz do site agora é o catálogo geral; o Curso Executivo de Liderança mantém uma pasta canônica própria, com oito módulos, duas autoavaliações educativas e cinco materiais de apoio. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
+Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne oito módulos, duas autoavaliações educativas e cinco materiais de apoio. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
 
 ## Abrir o curso localmente
 
@@ -27,7 +27,7 @@ A verificação cobre os caminhos antigos e novos, os links internos, o catálog
 
 - `index.html`: catálogo geral, preenchido a partir de `catalogo-cursos.json`.
 - `cursos/lideranca/`: pasta canônica do curso atual, com suas páginas, scripts, estilos, avaliações, materiais e certificado.
-- `curso-executivo-lideranca.html`: atalho para a página do curso.
+- `curso-executivo-lideranca.html`: alias legado para a página canônica **Liderança**; não é um curso separado.
 - `catalogo.css` e `catalogo.js`: apresentação e leitura segura dos dados públicos do catálogo.
 - `validar-certificado.html`: consulta preparada, desativada até a publicação e os testes do backend.
 - `backend-config.js`: URL pública do Apps Script e controles desligados. Nunca coloque chaves secretas neste arquivo.
@@ -35,12 +35,12 @@ A verificação cobre os caminhos antigos e novos, os links internos, o catálog
 - `apps-script/`: arquivos `.gs`, HTML de ponte, manifesto e instruções de instalação para a planilha.
 - `CNAME`: configuração do domínio próprio; preserve este arquivo ao organizar pastas.
 - `cursos/README.md`: padrão para nomes de pastas, recebimento e organização dos próximos cursos.
-- `cursos/governanca-carreira/`: terceiro curso com páginas preliminares, ainda em revisão e fora do catálogo.
-- `cursos/curso-executivo-lideranca/` e as rotas antigas de Liderança na raiz: aliases de compatibilidade; não são fontes canônicas. Os PDFs anteriores continuam disponíveis.
+- `cursos/governanca-carreira/`: curso distinto **Governança e Carreira**, publicado no catálogo; aborda governança, sucessão e carreira executiva.
+- `cursos/curso-executivo-lideranca/` e as rotas antigas de Liderança na raiz: aliases de compatibilidade, não cursos adicionais nem fontes canônicas. Preserve-os para não quebrar endereços antigos.
 - `avaliacoes/`, `materiais/` e `modulos/` na raiz: páginas de redirecionamento de Liderança para endereços antigos; não editar conteúdo de curso nesses locais.
 - `tests/`: testes automáticos para regressões estruturais e curriculares.
 
-Os arquivos de aula, avaliações, materiais, estilos e scripts mantidos de cada curso ficam dentro de sua pasta em `cursos/`. No nível raiz permanecem o catálogo, os componentes compartilhados do portal, a integração geral, a validação de certificados e os redirecionamentos legados de Liderança.
+Os arquivos de aula, avaliações, materiais, estilos e scripts mantidos de cada curso ficam dentro de sua pasta em `cursos/`; os diretórios curriculares de módulos usam sempre `modulos/`, sem acento. No nível raiz permanecem o catálogo, os componentes compartilhados do portal, a integração geral, a validação de certificados e os redirecionamentos legados de Liderança.
 
 ## Como editar com segurança
 
@@ -73,8 +73,8 @@ O pacote do Apps Script mantém `BACKEND_ENABLED`, `FAQ_ENABLED` e `CERTIFICATE_
 As referências sobre inteligência emocional, desenvolvimento de equipes, mudança organizacional, curva de mudança e comunicação não verbal estão reunidas em `cursos/lideranca/referencias.html`. Os modelos são tratados como lentes didáticas e não como diagnósticos, estágios universais ou regras de previsão. A autoavaliação inspirada no vocabulário DISC foi criada para o curso e não passou por validação psicométrica.
 
 
-## Curso 3 — governança, sucessão e carreira
+## Curso 3 — Governança e Carreira
 
-O curso está no catálogo e mantém acesso gratuito, sem cadastro, e-mail ou pagamento. Seu progresso e respostas ficam apenas no navegador até configuração posterior do Apps Script. As Script Properties continuam com `BACKEND_ENABLED=false`, `FAQ_ENABLED=false` e `CERTIFICATE_VALIDATION_ENABLED=false`. O certificado disponível nesta versão é local, não recebe número de registro e não pode ser consultado externamente. A emissão central depende de configuração e teste reais da planilha.
+O curso **Governança e Carreira** está no catálogo e mantém acesso gratuito, sem cadastro, e-mail ou pagamento. Seu progresso e respostas ficam apenas no navegador até configuração posterior do Apps Script. As Script Properties continuam com `BACKEND_ENABLED=false`, `FAQ_ENABLED=false` e `CERTIFICATE_VALIDATION_ENABLED=false`. O certificado disponível nesta versão é local, não recebe número de registro e não pode ser consultado externamente. A emissão central depende de configuração e teste reais da planilha.
 
 Os dois links institucionais de governança estão na página do curso: Código do IBGC (6ª edição, 2023) e Princípios G20/OCDE de 2023. A aula diferencia referências voluntárias de leis e regras aplicáveis.

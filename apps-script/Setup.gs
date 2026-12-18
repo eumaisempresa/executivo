@@ -11,8 +11,8 @@ const EU = Object.freeze({
     CERTS: 'Certificados'
   },
   COURSES: [
-    { id: 'lideranca-executiva-001', title: 'Curso Executivo de Liderança', slug: 'lideranca', certificateCode: 'LID', moduleCount: 8, assessmentIds: ['disc', 'diagnostico'] },
-    { id: 'governanca-carreira-003', title: 'Liderança Executiva: governança, sucessão e carreira', slug: 'governanca-carreira', certificateCode: 'GOV', moduleCount: 7, assessmentIds: ['auto1', 'auto2'] }
+    { id: 'lideranca-executiva-001', title: 'Liderança', slug: 'lideranca', certificateCode: 'LID', moduleCount: 8, assessmentIds: ['disc', 'diagnostico'] },
+    { id: 'governanca-carreira-003', title: 'Governança e Carreira', slug: 'governanca-carreira', certificateCode: 'GOV', moduleCount: 7, assessmentIds: ['auto1', 'auto2'] }
   ],
   HEADERS: {
     Cursos: ['courseId', 'titulo', 'slug', 'codigoCertificado', 'ativo', 'criadoEm'],
