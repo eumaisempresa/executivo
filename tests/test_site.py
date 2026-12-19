@@ -217,8 +217,11 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIsNotNone(help_text)
             self.assertIn("Ex.: ", text_content(help_text))
         self.assertIn("deleteLocal", (DRAFT_COURSE / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("localStorage.removeItem(COURSE_KEY)", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
-        self.assertIn("replace(',','.')", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
+        governance_js = (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8")
+        self.assertIn("sessionStorage.removeItem(COURSE_KEY)", governance_js)
+        self.assertIn("sessionStorage", governance_js)
+        self.assertNotIn("localStorage", governance_js)
+        self.assertIn("replace(',','.')", governance_js)
 
     def test_finance_course_has_one_canonical_folder_and_is_catalogued(self):
         finance = ROOT / "cursos" / "financas-estrategia"
@@ -230,7 +233,10 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertEqual("12 h 20 min", catalogue["cursos"][1]["duracao"])
         self.assertEqual("cursos/financas-estrategia/index.html", catalogue["cursos"][1]["url"])
         self.assertIn("permanece como recebido", (finance / "autoavaliacao.html").read_text(encoding="utf-8"))
-        self.assertIn("permanece como recebido", (finance / "certificado.html").read_text(encoding="utf-8"))
+        certificate_text = text_content(self.trees[finance / "certificado.html"]).lower()
+        self.assertIn("certificado não disponível", certificate_text)
+        self.assertIn("não emite certificados", certificate_text)
+        self.assertNotIn("gerar certificado", certificate_text)
         self.assertFalse((ROOT / "financas-estrategia").exists())
 
     def test_legacy_routes_redirect_to_canonical_course(self):
@@ -302,12 +308,14 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("formatarProgressoRemoto", js)
         self.assertIn("randomUUID", js)
 
-    def test_module_eight_prints_lesson_and_links_to_real_certificate(self):
+    def test_module_eight_prints_lesson_and_keeps_certificate_unavailable(self):
         module = self.trees[COURSE / "modulos" / "modulo8.html"]
         text = text_content(module)
         self.assertIn("Imprimir / salvar esta aula", text)
-        self.assertIn("Verificar requisitos e acessar o certificado", text)
+        self.assertIn("Certificado não disponível nesta preparação.", text)
+        self.assertNotIn("Verificar requisitos e acessar o certificado", text)
         self.assertNotIn("Salvar / Imprimir Certificado", text)
+        self.assertFalse(any("certificado.html" in node.attrib.get("href", "") for node in elements(module, "a")))
 
     def test_each_module_has_complete_five_question_quiz(self):
         for number in range(1, 9):
@@ -332,8 +340,12 @@ class SiteIntegrityTests(unittest.TestCase):
         final_module = self.trees[COURSE / "modulos" / "modulo8.html"]
         for title in expected:
             self.assertIn(title, text_content(index))
-            self.assertIn(title, text_content(certificate))
             self.assertIn(title, text_content(final_module))
+        certificate_text = text_content(certificate)
+        self.assertIn("Certificado não disponível", certificate_text)
+        self.assertIn("não emite certificados", certificate_text)
+        self.assertIn("sessionStorage", certificate_text)
+        self.assertNotIn("gerarCertificado", certificate_text)
 
     def test_support_materials_are_integrated_and_printable(self):
         index = self.trees[COURSE / "index.html"]
@@ -414,7 +426,47 @@ class SiteIntegrityTests(unittest.TestCase):
             hours.append(float(match.group(1).replace(",", ".")))
         self.assertEqual(19, sum(hours))
         self.assertIn("19 horas", text_content(self.trees[COURSE / "index.html"]))
-        self.assertIn("19 horas", text_content(self.trees[COURSE / "certificado.html"]))
+        self.assertIn("19 HORAS ESTIMADAS", text_content(self.trees[COURSE / "certificado.html"]).upper())
+
+    def test_partial_ai_modules_use_executive_guest_gate_without_persistent_progress_or_certificates(self):
+        course = ROOT / "cursos" / "ia-gestao-executiva"
+        self.assertFalse((course / "index.html").exists())
+        modules = course / "modulos"
+        self.assertEqual({4, 5}, {int(path.stem.removeprefix("modulo")) for path in modules.glob("modulo*.html")})
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        ai = next(item for item in catalogue["cursos"] if item["titulo"] == "IA na Gestão Executiva")
+        self.assertFalse(ai["disponivel"])
+        self.assertNotIn("url", ai)
+        config = (course / "euplus-executivo-gate-config.js").read_text(encoding="utf-8")
+        self.assertIn("frontId: 'executivo'", config)
+        self.assertIn("courseId: 'curso-06'", config)
+        gate = (course / "euplus-executivo-guest-gate.js").read_text(encoding="utf-8")
+        self.assertIn("euplus:executivo:guest-access:v1", gate)
+        self.assertIn("sessionStorage", gate)
+        client = (course / "euplus-course-client.js").read_text(encoding="utf-8")
+        self.assertIn("mfRequestCourseAccessCode", client)
+        self.assertIn("mfConfirmCourseAccessCode", client)
+        course_js = (course / "curso.js").read_text(encoding="utf-8")
+        self.assertIn("sessionStorage", course_js)
+        self.assertNotIn("localStorage", course_js)
+        self.assertIn("Math.ceil(M.quiz.length*0.7)", course_js)
+        self.assertIn("$('#cert').classList.add('hid')", course_js)
+        self.assertIn("$('#cmsg').classList.remove('hid')", course_js)
+        self.assertNotIn("gerarCertificado", course_js)
+        for number in (4, 5):
+            page = modules / f"modulo{number}.html"
+            source = page.read_text(encoding="utf-8")
+            self.assertIn("euplus-executivo-guest-gate.js", source)
+            self.assertIn("euplus-course-client.js", source)
+            self.assertIn('href="../../../index.html"', source)
+            self.assertNotIn('href="../index.html"', source)
+            answers = [int(value) for value in re.findall(r'\ba:(\d+)', source)]
+            self.assertEqual(5, len(answers))
+            self.assertGreater(len(set(answers)), 1)
+        module5 = (modules / "modulo5.html").read_text(encoding="utf-8")
+        self.assertIn("Lei nº 13.709/2018", module5)
+        self.assertIn("https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm", module5)
+        self.assertNotIn('href="modulo6.html"', module5)
 
 
 if __name__ == "__main__":

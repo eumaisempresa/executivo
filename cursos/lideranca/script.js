@@ -14,7 +14,7 @@
 
   function lerEstado() {
     try {
-      return JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '{}');
+      return JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) || '{}');
     } catch (erro) {
       console.warn('Não foi possível ler o progresso salvo neste navegador.', erro);
       return {};
@@ -23,7 +23,7 @@
 
   function salvarEstado(estado) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
       programarSincronizacao();
       return true;
     } catch (erro) {
@@ -33,7 +33,7 @@
   }
 
   function lerIdentidadeRemota() {
-    try { return JSON.parse(window.localStorage.getItem(SYNC_IDENTITY_KEY) || 'null'); }
+    try { return JSON.parse(window.sessionStorage.getItem(SYNC_IDENTITY_KEY) || 'null'); }
     catch (erro) { return null; }
   }
 
@@ -100,7 +100,7 @@
         estado.avaliacoes[nome] = { ...(estado.avaliacoes[nome] || {}), concluida: true };
       }
     });
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); }
+    try { window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); }
     catch (erro) { console.warn('Não foi possível atualizar o progresso neste navegador.', erro); }
     return estado;
   }
@@ -144,10 +144,13 @@
       return salvarEstado(estado);
     },
     podeEmitirCertificado() {
+      return false;
+      /* certificado local desativado para a frente Executivo; estado permanece apenas na sessão.
       const estado = lerEstado();
       const todosModulos = Array.from({ length: TOTAL_MODULOS }, (_, i) => String(i + 1))
         .every((n) => estado.modulos?.[n]?.concluido);
       return todosModulos && Boolean(estado.avaliacoes?.disc?.concluida) && Boolean(estado.avaliacoes?.diagnostico?.concluida);
+      */
     },
     itensPendentes() {
       const estado = lerEstado();
@@ -466,14 +469,14 @@
     }
     function obterModulosPerguntados() {
       try {
-        const lista = JSON.parse(window.localStorage.getItem(PROMPTED_MODULES_KEY) || '[]');
+        const lista = JSON.parse(window.sessionStorage.getItem(PROMPTED_MODULES_KEY) || '[]');
         return Array.isArray(lista) ? lista.map(String) : [];
       } catch (erro) { return []; }
     }
     function marcarModuloPerguntado() {
       const lista = new Set(obterModulosPerguntados());
       lista.add(moduloAtual);
-      try { window.localStorage.setItem(PROMPTED_MODULES_KEY, JSON.stringify(Array.from(lista))); }
+      try { window.sessionStorage.setItem(PROMPTED_MODULES_KEY, JSON.stringify(Array.from(lista))); }
       catch (erro) { console.warn('Não foi possível guardar a preferência de exibição do convite.', erro); }
     }
     function abrirModal() {
@@ -543,7 +546,7 @@
           email: identidade.email,
           progress: formatarProgressoRemoto(lerEstado())
         });
-        window.localStorage.setItem(SYNC_IDENTITY_KEY, JSON.stringify(identidade));
+        window.sessionStorage.setItem(SYNC_IDENTITY_KEY, JSON.stringify(identidade));
         marcarModuloPerguntado();
         atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(identidade);
@@ -566,10 +569,9 @@
         const identidade = { recordId: partes[0], accessKey: partes[1], email: '', emailConsent: false };
         const resultado = await window.EUPlusBackend.call('getProgress', { courseId: COURSE_ID, ...identidade });
         if (!resultado.found) throw new Error('Não encontramos dados salvos para esta chave.');
-        window.localStorage.setItem(SYNC_IDENTITY_KEY, JSON.stringify(identidade));
+        window.sessionStorage.setItem(SYNC_IDENTITY_KEY, JSON.stringify(identidade));
         unirProgressoRemoto(resultado.progress || {});
         atualizarPaginaInicial();
-        certificadoElegivel();
         marcarModuloPerguntado();
         atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(identidade);
@@ -586,8 +588,8 @@
       botaoApagar.disabled = true;
       try {
         await window.EUPlusBackend.call('deleteMyData', { courseId: COURSE_ID, ...identidade });
-        window.localStorage.removeItem(SYNC_IDENTITY_KEY);
-        window.localStorage.removeItem(STORAGE_KEY);
+        window.sessionStorage.removeItem(SYNC_IDENTITY_KEY);
+        window.sessionStorage.removeItem(STORAGE_KEY);
         consentimentoEmail.checked = false;
         consentimentoProgresso.checked = false;
         email.value = '';
@@ -595,7 +597,6 @@
         atualizarAtalhoCadastro();
         mostrarChaveDeRecuperacao(null);
         atualizarPaginaInicial();
-        certificadoElegivel();
         mostrarEstadoSincronizacao('Seus dados sincronizados, certificados associados e progresso local foram apagados.', false);
       } catch (erro) { mostrarEstadoSincronizacao(`Não foi possível apagar os dados: ${erro.message}`, true); }
       finally { botaoApagar.disabled = false; }
@@ -614,59 +615,12 @@
       if (resultado.found) {
         unirProgressoRemoto(resultado.progress || {});
         atualizarPaginaInicial();
-        certificadoElegivel();
         programarSincronizacao();
       }
     } catch (erro) {
       console.warn('A sincronização de progresso não foi concluída.', erro);
     }
   }
-
-  function certificadoElegivel() {
-    const aviso = document.getElementById('avisoCertificado');
-    const botao = document.getElementById('botaoGerarCertificado');
-    const elegivel = Progresso.podeEmitirCertificado();
-    if (aviso) {
-      aviso.textContent = elegivel
-        ? 'Parabéns: os módulos e as duas autoavaliações estão concluídos neste navegador.'
-        : `O certificado será liberado após concluir: ${Progresso.itensPendentes().join(', ')}.`;
-      aviso.className = elegivel ? 'aviso status-sucesso' : 'aviso status-pendente';
-    }
-    if (botao) botao.disabled = !elegivel;
-    return elegivel;
-  }
-
-  window.gerarCertificado = function () {
-    if (!certificadoElegivel()) return;
-    const campo = document.getElementById('nomeCompleto');
-    const nome = (campo?.value || '').trim();
-    if (nome.length < 3) {
-      window.alert('Digite seu nome completo para gerar o certificado.');
-      campo?.focus();
-      return;
-    }
-    const data = new Date().toLocaleDateString('pt-BR');
-    const exibirNome = document.getElementById('exibirNome');
-    const exibirData = document.getElementById('exibirData');
-    if (exibirNome) exibirNome.textContent = nome;
-    if (exibirData) exibirData.textContent = data;
-    const form = document.getElementById('painelFormulario');
-    const certificado = document.getElementById('certificado');
-    const botoes = document.getElementById('botoesAcao');
-    if (form) form.hidden = true;
-    if (certificado) { certificado.hidden = false; certificado.focus(); }
-    if (botoes) botoes.hidden = false;
-  };
-
-  window.alterarNome = function () {
-    const form = document.getElementById('painelFormulario');
-    const certificado = document.getElementById('certificado');
-    const botoes = document.getElementById('botoesAcao');
-    if (form) form.hidden = false;
-    if (certificado) certificado.hidden = true;
-    if (botoes) botoes.hidden = true;
-    document.getElementById('nomeCompleto')?.focus();
-  };
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-secao]').forEach((link) => {
@@ -683,7 +637,6 @@
     if (hash && document.getElementById(hash)?.classList.contains('secao')) mostrarSecao(hash, false);
     else if (document.querySelector('main .secao')) mostrarSecao('inicio', false);
     inicializarQuiz();
-    certificadoElegivel();
     atualizarPaginaInicial();
     inicializarPainelSincronizacao();
   });

@@ -1,6 +1,6 @@
 const K='euexec_fin_v1',N=7;
-const S=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
-const W=s=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const S=()=>{try{return JSON.parse(sessionStorage.getItem(K))||{}}catch(e){return{}}};
+const W=s=>{try{sessionStorage.setItem(K,JSON.stringify(s))}catch(e){}};
 const $=q=>document.querySelector(q);
 const num=v=>{v=String(v).replace(/[\sR$%]/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)};
 function save(n,o){const s=S();s['m'+n]=Object.assign(s['m'+n]||{},o);W(s)}

@@ -1,0 +1,18 @@
+body.euplus-executivo-gate-locked { overflow: hidden; }
+body.euplus-executivo-gate-locked > :not(#euplus-executivo-guest-gate) { visibility: hidden !important; pointer-events: none !important; }
+#euplus-executivo-guest-gate[hidden] { display: none !important; }
+#euplus-executivo-guest-gate { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; background: rgba(5, 12, 20, .96); color: #f5f2e8; }
+#euplus-executivo-guest-gate .euplus-guest-panel { width: min(100%, 620px); padding: clamp(1.25rem, 4vw, 2rem); background: #071a33; border: 1px solid #c9a34e; border-radius: 16px; box-shadow: 0 12px 36px #061225aa; font: 16px/1.5 system-ui, sans-serif; }
+#euplus-executivo-guest-gate h1 { margin: .25rem 0 .75rem; color: #fff; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.15; }
+#euplus-executivo-guest-gate p { margin: .75rem 0; }
+#euplus-executivo-guest-gate .eyebrow { color: #e4c56c; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 700; }
+#euplus-executivo-guest-gate .notice { padding: .8rem .9rem; border-left: 4px solid #e4c56c; background: #102b4c; font-size: .94rem; }
+#euplus-executivo-guest-gate form { display: grid; gap: .8rem; margin-top: 1rem; }
+#euplus-executivo-guest-gate label { display: grid; gap: .25rem; font-weight: 650; }
+#euplus-executivo-guest-gate input { width: 100%; padding: .7rem; border: 1px solid #9eb2ca; border-radius: 7px; background: #f8fbff; color: #10223a; font: inherit; }
+#euplus-executivo-guest-gate button { border-radius: 9px; padding: .7rem 1rem; border: 2px solid #e4c56c; background: #e4c56c; color: #071a33; font: inherit; font-weight: 700; cursor: pointer; }
+#euplus-executivo-guest-gate button.secondary { border: 1px solid #d8c483; background: transparent; color: #f7f1df; }
+#euplus-executivo-guest-gate button:disabled { opacity: .55; cursor: not-allowed; }
+#euplus-executivo-guest-gate [data-status] { min-height: 1.5em; color: #c9f0d2; }
+#euplus-executivo-guest-gate [data-status].error { color: #ffb7b7; }
+#euplus-executivo-guest-gate button:focus, #euplus-executivo-guest-gate input:focus { outline: 3px solid #fff0a6; outline-offset: 2px; }
