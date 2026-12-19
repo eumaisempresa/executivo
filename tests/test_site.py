@@ -429,115 +429,45 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("19 horas", text_content(self.trees[COURSE / "index.html"]))
         self.assertIn("19 HORAS ESTIMADAS", text_content(self.trees[COURSE / "certificado.html"]).upper())
 
-    def test_ai_course_uses_executive_guest_gate_with_book_and_assessment_without_certificates(self):
-        course = ROOT / "cursos" / "ia-gestao-executiva"
-        index = course / "index.html"
-        self.assertTrue(index.is_file())
-        modules = course / "modulos"
-        self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in modules.glob("modulo*.html")})
-        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        ai = next(item for item in catalogue["cursos"] if item["titulo"] == "IA na Gestão Executiva")
-        self.assertTrue(ai["disponivel"])
-        self.assertEqual("7 h estimadas", ai["duracao"])
-        self.assertEqual("cursos/ia-gestao-executiva/index.html", ai["url"])
-        self.assertIn('href="cursos/ia-gestao-executiva/index.html"', (ROOT / "index.html").read_text(encoding="utf-8"))
-        config = (course / "euplus-executivo-gate-config.js").read_text(encoding="utf-8")
-        self.assertIn("frontId: 'executivo'", config)
-        self.assertIn("courseId: 'curso-06'", config)
-        self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", config)
-        gate = (course / "euplus-executivo-guest-gate.js").read_text(encoding="utf-8")
-        self.assertIn("euplus:executivo:guest-access:v1", gate)
-        self.assertIn("sessionStorage", gate)
-        client = (course / "euplus-course-client.js").read_text(encoding="utf-8")
-        self.assertIn("mfRequestCourseAccessCode", client)
-        self.assertIn("mfConfirmCourseAccessCode", client)
-        course_js = (course / "curso.js").read_text(encoding="utf-8")
-        self.assertIn("sessionStorage", course_js)
-        self.assertNotIn("localStorage", course_js)
-        self.assertIn("Math.ceil(M.quiz.length*0.7)", course_js)
-        self.assertIn("window.EUExecIAState", course_js)
-        self.assertIn("Continuar: Book de aplicação", course_js)
-        self.assertIn("$('#cert').classList.add('hid')", course_js)
-        self.assertNotIn("gerarCertificado", course_js)
-        index_text = index.read_text(encoding="utf-8")
-        self.assertIn("IA na Gestão Executiva", index_text)
-        self.assertIn("Carga horária estimada: 7 horas", index_text)
-        self.assertIn("Book preenchível", index_text)
-        self.assertIn("mini-prova final", index_text.lower())
-        self.assertIn("não há progresso persistente nem emissão de certificado", index_text.lower())
-        self.assertNotIn('href="certificado.html"', index_text)
-        book = (course / "book.html").read_text(encoding="utf-8")
-        exam = (course / "mini-prova.html").read_text(encoding="utf-8")
-        self.assertIn("euplus-executivo-guest-gate.js", book)
-        self.assertIn("euplus-executivo-guest-gate.js", exam)
-        self.assertIn('src="curso.js"', book)
-        self.assertIn('src="curso.js"', exam)
-        self.assertIn('minlength="80"', book)
-        self.assertIn('minlength="150"', exam)
-        self.assertNotIn("localStorage", book + exam)
-        self.assertIn("https://www.asaas.com/000/c/sn1pse2obv3fpi7w", exam)
-        self.assertIn("Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto.", exam)
-        correct_positions = [int(value) for value in re.findall(r"correct:(\d+)", exam)]
-        self.assertEqual(10, len(correct_positions))
-        self.assertGreater(len(set(correct_positions)), 1)
-        self.assertLessEqual(max(correct_positions.count(i) for i in range(4)) - min(correct_positions.count(i) for i in range(4)), 1)
-        auto = (course / "autoavaliacao.html").read_text(encoding="utf-8")
-        certificate = (course / "certificado.html").read_text(encoding="utf-8")
-        self.assertNotIn("Planejamento Estratégico", auto)
-        self.assertIn("não está disponível", auto.lower())
-        self.assertNotIn("Gerar certificado", certificate)
-        self.assertIn("certificados não disponíveis", certificate.lower())
-        lgpd_url = "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
-        for number in (5, 6):
-            self.assertIn(lgpd_url, (modules / f"modulo{number}.html").read_text(encoding="utf-8"))
-        for number in range(1, 8):
-            page = modules / f"modulo{number}.html"
-            source = page.read_text(encoding="utf-8")
-            self.assertIn("euplus-executivo-guest-gate.js", source)
-            self.assertIn("euplus-course-client.js", source)
-            self.assertIn('href="../../../index.html"', source)
-            self.assertNotIn('href="../index.html"', source)
-            self.assertIn('href="../curso.css"', source)
-            self.assertIn('src="../curso.js"', source)
-            answers = [int(value) for value in re.findall(r'\ba:(\d+)', source)]
-            self.assertEqual(5, len(answers))
-            self.assertGreater(len(set(answers)), 1)
-        index_root = tree(index)
-        scripts = [node.attrib.get("src", "") for node in elements(index_root, "script")]
-        self.assertIn("euplus-executivo-guest-gate.js", scripts)
-        self.assertIn("euplus-course-client.js", scripts)
-        self.assertIn("curso.js", scripts)
-        self.assertTrue((course / "curso.css").is_file())
-        self.assertTrue((course / "curso.js").is_file())
-
-    def test_executive_guest_gate_covers_every_existing_course_page(self):
+    def test_existing_executive_courses_are_open_on_direct_routes(self):
         slugs = [
             "lideranca", "financas-estrategia", "governanca-carreira",
             "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva",
         ]
         for slug in slugs:
             course = ROOT / "cursos" / slug
-            config_path = course / "euplus-executivo-gate-config.js"
-            gate_path = course / "euplus-executivo-guest-gate.js"
-            self.assertTrue(config_path.is_file(), slug)
-            self.assertTrue(gate_path.is_file(), slug)
-            config = config_path.read_text(encoding="utf-8")
-            gate = gate_path.read_text(encoding="utf-8")
-            self.assertIn("enabled: true", config)
-            self.assertIn("frontId: 'executivo'", config)
+            self.assertTrue((course / "index.html").is_file(), slug)
+            config = (course / "euplus-executivo-gate-config.js").read_text(encoding="utf-8")
+            self.assertIn("enabled: false", config)
+            self.assertIn("bridgeEnabled: false", config)
             self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", config)
-            client = (course / "euplus-course-client.js").read_text(encoding="utf-8")
-            self.assertNotIn("backend v7", client.lower())
-            self.assertIn("não oferece persistência de progresso", client)
-            self.assertIn("não oferece catálogo curricular nem emissão de certificados", client)
-            self.assertIn("euplus:executivo:guest-access:v1", gate)
-            pages = sorted(course.rglob("*.html"))
-            self.assertTrue(pages, slug)
-            for page in pages:
-                scripts = [node.attrib.get("src", "") for node in elements(self.trees[page], "script")]
-                self.assertTrue(any(src.endswith("euplus-executivo-gate-config.js") for src in scripts), page.relative_to(ROOT))
-                self.assertTrue(any(src.endswith("euplus-course-client.js") for src in scripts), page.relative_to(ROOT))
-                self.assertTrue(any(src.endswith("euplus-executivo-guest-gate.js") for src in scripts), page.relative_to(ROOT))
+            for page in course.rglob("*.html"):
+                source = page.read_text(encoding="utf-8")
+                self.assertNotIn("euplus-executivo-guest-gate.js", source, page.relative_to(ROOT))
+                self.assertNotIn("euplus-executivo-gate.css", source, page.relative_to(ROOT))
+                self.assertNotIn("Confirme seu e-mail para continuar", source)
+                self.assertNotIn("código de uso único", source)
+                self.assertNotIn("passe validado vale 60 dias", source)
+
+    def test_certificate_requests_are_blocked_without_backend_and_require_unchecked_consent(self):
+        certificate_pages = [
+            ROOT / "cursos" / slug / "certificado.html"
+            for slug in ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva"]
+        ]
+        for page in certificate_pages:
+            source = page.read_text(encoding="utf-8")
+            self.assertIn('id="consentimento-certificado"', source)
+            self.assertIn("Li e concordo com", source)
+            self.assertIn("ails.eumaisempresa.com.br/privacidade/", source)
+            self.assertIn("disabled", source)
+            self.assertIn("serviço de validação não está ativo", source)
+        self.assertIn("certificateValidationEnabled: false", (ROOT / "backend-config.js").read_text(encoding="utf-8"))
+
+    def test_certificate_public_query_masks_name_and_stays_disabled(self):
+        source = (ROOT / "validar-certificado.html").read_text(encoding="utf-8")
+        self.assertIn("nome mascarado", source)
+        self.assertIn("Nenhum número foi enviado", source)
+        self.assertIn("não há registro permanente disponível", source)
 
     def test_course7_integration_and_review_corrections(self):
         course = COURSE7

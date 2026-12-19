@@ -58,15 +58,15 @@ Qual foi a última negociação em que você discutiu só preço? Que interesse 
 
 **1. A ZOPA é:**
 a) A faixa entre o menor valor que o vendedor aceita e o maior que o comprador paga
-b) O maior desconto possível
-c) O preço de tabela
-d) O custo do produto
+b) O preço de tabela
+c) O custo do produto
+d) O maior desconto possível
 
 **2. A BATNA é:**
-a) O primeiro preço oferecido
-b) O contrato assinado
+a) O preço médio de mercado
+b) O primeiro preço oferecido
 c) A melhor alternativa se não houver acordo
-d) O preço médio de mercado
+d) O contrato assinado
 
 **3. Quando o vendedor tem uma alternativa melhor que o seu mínimo, a faixa efetiva de acordo:**
 a) Aumenta
@@ -75,16 +75,16 @@ c) Desaparece sempre
 d) Diminui
 
 **4. A diferença entre posição e interesse é:**
-a) Posição é o preço; interesse é o prazo
+a) São sinônimos
 b) Posição é o que se pede; interesse é o motivo por trás
-c) São sinônimos
-d) Interesse é o que se esconde da outra parte
+c) Interesse é o que se esconde da outra parte
+d) Posição é o preço; interesse é o prazo
 
 **5. Uma boa negociação, em geral:**
 a) Cria valor antes de dividi-lo
-b) Divide o excedente antes de criá-lo
-c) Evita perguntar sobre interesses
-d) Foca só no preço
+b) Foca só no preço
+c) Divide o excedente antes de criá-lo
+d) Evita perguntar sobre interesses
 
 ### Gabarito
 1-a (A ZOPA é o intervalo entre os limites de reserva compatíveis dos dois lados.). 2-c (BATNA é a melhor alternativa disponível caso não haja acordo.). 3-d (A alternativa de R$ 90 eleva o piso efetivo do fornecedor e reduz a faixa possível.). 4-b (Posição é o pedido explícito; interesse é a necessidade ou o motivo por trás dele.). 5-a (Investigar interesses permite criar valor antes de decidir como dividi-lo.).
@@ -140,10 +140,10 @@ Qual é o seu limite de saída na próxima negociação importante? Você o defi
 ## Quiz
 
 **1. Os três números da preparação são:**
-a) Preço, prazo e frete
+a) Volume, receita e comissão
 b) Meta, limite e BATNA
-c) Custo, margem e lucro
-d) Volume, receita e comissão
+c) Preço, prazo e frete
+d) Custo, margem e lucro
 
 **2. O preço de reserva é:**
 a) O primeiro preço que você oferece
@@ -152,16 +152,16 @@ c) O pior acordo que você aceita antes de sair
 d) A meta ideal
 
 **3. Uma concessão, em geral, deve:**
-a) Ser dada logo no começo
-b) Ser escondida do outro lado
-c) Ser igual em toda negociação
+a) Ser escondida do outro lado
+b) Ser igual em toda negociação
+c) Ser dada logo no começo
 d) Ter uma contrapartida combinada
 
 **4. O volume de equilíbrio de um desconto é:**
 a) Margem total atual ÷ nova margem unitária
-b) Receita ÷ desconto
-c) Preço × 5%
-d) Custo ÷ volume
+b) Custo ÷ volume
+c) Receita ÷ desconto
+d) Preço × 5%
 
 **5. Mapear os interesses do outro lado ajuda a:**
 a) Esconder a sua posição
@@ -225,16 +225,16 @@ c) Convida o outro a explicar motivos e interesses
 d) Serve para pressionar
 
 **2. A ancoragem é:**
-a) Um tipo de contrato
-b) O limite de saída
-c) A BATNA
+a) O limite de saída
+b) A BATNA
+c) Um tipo de contrato
 d) A tendência de a primeira oferta influenciar a faixa de discussão
 
 **3. Concessões cada vez menores sinalizam:**
 a) Que você se aproxima do seu limite
-b) Que você está aberto a ceder tudo
-c) Que a negociação acabou
-d) Que o outro lado ganhou
+b) Que o outro lado ganhou
+c) Que você está aberto a ceder tudo
+d) Que a negociação acabou
 
 **4. Uma concessão condicional tem a forma:**
 a) "Aceito tudo"
@@ -243,10 +243,10 @@ c) "Não negocio"
 d) "Depois vemos"
 
 **5. Conceder sem contrapartida costuma:**
-a) Fortalecer a relação sempre
-b) Aumentar a margem
+a) Aumentar a margem
+b) Reduzir o prazo
 c) Criar um precedente que o cliente voltará a usar
-d) Reduzir o prazo
+d) Fortalecer a relação sempre
 
 ### Gabarito
 1-c (Perguntas abertas convidam a explicar contexto, motivos e interesses.). 2-d (A primeira oferta pode ancorar a faixa; dados ajudam a fundamentá-la.). 3-a (Concessões menores sinalizam que o limite está mais próximo.). 4-b (A forma condicional explicita o que cada lado entrega em troca.). 5-c (Concessão sem contrapartida pode criar precedente e reduzir o valor da troca.).
@@ -301,16 +301,16 @@ Que prazo ou condição especial você concedeu sem calcular o custo? Quanto val
 ## Quiz
 
 **1. Dar mais prazo ao cliente:**
-a) Não tem custo
-b) Reduz o capital de giro
-c) Aumenta a margem
+a) Reduz o capital de giro
+b) Aumenta a margem
+c) Não tem custo
 d) Tem custo financeiro
 
 **2. O custo do prazo extra é:**
 a) Receita × taxa mensal × (dias extras ÷ 30)
-b) Receita ÷ dias
-c) Margem × prazo
-d) Taxa ÷ 12
+b) Taxa ÷ 12
+c) Receita ÷ dias
+d) Margem × prazo
 
 **3. Negociar em pacote significa:**
 a) Negociar só o preço
@@ -319,15 +319,15 @@ c) Dar tudo de uma vez
 d) Evitar concessões
 
 **4. Ao ouvir "preciso de 60 dias", o ideal é:**
-a) Recusar de imediato
-b) Aceitar para não perder o cliente
+a) Aceitar para não perder o cliente
+b) Dobrar o preço
 c) Perguntar o motivo e avaliar alternativas
-d) Dobrar o preço
+d) Recusar de imediato
 
 **5. Oferecer opções com preços diferentes para cada condição:**
-a) Confunde o cliente
-b) Aumenta o desconto
-c) Evita a margem
+a) Evita a margem
+b) Confunde o cliente
+c) Aumenta o desconto
 d) Mostra o custo de cada pedido e dá escolha ao cliente
 
 ### Gabarito
@@ -383,9 +383,9 @@ Qual o último e-mail longo que você enviou e que não recebeu resposta? Onde e
 
 **1. Um memo executivo deve começar por:**
 a) A recomendação ou o pedido
-b) O histórico
-c) Os agradecimentos
-d) Os anexos
+b) Os anexos
+c) O histórico
+d) Os agradecimentos
 
 **2. O limite de palavras de um texto de 2 minutos para um leitor de 200 palavras por minuto é:**
 a) 200
@@ -394,15 +394,15 @@ c) 1.000
 d) 100
 
 **3. Agrupar os argumentos em até três pontos serve para:**
-a) Esconder detalhes
-b) Alongar o texto
+a) Alongar o texto
+b) Evitar números
 c) Facilitar a leitura e a memória
-d) Evitar números
+d) Esconder detalhes
 
 **4. Todo texto executivo deve terminar com:**
-a) Um agradecimento
-b) Uma citação
-c) Um resumo do histórico
+a) Um resumo do histórico
+b) Um agradecimento
+c) Uma citação
 d) Um pedido claro, com prazo
 
 **5. Parágrafos que não mudam a decisão devem:**
@@ -472,15 +472,15 @@ c) Um agradecimento
 d) Os dados do mês
 
 **2. Antecipar as perguntas difíceis serve para:**
-a) Evitar a reunião
-b) Aumentar o tempo
+a) Aumentar o tempo
+b) Esconder riscos
 c) Ter a resposta pronta, com número, para cada uma
-d) Esconder riscos
+d) Evitar a reunião
 
 **3. O custo de uma reunião é:**
-a) Duração × número de slides
-b) Pauta × participantes
-c) Participantes ÷ duração
+a) Participantes ÷ duração
+b) Duração × número de slides
+c) Pauta × participantes
 d) Participantes × custo por hora × duração em horas
 
 **4. Uma pauta eficiente tem:**
@@ -490,10 +490,10 @@ c) A lista de todos os assuntos
 d) Apenas o local
 
 **5. Diante de um desacordo entre diretores, o recomendado é:**
-a) Votar sem dados
+a) Adiar sem data
 b) Separar fatos de opinião e combinar critérios, teste ou prazo
-c) Adiar sem data
-d) Evitar o tema
+c) Evitar o tema
+d) Votar sem dados
 
 ### Gabarito
 1-b (A primeira frase deve informar a decisão que se pede à diretoria.). 2-c (Antecipar perguntas difíceis permite preparar respostas com dados e premissas.). 3-d (O custo considera pessoas, custo médio por hora e duração total.). 4-a (Pauta útil define objetivo, decisão, participantes, tempo e responsáveis.). 5-b (Separar fatos de opiniões e combinar critérios reduz desacordo improdutivo.).
@@ -550,15 +550,15 @@ Qual conversa difícil você está adiando? Quanto ela já custou?
 ## Quiz
 
 **1. A estrutura de uma conversa difícil é:**
-a) Culpa, defesa, acordo
-b) Elogio, crítica, elogio
+a) Elogio, crítica, elogio
+b) Ordem, justificativa, prazo
 c) Fato, impacto, posição, pedido e escuta
-d) Ordem, justificativa, prazo
+d) Culpa, defesa, acordo
 
 **2. Feedback SBI significa:**
-a) Sistema, Benefício, Incentivo
-b) Sugestão, Bônus, Indicador
-c) Sentimento, Base, Interpretação
+a) Sentimento, Base, Interpretação
+b) Sistema, Benefício, Incentivo
+c) Sugestão, Bônus, Indicador
 d) Situação, Comportamento, Impacto
 
 **3. Ao discordar do superior, o recomendado é:**
@@ -568,16 +568,16 @@ c) Calar sempre
 d) Executar o oposto
 
 **4. Adiar uma conversa necessária, em geral:**
-a) Resolve o problema sozinho
+a) Reduz o custo
 b) Mantém a perda e torna a conversa mais difícil
-c) Reduz o custo
-d) Fortalece a relação
+c) Fortalece a relação
+d) Resolve o problema sozinho
 
 **5. Para um acordo ser duradouro, é preciso:**
-a) Um aperto de mão
-b) Esquecer o assunto
+a) Mudar de equipe
+b) Um aperto de mão
 c) Registrar próximos passos, dono, prazo e data de revisão
-d) Mudar de equipe
+d) Esquecer o assunto
 
 ### Gabarito
 1-c (Fato observável, impacto, posição, pedido e escuta estruturam a conversa.). 2-d (SBI significa Situação, Comportamento e Impacto; evita julgar o caráter.). 3-a (Dados e alternativa, no canal adequado, ajudam a discordar sem personalizar.). 4-b (O adiamento mantém perdas e pode tornar a conversa mais difícil.). 5-c (Próximo passo, responsável, prazo e revisão tornam o acordo verificável.).

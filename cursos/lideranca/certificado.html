@@ -12,10 +12,6 @@
   <script src="backend-config.js" defer></script>
   <script src="backend-client.js" defer></script>
   <script src="script.js" defer></script>
-  <link rel="stylesheet" href="euplus-executivo-gate.css">
-  <script src="euplus-executivo-gate-config.js" defer></script>
-  <script src="euplus-course-client.js" defer></script>
-  <script src="euplus-executivo-guest-gate.js" defer></script>
 </head>
 <body class="pagina-ferramenta">
   <header class="topbar"><a class="marca" href="index.html"><span class="marca-simbolo">EU<sup>+</sup></span><span class="marca-divisor" aria-hidden="true"></span><span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span></a><a class="texto-link" href="index.html#certificado">← Voltar ao curso</a></header>
@@ -23,7 +19,14 @@
     <div class="trilha"><a href="index.html">Início</a><span>/</span><a href="index.html#certificado">Certificado</a></div>
     <section id="painelFormulario" class="painel-introducao"><p class="sobretitulo">19 HORAS ESTIMADAS · 8 MÓDULOS</p><h1>Certificado não disponível</h1><p>Esta frente não emite certificados nesta preparação. O progresso das atividades fica somente em <code>sessionStorage</code> durante a sessão atual; não há certificado, emissão local ou validação verificável.</p><p id="avisoCertificado" class="aviso status-pendente" role="status">A emissão está desativada.</p><a class="texto-link" href="index.html#modulos">Voltar aos módulos</a></section>
     <p class="nota-citacao nota-tecnica">Não há certificado nem progresso persistente. A emissão e qualquer formulário/template de certificado permanecem inoperantes.</p>
-  </main>
+  <section class="certificate-request" aria-labelledby="consentimento-certificado-titulo">
+<h2 id="consentimento-certificado-titulo">Solicitação de certificado</h2>
+<p>O cadastro só é necessário se você solicitar um certificado. Nesta cópia, o serviço de validação não está ativo; por isso nenhum certificado, impressão ou exportação será emitido.</p>
+<label><input id="consentimento-certificado" type="checkbox"> Li e concordo com o tratamento dos dados necessários para solicitar o certificado, conforme a <a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a>.</label>
+<p role="status">Ative o serviço de validação para habilitar a emissão. O consentimento permanece desmarcado por padrão.</p>
+<button type="button" disabled aria-disabled="true">Emissão indisponível</button>
+</section>
+</main>
   <footer class="rodape-site">
   <div class="rodape-hierarquia" aria-label="Hierarquia institucional">
     <span>Ecossistema EU⁺</span><span aria-hidden="true">›</span>

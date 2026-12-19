@@ -2,10 +2,10 @@
 (function (root) {
   'use strict';
   root.EUPlusExecutiveGateConfig = Object.freeze({
-    enabled: true,
+    enabled: false,
     frontId: 'executivo',
     courseId: 'curso-06',
-    bridgeEnabled: true,
+    bridgeEnabled: false,
     bridgeUrl: 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec?bridge=mf',
     bridgeOrigin: 'https://n-q7ch777iarrsgay3dkgx5tm7bsyfoo7kasvozii-0lu-script.googleusercontent.com',
     privacyPolicyUrl: 'https://ails.eumaisempresa.com.br/privacidade/',
