@@ -20,8 +20,8 @@ class PublicEntryCopyTests(unittest.TestCase):
         self.assertIn("login Google", html)
         self.assertIn("não suporta catálogo curricular", html)
         self.assertIn("emissão e validação de certificados", html)
-        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 5)
-        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 5)
+        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 6)
+        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 4)
         self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", html)
 
 

@@ -48,8 +48,14 @@
       "url": "cursos/planejamento-indicadores/index.html"
     },
     {
+      "courseId": "curso-06",
+      "slug": "ia-gestao-executiva",
       "titulo": "IA na Gestão Executiva",
-      "disponivel": false
+      "descricao": "Aplicação responsável de IA em tarefas executivas, prompts, análise de dados e cenários, comunicação, operação comercial, governança de riscos e pilotos com métricas de valor.",
+      "duracao": "7 h estimadas",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/ia-gestao-executiva/index.html"
     },
     {
       "titulo": "Negociação e comunicação executiva",

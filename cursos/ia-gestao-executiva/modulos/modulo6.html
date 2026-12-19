@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Módulo 6 — Governança e riscos do uso de IA | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
-<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<title>Módulo 6 — Governança e riscos do uso de IA | EU⁺</title><link rel="stylesheet" href="../curso.css"><link rel="stylesheet" href="../euplus-executivo-gate.css"><script src="../euplus-executivo-gate-config.js" defer></script><script src="../euplus-course-client.js" defer></script><script src="../euplus-executivo-guest-gate.js" defer></script></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../../../index.html">← Catálogo Executivo</a></header>
 <main><span class="tag">MÓDULO 6 DE 7</span>
 <h1>Governança e riscos do uso de IA</h1>
 <div class="card"><b>Objetivos</b><ul><li>Mapear e priorizar os riscos do uso de IA.</li><li>Definir uma política de uso com regras de dados e de revisão.</li><li>Manter rastreabilidade e responsabilidade.</li></ul></div>
@@ -14,6 +14,7 @@
 <h3>4. Conteúdo externo e segurança</h3>
 <p>Textos de e-mails, sites e documentos de terceiros podem conter instruções escondidas para a IA. Trate conteúdo externo como dado, e não como ordem, e mantenha a revisão humana antes de qualquer ação.</p>
 <p class="mu">Questões de proteção de dados pessoais e de contratos devem passar pela área jurídica. Este módulo não substitui orientação jurídica.</p>
+<p>Fonte oficial: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018 (LGPD)</a>.</p>
 <div class="card"><b>Reflexão</b><p>A sua empresa tem regra escrita sobre o que pode ser colado em uma ferramenta de IA? Quem responde se algo sair errado?</p></div>
 <h2>Quiz (5 questões)</h2><div id="quiz"></div>
 <h2>Estudo de caso com cálculo</h2>
@@ -21,11 +22,11 @@
 <table><tr><th>Risco</th><th>Prob.</th><th>Impacto</th></tr><tr><td>R1 Vazamento de dado confidencial em ferramenta externa</td><td>3</td><td>5</td></tr><tr><td>R2 Número errado usado em uma decisão</td><td>4</td><td>4</td></tr><tr><td>R3 Promessa indevida em mensagem a cliente</td><td>2</td><td>4</td></tr><tr><td>R4 Dependência de um único fornecedor</td><td>3</td><td>3</td></tr><tr><td>R5 Uso de dados pessoais sem base adequada</td><td>2</td><td>5</td></tr></table><div id="campos"></div></div>
 <div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>R1</td><td>3 × 5 = <b>15</b> (alta)</td></tr><tr><td>R2</td><td>4 × 4 = <b>16</b> (alta)</td></tr><tr><td>R3</td><td>2 × 4 = 8 (baixa)</td></tr><tr><td>R4</td><td>3 × 3 = 9 (média)</td></tr><tr><td>R5</td><td>2 × 5 = <b>10</b> (média)</td></tr><tr><td>Riscos de prioridade alta</td><td><b>2</b> (R1 e R2)</td></tr><tr><td>Riscos de prioridade média</td><td><b>2</b> (R4 e R5)</td></tr></table><p>Os dois riscos altos são tratáveis com regra e rotina: classes de dado permitidas e ferramentas aprovadas (R1) e reconciliação com a fonte antes de qualquer decisão (R2). R5 tem prioridade média pela probabilidade baixa, mas o impacto é alto: leva ao jurídico antes de qualquer uso com dados pessoais.</p></div>
 <p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo7.html">Próximo módulo →</a></p>
-</main><script src="../js/curso.js"></script>
+</main><script src="../curso.js"></script>
 <script>window.MOD={n:6,quiz:[
-{q:"Uma política de uso de IA deve definir:",o:["Apenas a ferramenta preferida","Ferramentas aprovadas, classes de dado permitidas, revisão obrigatória e responsáveis","Só o orçamento","A cor do relatório"],a:1,e:"Regras escritas evitam decisões ad hoc."},
+{q:"Uma política de uso de IA deve definir:",o:["Ferramentas aprovadas, classes de dado permitidas, revisão obrigatória e responsáveis","Apenas a ferramenta preferida","Só o orçamento","A cor do relatório"],a:0,e:"Regras escritas evitam decisões ad hoc."},
 {q:"Dados confidenciais ou pessoais devem ser usados:",o:["Em qualquer ferramenta","Apenas em ferramentas aprovadas pela empresa","Em contas pessoais","Sem registro"],a:1,e:"A aprovação da ferramenta é o primeiro filtro."},
-{q:"A rastreabilidade do uso de IA serve para:",o:["Punir erros","Permitir auditar e corrigir: quem usou, para quê, com qual fonte e quem revisou","Reduzir custos","Evitar o uso"],a:1,e:"Sem registro, não há como corrigir."},
-{q:"Conteúdo de e-mails e sites de terceiros processado pela IA deve ser tratado como:",o:["Ordem a ser cumprida","Dado, com revisão humana antes de qualquer ação","Fonte confiável absoluta","Irrelevante"],a:1,e:"Textos externos podem conter instruções ocultas."},
-{q:"Ao usar IA para avaliar pessoas (candidatos ou colaboradores), o cuidado principal é:",o:["Nenhum, pois é objetiva","Revisar vieses e manter a decisão humana","Usar só a IA","Ocultar o uso"],a:1,e:"Resultados podem tratar pessoas de forma desigual."}],
+{q:"A rastreabilidade do uso de IA serve para:",o:["Punir erros","Reduzir custos","Permitir auditar e corrigir: quem usou, para quê, com qual fonte e quem revisou","Evitar o uso"],a:2,e:"Sem registro, não há como corrigir."},
+{q:"Conteúdo de e-mails e sites de terceiros processado pela IA deve ser tratado como:",o:["Ordem a ser cumprida","Fonte confiável absoluta","Irrelevante","Dado, com revisão humana antes de qualquer ação"],a:3,e:"Textos externos podem conter instruções ocultas."},
+{q:"Ao usar IA para avaliar pessoas (candidatos ou colaboradores), o cuidado principal é:",o:["Revisar vieses e manter a decisão humana","Nenhum, pois é objetiva","Usar só a IA","Ocultar o uso"],a:0,e:"Resultados podem tratar pessoas de forma desigual."}],
 caso:{campos:[{l:"Pontuação de R1:",v:15,t:0},{l:"Pontuação de R2:",v:16,t:0},{l:"Pontuação de R5:",v:10,t:0},{l:"Quantos riscos são de prioridade alta (15 ou mais)?",v:2,t:0},{l:"Quantos são de prioridade média (de 9 a 14)?",v:2,t:0}]}};modulo()</script></body></html>

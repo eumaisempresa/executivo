@@ -3,6 +3,7 @@ const S=()=>{try{return JSON.parse(sessionStorage.getItem(K))||{}}catch(e){retur
 const W=s=>{try{sessionStorage.setItem(K,JSON.stringify(s))}catch(e){}};
 const $=q=>document.querySelector(q);
 const num=v=>{v=String(v).replace(/[\sR$%]/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)};
+if(typeof window!=='undefined')window.EUExecIAState={read:S,write:W};
 function save(n,o){const s=S();s['m'+n]=Object.assign(s['m'+n]||{},o);W(s)}
 function modulo(){
  const M=window.MOD;
@@ -15,7 +16,16 @@ function modulo(){
 }
 function inicio(){
  const s=S();let d=0;
- $('#lista').innerHTML=window.MODS.map((t,i)=>{const m=s['m'+(i+1)]||{};if(m.done)d++;return `<div class="card"><b>Módulo ${i+1}</b> — <a href="modulos/modulo${i+1}.html">${t}</a><br><span class="mu">${m.done?'✅ Concluído':(m.quiz!==undefined?'Em andamento':'Não iniciado')}${m.quiz!==undefined?' · quiz '+m.quiz+'/5':''}</span></div>`}).join('');
- $('#pg').style.width=Math.round(d/N*100)+'%';$('#pt').textContent=d+' de '+N+' módulos concluídos';
+ $('#lista').innerHTML=window.MODS.map((t,i)=>{const m=s['m'+(i+1)]||{};if(m.done===1)d++;return `<div class="card"><b>Módulo ${i+1}</b> — <a href="modulos/modulo${i+1}.html">${t}</a><br><span class="mu">${m.done===1?'✅ Concluído nesta sessão':(m.quiz!==undefined?'Em andamento':'Não iniciado')}${m.quiz!==undefined?' · quiz '+m.quiz+'/5':''}</span></div>`}).join('');
+ const bookDone=Boolean(s.book&&s.book.complete===true),examPassed=Boolean(s.miniProva&&s.miniProva.passed===true);
+ const done=d+(bookDone?1:0)+(examPassed?1:0),total=N+2;
+ $('#pg').style.width=Math.round(done/total*100)+'%';$('#pt').textContent=done+' de '+total+' etapas concluídas nesta sessão';
+ const nextModule=Array.from({length:N},(_,i)=>i+1).find(n=>!((s['m'+n]||{}).done===1));
+ const next=$('#continue');
+ if(next){if(nextModule){next.href='modulos/modulo'+nextModule+'.html';next.textContent='Continuar: Módulo '+nextModule+' →'}else if(!bookDone){next.href='book.html';next.textContent='Continuar: Book de aplicação →'}else if(!examPassed){next.href='mini-prova.html';next.textContent='Continuar: mini-prova →'}else{next.href='book.html';next.textContent='Revisar Book →'}}
+ const bookStatus=$('#bookStatusIndex'),examStatus=$('#examStatusIndex'),activityStatus=$('#activityStatus');
+ if(bookStatus)bookStatus.textContent=bookDone?'Concluído nesta sessão':'Pendente';
+ if(examStatus)examStatus.textContent=examPassed?'Aprovada nesta sessão':'Pendente · mínimo de 70%';
+ if(activityStatus)activityStatus.textContent=examPassed?'Os sete módulos, o Book e a mini-prova foram concluídos nesta sessão. Certificados seguem indisponíveis nesta frente.':'O andamento fica somente nesta sessão. Conclua os módulos, o Book e a mini-prova para completar as atividades do curso.';
  $('#cert').classList.add('hid');$('#cmsg').classList.remove('hid')
 }

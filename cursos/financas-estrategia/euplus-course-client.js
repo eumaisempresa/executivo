@@ -303,26 +303,26 @@
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
     function getContactMaterialsConsent() { return call('mfGetContactMaterialsConsent', { sessionToken }); }
     function saveCourseProgress(courseId, progress) {
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui persistência de cursos do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend da frente Executiva ainda não oferece persistência de progresso.'));
       const base = coursePayload(courseId);
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress), consent: true }));
     }
     function getCourseProgress(courseId) {
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui persistência de cursos do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend da frente Executiva ainda não oferece persistência de progresso.'));
       return call('mfGetCourseProgress', coursePayload(courseId));
     }
     function consentLearning() { return call('mfConsentLearning', { sessionToken, consent: true }); }
     function getLearningState() {
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui persistência de cursos do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend da frente Executiva ainda não oferece persistência de progresso.'));
       return call('mfGetLearningState', { sessionToken, frontId: settings.frontId });
     }
     function saveLearningState(state, expectedRevision) {
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui persistência de cursos do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend da frente Executiva ainda não oferece persistência de progresso.'));
       return call('mfSaveLearningState', { sessionToken, frontId: settings.frontId, expectedRevision: expectedRevision == null ? 0 : expectedRevision, state, consent: true });
     }
     function issueCourseCertificate(courseId, printedName, certificateConsent, derivedMarkers) {
       if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui catálogo nem emissão de certificados do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('A frente Executiva ainda não oferece catálogo curricular nem emissão de certificados.'));
       const cleanName = cleanString(printedName, 120), clean = whitelistProgress(derivedMarkers);
       if (cleanName.split(/\s+/).filter(Boolean).length < 2) return Promise.reject(new Error('Informe o nome completo para o certificado.'));
       if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser solicitado após conclusão derivada das atividades.'));
@@ -335,7 +335,7 @@
     }
     function issueGuestCourseCertificate(courseId, printedName, accessToken, derivedMarkers, certificateConsent) {
       if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
-      if (settings.frontId === 'executivo') return Promise.reject(new Error('O backend v7 não possui catálogo nem emissão de certificados do Executivo.'));
+      if (settings.frontId === 'executivo') return Promise.reject(new Error('A frente Executiva ainda não oferece catálogo curricular nem emissão de certificados.'));
       const cleanName = cleanString(printedName, 120), token = cleanString(accessToken, 4096), clean = whitelistProgress(derivedMarkers);
       if (cleanName.split(/\s+/).filter(Boolean).length < 2 || !token || !validCourse(courseId)) return Promise.reject(new Error('Nome completo, passe de acesso e curso válidos são necessários.'));
       if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser solicitado após conclusão derivada das atividades.'));

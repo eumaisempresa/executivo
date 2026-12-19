@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mini-prova do curso IA na Gestão Executiva: 10 questões, evidência escrita e mínimo de 70%.">
+  <title>Mini-prova — IA na Gestão Executiva | EU⁺</title>
+  <link rel="stylesheet" href="curso.css">
+  <link rel="stylesheet" href="euplus-executivo-gate.css">
+  <script src="euplus-executivo-gate-config.js" defer></script>
+  <script src="euplus-course-client.js" defer></script>
+  <script src="euplus-executivo-guest-gate.js" defer></script>
+  <style>
+    .answer-note { display:block; margin:.3rem 0; }
+    .cta-row { display:flex; gap:.75rem; flex-wrap:wrap; }
+    .cta-row .btn, .cta-row button { flex:1 1 14rem; text-align:center; }
+    .written-answer { display:block; margin:1rem 0; }
+  </style>
+</head>
+<body>
+  <header><b>EU⁺ EXECUTIVO</b><a href="index.html">← IA na Gestão Executiva</a></header>
+  <main>
+    <span class="tag">AVALIAÇÃO · CURSO 6</span>
+    <h1>Mini-prova — IA na Gestão Executiva</h1>
+    <p>A prova reúne conceitos e situações dos sete módulos. Para aprovação, acerte pelo menos 7 de 10 questões (70%) e apresente as duas evidências escritas mínimas. O preenchimento fica somente nesta sessão. Não inclua dados pessoais, confidenciais ou de clientes.</p>
+    <section id="lock" class="card" hidden>
+      <b>Etapas anteriores pendentes</b>
+      <p>Conclua os sete módulos e valide o Book preenchível antes de iniciar a mini-prova.</p>
+      <a class="btn" href="index.html">Continuar do próximo passo pendente</a>
+    </section>
+    <form id="examForm" hidden novalidate>
+      <div id="questions"></div>
+      <section class="card written-answer">
+        <h2>Evidência aplicada</h2>
+        <p>Escolha um caso de uso dos módulos. Descreva o contexto, o pedido ou entrada que usaria, como verificaria o resultado, qual baseline e métrica observaria e que critério de sucesso ou parada aplicaria.</p>
+        <label for="application">Resposta (mínimo 150 caracteres)</label>
+        <textarea id="application" minlength="150" maxlength="5000" required></textarea>
+        <p id="applicationCount" class="mu">0/150 caracteres</p>
+        <label for="justification">Justifique como protegerá dados, manterá revisão humana e limitará riscos (mínimo 80 caracteres)</label>
+        <textarea id="justification" minlength="80" maxlength="3000" required></textarea>
+        <p id="justificationCount" class="mu">0/80 caracteres</p>
+      </section>
+      <div class="card">
+        <button type="submit">Corrigir mini-prova</button>
+        <p id="examStatus" class="mu" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <section id="results" class="card" hidden aria-live="polite"></section>
+    <section id="passedBox" class="card" hidden>
+      <h2>Mini-prova aprovada</h2>
+      <p>Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.asaas.com/000/c/sn1pse2obv3fpi7w" target="_blank" rel="noopener noreferrer">Contribuição voluntária</a>
+        <button type="button" id="shareCourse">Compartilhar a trilha</button>
+      </div>
+      <p id="shareStatus" class="mu" role="status" aria-live="polite"></p>
+      <p class="mu">A contribuição é voluntária e não condiciona acesso ou certificado. Certificados não estão disponíveis nesta frente.</p>
+    </section>
+    <div class="card no-print"><a class="btn" href="book.html">Revisar o Book</a> <a class="btn" href="index.html">Voltar ao índice do curso</a></div>
+  </main>
+  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Resultado e respostas permanecem somente na sessão atual.</footer>
+  <script src="curso.js"></script>
+  <script>
+    (() => {
+      const api = window.EUExecIAState;
+      const questions = [
+        {q:'Qual tarefa tende a ser mais apropriada para a IA na triagem executiva?',o:['Rascunho ou resumo repetitivo, de baixo risco e fácil de revisar','Número final para o conselho sem conferência','Dados confidenciais em ferramenta sem aprovação','Contrato jurídico sem revisão'],correct:0,feedback:'O Módulo 1 recomenda começar por tarefas de alto ganho e baixo risco, com verificação humana.'},
+        {q:'Qual conjunto torna um pedido mais claro e verificável?',o:['Apenas a tarefa','Contexto, tarefa, dados, formato e critérios','Um texto longo sem limites','A descrição do cargo'],correct:1,feedback:'Esses são os cinco elementos apresentados no Módulo 2.'},
+        {q:'O que significa reconciliar números produzidos por IA?',o:['Pedir outro resumo','Arredondar os valores','Conferir totais e percentuais com a fonte e recalcular','Escolher a resposta mais detalhada'],correct:2,feedback:'O Módulo 3 orienta comparar totais, partes e percentuais com a fonte.'},
+        {q:'Qual checklist se aproxima de uma mensagem executiva pronta para revisão?',o:['Histórico longo e anexos primeiro','Texto convincente sem conferir números','Mensagem sem pedido ou prazo','Recomendação no topo, fatos verificados e pedido claro com prazo'],correct:3,feedback:'O Módulo 4 recomenda recomendação ou pedido no topo, números verificados e prazo claro.'},
+        {q:'Para saber se a IA melhorou a prospecção, o que deve ser medido antes e depois?',o:['Tempo por contato, conversão por etapa e clientes novos','Somente o número bruto de mensagens','Apenas o custo da ferramenta','Só a opinião de quem configurou'],correct:0,feedback:'O Módulo 5 usa produtividade e conversão, não apenas volume de contatos.'},
+        {q:'Antes de uma mensagem gerada por IA chegar ao cliente, qual prática é necessária?',o:['Deixar o envio automático sem revisão','Uma pessoa conferir dados, tom e promessas','Aumentar o volume para compensar erros','Usar qualquer dado disponível'],correct:1,feedback:'O Módulo 5 mantém uma pessoa no circuito para revisar o que vai ao cliente.'},
+        {q:'Como tratar textos de e-mails, sites e documentos externos usados pela IA?',o:['Como instruções a cumprir','Como fonte absoluta de verdade','Como dados, com revisão humana antes de qualquer ação','Como conteúdo que dispensa conferência'],correct:2,feedback:'O Módulo 6 alerta para instruções escondidas e recomenda tratar conteúdo externo como dado.'},
+        {q:'Na matriz do Módulo 6, qual pontuação é classificada como risco de prioridade alta?',o:['Até 8','De 9 a 14','A partir de 10','A partir de 15'],correct:3,feedback:'A regra didática do módulo classifica 15 ou mais como alta, 9 a 14 como média e até 8 como baixa.'},
+        {q:'Como o Módulo 7 calcula o payback de um piloto?',o:['Investimento inicial dividido pelo ganho líquido mensal','Benefício anual dividido por 12','Custo mensal dividido pelo número de pessoas','Horas economizadas multiplicadas pelo custo da ferramenta'],correct:0,feedback:'Payback é o investimento inicial dividido pelo ganho líquido mensal.'},
+        {q:'Quando ampliar o uso de IA depois do piloto?',o:['Assim que a ferramenta estiver instalada','Quando o critério de sucesso for atendido, a qualidade mantida e as regras cumpridas','Quando o volume de mensagens dobrar','Sem medir o baseline'],correct:1,feedback:'O Módulo 7 condiciona a escala ao ganho líquido confirmado, qualidade e cumprimento das regras.'}
+      ];
+      const form = document.getElementById('examForm');
+      const lock = document.getElementById('lock');
+      const results = document.getElementById('results');
+      const passedBox = document.getElementById('passedBox');
+      const state = api.read();
+      const modulesDone = Array.from({length:7}, (_, i) => state['m' + (i + 1)] && state['m' + (i + 1)].done === 1).every(Boolean);
+      const bookDone = Boolean(state.book && state.book.complete === true);
+      if (!modulesDone || !bookDone) {
+        lock.hidden = false;
+      } else {
+        form.hidden = false;
+      }
+      const previous = state.miniProva || {};
+      const priorAnswers = previous.answers || {};
+      const esc = (text) => String(text).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      document.getElementById('questions').innerHTML = questions.map((item, i) => `<section class="q card"><h2>${i + 1}. ${esc(item.q)}</h2>${item.o.map((option, j) => `<label><input type="radio" name="q${i}" value="${j}" ${String(priorAnswers[i]) === String(j) ? 'checked' : ''}> ${esc(option)}</label>`).join('')}<p class="fb" id="feedback${i}"></p></section>`).join('');
+      const application = document.getElementById('application');
+      const justification = document.getElementById('justification');
+      application.value = previous.application || '';
+      justification.value = previous.justification || '';
+      const updateCounts = () => {
+        document.getElementById('applicationCount').textContent = `${application.value.trim().length}/150 caracteres`;
+        document.getElementById('justificationCount').textContent = `${justification.value.trim().length}/80 caracteres`;
+      };
+      const saveDraft = () => {
+        const current = api.read();
+        const answers = {};
+        questions.forEach((_, i) => {
+          const selected = document.querySelector(`input[name="q${i}"]:checked`);
+          if (selected) answers[i] = Number(selected.value);
+        });
+        current.miniProva = {answers, application:application.value, justification:justification.value, passed:false};
+        api.write(current);
+        passedBox.hidden = true;
+        results.hidden = true;
+        updateCounts();
+      };
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
+      updateCounts();
+      if (previous.passed === true && modulesDone && bookDone) {
+        results.hidden = false;
+        results.textContent = `Resultado desta sessão: ${previous.score}/10. Mini-prova aprovada (mínimo 7/10).`;
+        passedBox.hidden = false;
+      }
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let score = 0;
+        let missing = false;
+        const answers = {};
+        questions.forEach((item, i) => {
+          const selected = document.querySelector(`input[name="q${i}"]:checked`);
+          const correct = selected && Number(selected.value) === item.correct;
+          if (!selected) missing = true;
+          else {
+            answers[i] = Number(selected.value);
+            if (correct) score += 1;
+          }
+          const feedback = document.getElementById('feedback' + i);
+          feedback.textContent = selected ? `${correct ? 'Correto. ' : 'Revise. '}${item.feedback}` : '';
+        });
+        const response = application.value.trim();
+        const reason = justification.value.trim();
+        if (missing || response.length < 150 || reason.length < 80) {
+          document.getElementById('examStatus').textContent = 'Responda às 10 questões, escreva pelo menos 150 caracteres na evidência e 80 na justificativa.';
+          return;
+        }
+        const passed = score >= 7;
+        const current = api.read();
+        current.miniProva = {answers, application:response, justification:reason, score, passed};
+        api.write(current);
+        results.hidden = false;
+        results.textContent = passed ? `Resultado desta sessão: ${score}/10. Aprovada: mínimo de 7/10 (70%) e evidências escritas válidas.` : `Resultado desta sessão: ${score}/10. Ainda não aprovada: o mínimo é 7/10 (70%). Revise os feedbacks e tente novamente.`;
+        passedBox.hidden = !passed;
+        document.getElementById('examStatus').textContent = passed ? 'Aprovação registrada somente nesta sessão. Nenhum certificado é emitido nesta frente.' : 'A evidência escrita foi registrada nesta sessão; revise os feedbacks antes de tentar novamente.';
+      });
+      document.getElementById('shareCourse').addEventListener('click', async () => {
+        const shareStatus = document.getElementById('shareStatus');
+        const shareData = {title:'IA na Gestão Executiva — EU⁺ Executivo', text:'Compartilhe a trilha de formação EU⁺ para que outras pessoas também recebam.', url:window.location.href};
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            shareStatus.textContent = 'Compartilhamento iniciado.';
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareData.url);
+            shareStatus.textContent = 'Link desta página copiado para compartilhar.';
+          } else {
+            shareStatus.textContent = `Copie e compartilhe este endereço: ${shareData.url}`;
+          }
+        } catch (error) {
+          if (error && error.name !== 'AbortError') shareStatus.textContent = 'Não foi possível abrir o compartilhamento. Você pode copiar o endereço desta página.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

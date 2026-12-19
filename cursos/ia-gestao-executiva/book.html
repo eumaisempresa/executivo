@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book preenchível de aplicação do curso IA na Gestão Executiva, baseado nos sete módulos existentes.">
+  <title>Book de aplicação — IA na Gestão Executiva | EU⁺</title>
+  <link rel="stylesheet" href="curso.css">
+  <link rel="stylesheet" href="euplus-executivo-gate.css">
+  <script src="euplus-executivo-gate-config.js" defer></script>
+  <script src="euplus-course-client.js" defer></script>
+  <script src="euplus-executivo-guest-gate.js" defer></script>
+  <style>
+    @media print {
+      :root { --bg:#fff; --card:#fff; --tx:#111; --mu:#444; --ac:#111; }
+      body { background:#fff; color:#111; font-size:12pt; }
+      header, footer, .no-print, button { display:none !important; }
+      main { max-width:none; padding:0; }
+      .card { background:#fff; color:#111; border:1px solid #888; break-inside:avoid; }
+      textarea { background:#fff !important; color:#111 !important; border:1px solid #555 !important; }
+      a { color:#111; text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <header><b>EU⁺ EXECUTIVO</b><a href="index.html">← IA na Gestão Executiva</a></header>
+  <main>
+    <span class="tag">BOOK · CURSO 6</span>
+    <h1>Book de aplicação — IA na Gestão Executiva</h1>
+    <p>Registre uma evidência aplicada por módulo. Os prompts deste Book organizam os conceitos e exercícios já presentes nos sete módulos; não substituem a revisão humana. Cada resposta precisa ter pelo menos 80 caracteres.</p>
+    <div class="card">
+      <b>Como usar</b>
+      <p>Escreva com suas palavras e use somente informações públicas ou anonimizadas. Não inclua dados pessoais, confidenciais ou de clientes. As respostas ficam apenas na sessão atual deste navegador; fechar a sessão apaga o andamento. Use “Imprimir / Exportar PDF” para guardar uma cópia por sua conta.</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <section class="card book-entry">
+        <h2>1. Triagem de tarefas e verificação humana</h2>
+        <p>Escolha uma tarefa executiva repetitiva em que a IA possa ajudar. Descreva o risco de erro, como verificará fatos ou cálculos e qual ganho líquido pretende medir depois de descontar revisão e correção.</p>
+        <label for="entry1">Evidência do Módulo 1 (mínimo 80 caracteres)</label>
+        <textarea id="entry1" data-entry="1" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count1" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>2. Pedido claro e verificável</h2>
+        <p>Escreva um exemplo de pedido para IA que inclua contexto, tarefa, dados públicos ou anonimizados, formato e critérios. Diga quais passos ou premissas exigirá para conferir o resultado.</p>
+        <label for="entry2">Evidência do Módulo 2 (mínimo 80 caracteres)</label>
+        <textarea id="entry2" data-entry="2" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count2" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>3. Reconciliação de dados e cenários</h2>
+        <p>Descreva como verificaria uma análise produzida por IA: indique a fonte, um total que recalcularia, um percentual que compararia e como faria um teste de sanidade das premissas.</p>
+        <label for="entry3">Evidência do Módulo 3 (mínimo 80 caracteres)</label>
+        <textarea id="entry3" data-entry="3" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count3" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>4. Comunicação executiva</h2>
+        <p>Estruture um memo ou e-mail de até 150 palavras: recomendação ou pedido no topo, fato ou número verificado, ação solicitada com prazo e checagem de confidencialidade. Não use nomes ou dados reais de clientes.</p>
+        <label for="entry4">Evidência do Módulo 4 (mínimo 80 caracteres)</label>
+        <textarea id="entry4" data-entry="4" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count4" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>5. Aplicação comercial e qualidade</h2>
+        <p>Escolha uma etapa comercial em que a IA possa apoiar a equipe. Defina um baseline e diga como medirá tempo por contato, conversão por etapa ou clientes novos, mantendo revisão humana e qualidade da personalização.</p>
+        <label for="entry5">Evidência do Módulo 5 (mínimo 80 caracteres)</label>
+        <textarea id="entry5" data-entry="5" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count5" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>6. Governança e riscos</h2>
+        <p>Registre um risco usando probabilidade × impacto de 1 a 5. Defina uma mitigação, quem revisa e qual classe de dados pode ser usada. Em questões de dados pessoais ou contratos, indique quando envolveria o jurídico. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Consulte a LGPD no Planalto</a>.</p>
+        <label for="entry6">Evidência do Módulo 6 (mínimo 80 caracteres)</label>
+        <textarea id="entry6" data-entry="6" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count6" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <section class="card book-entry">
+        <h2>7. Piloto, valor e mudança</h2>
+        <p>Desenhe um piloto de 6 semanas com baseline, caso de uso, ganho líquido esperado, critério de sucesso e critério de parada. Explique como treinará a equipe e quais condições precisam ser verdadeiras antes de escalar.</p>
+        <label for="entry7">Evidência do Módulo 7 (mínimo 80 caracteres)</label>
+        <textarea id="entry7" data-entry="7" minlength="80" maxlength="4000" required></textarea>
+        <p class="mu" id="count7" aria-live="polite">0/80 caracteres</p>
+      </section>
+      <div class="no-print">
+        <button type="submit">Validar e concluir Book</button>
+        <button type="button" id="printBook">Imprimir / Exportar PDF</button>
+        <p id="bookStatus" class="mu" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="card no-print">
+      <a class="btn" href="mini-prova.html">Ir à mini-prova</a>
+      <a class="btn" href="index.html">Voltar ao índice do curso</a>
+    </div>
+  </main>
+  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Respostas deste Book permanecem somente na sessão atual.</footer>
+  <script src="curso.js"></script>
+  <script>
+    (() => {
+      const api = window.EUExecIAState;
+      const form = document.getElementById('bookForm');
+      const fields = Array.from(form.querySelectorAll('textarea[data-entry]'));
+      const status = document.getElementById('bookStatus');
+      const minimum = 80;
+      const getEntries = () => Object.fromEntries(fields.map((field) => [field.dataset.entry, field.value.trim()]));
+      const saveDraft = () => {
+        const state = api.read();
+        state.book = { entries: getEntries(), complete: false };
+        delete state.miniProva;
+        api.write(state);
+      };
+      const updateCount = (field) => {
+        const count = field.value.trim().length;
+        document.getElementById('count' + field.dataset.entry).textContent = `${count}/${minimum} caracteres`;
+      };
+      const saved = api.read().book || {};
+      fields.forEach((field) => {
+        field.value = (saved.entries && saved.entries[field.dataset.entry]) || '';
+        updateCount(field);
+        field.addEventListener('input', () => {
+          updateCount(field);
+          saveDraft();
+          status.textContent = 'Rascunho salvo nesta sessão. Valide novamente o Book ao terminar.';
+        });
+      });
+      if (saved.complete === true) status.textContent = 'Book concluído nesta sessão. Alterações exigem nova validação.';
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const incomplete = fields.find((field) => field.value.trim().length < minimum);
+        if (incomplete) {
+          status.textContent = `Complete cada resposta com pelo menos ${minimum} caracteres. O primeiro campo incompleto está no Módulo ${incomplete.dataset.entry}.`;
+          incomplete.focus();
+          return;
+        }
+        const state = api.read();
+        state.book = { entries: getEntries(), complete: true };
+        delete state.miniProva;
+        api.write(state);
+        status.textContent = 'Book validado e concluído nesta sessão. Você pode seguir para a mini-prova.';
+      });
+      document.getElementById('printBook').addEventListener('click', () => window.print());
+    })();
+  </script>
+</body>
+</html>

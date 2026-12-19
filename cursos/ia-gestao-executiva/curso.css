@@ -8,6 +8,8 @@ a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.25}h2{margin-top:2rem}h3{col
 .q h4{margin:.4rem 0}.fb{color:var(--mu);margin:.3rem 0}
 button,.btn{background:var(--ac);color:#111;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 button:disabled{opacity:.4;cursor:not-allowed}input[type=text]{background:#0a1624;color:var(--tx);border:1px solid #2a4260;border-radius:8px;padding:8px;width:160px}
+textarea{display:block;width:100%;min-height:9rem;margin:.5rem 0;background:#0a1624;color:var(--tx);border:1px solid #2a4260;border-radius:8px;padding:10px;font:inherit;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #1d2f45;padding:6px 10px;text-align:left}
 .bar{height:10px;background:#1d2f45;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 .ok{color:var(--ok)}.er{color:var(--er)}.mu{color:var(--mu)}.hid{display:none}
