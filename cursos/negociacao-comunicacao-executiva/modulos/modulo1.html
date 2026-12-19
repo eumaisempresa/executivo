@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Módulo 1 do curso Negociação e comunicação executiva — EU⁺ Executivo.">
+  <title>Módulo 1 — Negociar como decisão: interesses, alternativas e zona de acordo | EU⁺ Executivo</title>
+  <link rel="stylesheet" href="../curso.css">
+</head>
+<body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Curso 7</a></header>
+<main>
+  <p class="tag">CURSO 7 · MÓDULO 1 DE 7</p>
+  <h1>Negociar como decisão: interesses, alternativas e zona de acordo</h1>
+  <p class="muted">Tempo estimado: cerca de 65 minutos, incluindo leitura, reflexão, quiz e estudo de caso.</p>
+  <section class="lesson-content"><h2>Objetivos</h2>
+<ul>
+<li>Distinguir posição de interesse.</li>
+<li>Definir a melhor alternativa à negociação (BATNA) e a zona de acordo (ZOPA).</li>
+<li>Calcular o excedente que uma negociação pode criar e como a alternativa o altera.</li>
+</ul>
+<h2>Conteúdo</h2>
+<h3>1. Posição e interesse</h3>
+<p>A <strong>posição</strong> é o que se pede ("quero R$ 90 por unidade"). O <strong>interesse</strong> é o motivo por trás ("preciso proteger a minha margem e não ficar sem estoque"). Negociar só posições leva a um cabo de guerra; entender interesses abre espaço para soluções melhores para os dois lados.</p>
+<h3>2. BATNA</h3>
+<p>É a melhor alternativa se não houver acordo. Ela define o seu poder: quanto melhor a alternativa, mais alto o seu limite efetivo. Descubra a sua e estime a do outro lado.</p>
+<h3>3. ZOPA e excedente</h3>
+<p>A <strong>ZOPA</strong> é a faixa de acordo possível: do menor preço líquido que o vendedor aceita ao maior que o comprador paga. O <strong>excedente</strong> é a amplitude da faixa multiplicada pelo volume, sob as premissas do caso. A BATNA do vendedor, se melhor que seu mínimo, pode elevar o piso efetivo. Compare alternativas líquidas equivalentes e inclua custos relevantes.</p>
+<h3>4. Criar valor antes de dividir</h3>
+<p>Negociações melhores ampliam o excedente antes de dividi-lo: trocar o que é barato para você e valioso para o outro (prazo, volume, exclusividade, previsibilidade).</p>
+<h2>Reflexão</h2>
+<p>Qual foi a última negociação em que você discutiu só preço? Que interesse do outro lado você não perguntou?</p></section>
+  <section class="panel" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">Quiz do módulo</h2>
+    <p>Responda às cinco questões. Para concluir, é preciso acertar pelo menos 4 de 5.</p>
+    <div id="quiz"></div>
+    <button type="button" id="gradeQuiz">Corrigir quiz</button>
+    <p id="quizStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel" aria-labelledby="case-title">
+    <h2 id="case-title">Estudo de caso com cálculo</h2>
+    <div id="casePrompt"><p>Um comprador pode pagar até <strong>R$ 100</strong> por unidade (limite máximo). O fornecedor aceita vender a partir de <strong>R$ 80</strong> (mínimo). O volume é de <strong>10.000 unidades</strong>. O fornecedor tem uma alternativa: vender as mesmas unidades a outro comprador por <strong>R$ 90</strong>.</p>
+<p><strong>Perguntas:</strong></p>
+<ol>
+<li>Qual a amplitude inicial da ZOPA (por unidade)?</li>
+<li>Qual o excedente inicial (R$)?</li>
+<li>Considerando a BATNA do fornecedor, qual a amplitude da ZOPA efetiva?</li>
+<li>Qual o excedente efetivo (R$)?</li>
+<li>Se fecharem no ponto médio da faixa efetiva, qual o preço?</li>
+<li>Quanto cada lado ganha em relação à sua alternativa nesse preço?</li>
+</ol></div>
+    <p>Mostre o método no seu rascunho; digite os resultados abaixo. Valores financeiros aceitam vírgula ou ponto decimal.</p>
+    <div id="caseFields"></div>
+    <button type="button" id="checkCase">Conferir cálculos</button>
+    <p id="caseStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="solution" class="panel" hidden aria-labelledby="solution-title">
+    <h2 id="solution-title">Resolução do caso</h2>
+    <div><h3>Resolução</h3>
+<ol>
+<li>100 − 80 = <strong>R$ 20 por unidade</strong>.</li>
+<li>20 × 10.000 = <strong>R$ 200.000</strong>.</li>
+<li>A faixa efetiva vai de 90 a 100: <strong>R$ 10 por unidade</strong>.</li>
+<li>10 × 10.000 = <strong>R$ 100.000</strong>.</li>
+<li>(90 + 100) ÷ 2 = <strong>R$ 95</strong>.</li>
+<li>Comprador: (100 − 95) × 10.000 = <strong>R$ 50.000</strong>. Fornecedor, sobre a BATNA: (95 − 90) × 10.000 = <strong>R$ 50.000</strong>.</li>
+</ol>
+<p><strong>Leitura:</strong> a alternativa do fornecedor reduz o excedente possível neste exemplo de R$ 200.000 para R$ 100.000. Melhorar a BATNA fortalece a opção de saída e o poder de negociação, mas não determina, por si só, a parcela do excedente que cada lado captura.</p></div>
+  </section>
+  <section class="panel completion">
+    <h2>Conclusão do módulo</h2>
+    <p id="moduleStatus" class="status">Conclua o quiz e resolva todos os itens do caso.</p>
+    <button type="button" id="completeModule" disabled>Registrar módulo concluído</button>
+  </section>
+  <nav class="course-nav" aria-label="Navegação entre módulos"><a class="btn secondary" href="../autoavaliacao.html">Autoavaliação inicial</a><a class="btn secondary" href="../index.html">Índice do curso</a><a class="btn" href="modulo2.html">Próximo módulo →</a></nav>
+</main>
+<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
+<script src="../curso-data.js"></script>
+<script src="../curso.js"></script>
+<script>EUExecCourse.renderModule(1);</script>
+</body>
+</html>

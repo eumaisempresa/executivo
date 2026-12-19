@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Módulo 4 do curso Negociação e comunicação executiva — EU⁺ Executivo.">
+  <title>Módulo 4 — Negociação comercial B2B: preço, prazo e volume | EU⁺ Executivo</title>
+  <link rel="stylesheet" href="../curso.css">
+</head>
+<body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Curso 7</a></header>
+<main>
+  <p class="tag">CURSO 7 · MÓDULO 4 DE 7</p>
+  <h1>Negociação comercial B2B: preço, prazo e volume</h1>
+  <p class="muted">Tempo estimado: cerca de 65 minutos, incluindo leitura, reflexão, quiz e estudo de caso.</p>
+  <section class="lesson-content"><h2>Objetivos</h2>
+<ul>
+<li>Tratar prazo como preço, com custo financeiro.</li>
+<li>Negociar pacotes de variáveis.</li>
+<li>Calcular o preço que neutraliza uma concessão de prazo.</li>
+</ul>
+<h2>Conteúdo</h2>
+<h3>1. Prazo é preço</h3>
+<p>Vender com prazo maior é financiar o cliente. <strong>Custo aproximado do prazo extra</strong> = receita financiada × taxa mensal × (dias extras ÷ 30). É uma aproximação com juros simples e exposição constante; não inclui tributos, inadimplência, capitalização nem mudanças no saldo. Compare o resultado com o desconto equivalente em preço.</p>
+<h3>2. Pacotes</h3>
+<p>Negocie preço, prazo, volume, frequência e exclusividade juntos. Cada variável vale algo diferente para cada lado, e o pacote cria mais valor do que negociar uma de cada vez.</p>
+<h3>3. Perguntar o motivo do pedido</h3>
+<p>Por trás de "preciso de 60 dias" pode haver um problema de fluxo de caixa que se resolve com outra solução (entregas fracionadas, por exemplo).</p>
+<h3>4. Defender a margem sem perder o cliente</h3>
+<p>Ofereça opções com preços diferentes para cada condição, em vez de uma única resposta. Isso mostra o custo de cada pedido e deixa o cliente escolher.</p>
+<h2>Reflexão</h2>
+<p>Que prazo ou condição especial você concedeu sem calcular o custo? Quanto vale hoje, em preço, esse prazo?</p></section>
+  <section class="panel" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">Quiz do módulo</h2>
+    <p>Responda às cinco questões. Para concluir, é preciso acertar pelo menos 4 de 5.</p>
+    <div id="quiz"></div>
+    <button type="button" id="gradeQuiz">Corrigir quiz</button>
+    <p id="quizStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel" aria-labelledby="case-title">
+    <h2 id="case-title">Estudo de caso com cálculo</h2>
+    <div id="casePrompt"><p>Preço <strong>R$ 100</strong>, custo <strong>R$ 70</strong>, volume <strong>5.000 unidades por mês</strong> (receita R$ 500.000; margem R$ 150.000), com prazo de 30 dias. O cliente pede <strong>60 dias</strong> (30 dias extras). Custo do dinheiro: <strong>2% ao mês</strong>.</p>
+<p><strong>Perguntas:</strong></p>
+<ol>
+<li>Qual o custo do prazo extra por mês (R$)?</li>
+<li>A quanto de desconto em preço isso equivale (%)?</li>
+<li>Qual a margem após o custo do prazo extra (R$)?</li>
+<li>Qual a margem percentual após o custo (sobre a receita de R$ 500.000)?</li>
+<li>Qual preço unitário neutraliza o custo do prazo extra, mantendo a margem de R$ 150.000?</li>
+</ol></div>
+    <p>Mostre o método no seu rascunho; digite os resultados abaixo. Valores financeiros aceitam vírgula ou ponto decimal.</p>
+    <div id="caseFields"></div>
+    <button type="button" id="checkCase">Conferir cálculos</button>
+    <p id="caseStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="solution" class="panel" hidden aria-labelledby="solution-title">
+    <h2 id="solution-title">Resolução do caso</h2>
+    <div><h3>Resolução</h3>
+<ol>
+<li>500.000 × 2% × (30 ÷ 30) = <strong>R$ 10.000</strong>.</li>
+<li>10.000 ÷ 500.000 = <strong>2%</strong>.</li>
+<li>150.000 − 10.000 = <strong>R$ 140.000</strong>.</li>
+<li>140.000 ÷ 500.000 = <strong>28%</strong>.</li>
+<li>Equação: 5.000 × (p − 70) − 5.000 × p × 2% = 150.000, ou 4.900 p = 500.000, portanto <strong>p ≈ R$ 102,04</strong>.</li>
+</ol>
+<p><strong>Leitura:</strong> conceder 30 dias a mais custa 2% do preço. Se o cliente pagar cerca de R$ 102 em vez de R$ 100, o prazo deixa de reduzir a margem.</p></div>
+  </section>
+  <section class="panel completion">
+    <h2>Conclusão do módulo</h2>
+    <p id="moduleStatus" class="status">Conclua o quiz e resolva todos os itens do caso.</p>
+    <button type="button" id="completeModule" disabled>Registrar módulo concluído</button>
+  </section>
+  <nav class="course-nav" aria-label="Navegação entre módulos"><a class="btn secondary" href="modulo3.html">← Módulo anterior</a><a class="btn secondary" href="../index.html">Índice do curso</a><a class="btn" href="modulo5.html">Próximo módulo →</a></nav>
+</main>
+<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
+<script src="../curso-data.js"></script>
+<script src="../curso.js"></script>
+<script>EUExecCourse.renderModule(4);</script>
+</body>
+</html>

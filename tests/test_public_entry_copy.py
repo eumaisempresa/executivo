@@ -6,22 +6,30 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PublicEntryCopyTests(unittest.TestCase):
-    def test_entry_copy_matches_guest_front_limits(self):
+    def test_course7_copy_matches_open_access_model(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
+        course = (ROOT / "cursos" / "negociacao-comunicacao-executiva" / "index.html").read_text(encoding="utf-8")
+
         self.assertNotIn('href="validar-certificado.html"', html)
-        self.assertNotIn("Não pedimos cadastro, e-mail nem pagamento", html)
-        self.assertNotIn("Cadastro, e-mail e pagamento não são necessários", html)
-        self.assertIn("código de uso único por e-mail", html)
-        self.assertIn("10 minutos", html)
-        self.assertIn("60 dias", html)
-        self.assertIn("O passe guest vale para toda a frente", html)
-        self.assertIn("não cria conta", html)
-        self.assertIn("somente na sessão atual", html)
-        self.assertIn("login Google", html)
-        self.assertIn("não suporta catálogo curricular", html)
-        self.assertIn("emissão e validação de certificados", html)
-        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 6)
-        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 4)
+        for legacy_phrase in (
+            "código de uso único por e-mail",
+            "passe guest",
+            "60 dias",
+            "validar em até 10 minutos",
+        ):
+            self.assertNotIn(legacy_phrase, html)
+
+        for page in (html, course):
+            self.assertIn("sem código", page)
+            self.assertIn("modelo da trilha prevê cadastro opcional para salvar progresso", page)
+            self.assertIn("fluxo ainda não está habilitado nesta integração", page)
+            self.assertIn("Para solicitar o certificado de conclusão da trilha", page)
+        self.assertIn("sem código ou login Google", html)
+        self.assertIn("apenas na sessão atual", html)
+        self.assertIn("não emite certificado individual", course)
+
+        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 7)
+        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 3)
         self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", html)
 
 

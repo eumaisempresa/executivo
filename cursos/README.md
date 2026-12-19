@@ -44,3 +44,7 @@ Quando arquivos preparados em outra ferramenta chegarem, registrar o slug preten
 - `lideranca/` — **Liderança**, curso canônico e publicado; o slug e os links legados permanecem estáveis.
 - `financas-estrategia/` — segundo curso, mantido como recebido; ainda não promovido ao catálogo.
 - `governanca-carreira/` — **Governança e Carreira**, curso distinto e publicado no catálogo; rota ativa com sete módulos.
+
+## Curso 7 — Negociação e comunicação executiva
+
+`negociacao-comunicacao-executiva/` é a pasta canônica do Curso 7. O arquivo `conteudo.md` conserva a fonte editável; `scripts/build_course7.py` aplica as correções curriculares aprovadas e reconstrói as sete páginas de módulo e `curso-data.js`. Instale as dependências de `requirements-dev.txt` antes do build. O catálogo mantém os cursos 8–10 apenas como títulos até haver conteúdo e autorização de publicação.

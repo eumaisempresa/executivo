@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mini-prova final do Curso 7: dez questões, evidências escritas e aprovação com pelo menos 70%.">
+  <title>Mini-prova — Negociação e comunicação executiva | EU⁺</title>
+  <link rel="stylesheet" href="curso.css">
+</head>
+<body>
+<header><b>EU⁺ EXECUTIVO</b><a href="index.html">← Curso 7</a></header>
+<main>
+  <p class="tag">AVALIAÇÃO FINAL · CURSO 7</p>
+  <h1>Mini-prova — Negociação e comunicação executiva</h1>
+  <p>A mini-prova cobre os sete módulos. Para aprovação, responda às dez questões, acerte pelo menos <strong>7/10 (70%)</strong> e apresente as duas evidências escritas mínimas. Suas respostas ficam somente nesta sessão. Não inclua dados pessoais, confidenciais ou de clientes.</p>
+  <section id="lock" class="panel" hidden>
+    <h2>Etapas anteriores pendentes</h2>
+    <p>Conclua os sete módulos, registre as autoavaliações inicial e final e valide o Book antes de iniciar a mini-prova.</p>
+    <a class="btn" href="index.html">Continuar do próximo passo pendente</a>
+  </section>
+  <form id="examForm" class="panel" hidden novalidate>
+    <div id="questions"></div>
+    <section class="panel written-answer">
+      <h2>Evidência aplicada</h2>
+      <p>Escolha uma negociação ou decisão de comunicação fictícia ou anonimizada. Descreva os interesses, os limites ou critérios considerados, a ação proposta e o resultado que observaria.</p>
+      <label for="application">Resposta (mínimo 150 caracteres)</label>
+      <textarea id="application" minlength="150" maxlength="5000" required></textarea>
+      <small id="applicationCount">0/150 caracteres</small>
+      <label for="justification">Justifique a escolha: inclua premissas, riscos e como verificaria a decisão (mínimo 80 caracteres)</label>
+      <textarea id="justification" minlength="80" maxlength="3000" required></textarea>
+      <small id="justificationCount">0/80 caracteres</small>
+    </section>
+    <button type="submit">Corrigir mini-prova</button>
+    <p id="examStatus" class="status" role="status" aria-live="polite"></p>
+  </form>
+  <section id="results" class="panel" hidden aria-live="polite"></section>
+  <section id="passedBox" class="panel" hidden>
+    <h2>Mini-prova aprovada</h2>
+    <p>Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.</p>
+    <div class="cta-row">
+      <button type="button" id="contribution" disabled aria-describedby="contributionNote">Contribuição voluntária</button>
+      <button type="button" id="shareCourse" class="secondary">Compartilhar a formação</button>
+    </div>
+    <p id="contributionNote" class="muted">Link de contribuição voluntária a ser informado pelo EU⁺; nenhum endereço ou chave de pagamento está configurado nesta página.</p>
+    <p id="shareStatus" class="status" role="status" aria-live="polite"></p>
+    <p class="muted">A contribuição é voluntária e não condiciona acesso ou certificado. Este curso não emite certificado individual.</p>
+  </section>
+  <section class="panel no-print"><a class="btn secondary" href="book.html">Revisar o Book</a> <a class="btn secondary" href="index.html">Voltar ao índice do curso</a></section>
+</main>
+<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita. As respostas ficam nesta sessão.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
+<script src="curso-data.js"></script>
+<script src="curso.js"></script>
+<script>
+(() => {
+  const api = window.EUExecCourse;
+  const questions = [
+    {q:'Como identificar o piso efetivo do fornecedor no exemplo de ZOPA?',o:['Usar o melhor entre o mínimo líquido aceitável e a alternativa líquida disponível','Usar o preço de tabela sem considerar alternativas','Usar o valor que o comprador pagaria em outra negociação','Usar a média entre custo e preço de tabela'],a:0,f:'O piso efetivo considera a opção de saída do fornecedor, comparada ao seu mínimo de reserva.'},
+    {q:'O que define o limite de saída ou preço de reserva?',o:['A primeira oferta que será apresentada','O pior acordo aceitável antes de sair da negociação','O preço médio cobrado no mercado','A meta ideal para abrir a conversa'],a:1,f:'O limite é o pior acordo que você aceita; abaixo dele, a alternativa é não fechar.'},
+    {q:'Qual exemplo mostra uma concessão condicional?',o:['“Aceito o desconto para encerrar hoje.”','“Posso avaliar depois.”','“Se o volume mensal for 6.000 unidades, então posso oferecer 3% de desconto.”','“Vou reduzir o preço sem alterar as condições.”'],a:2,f:'A estrutura “se... então...” explicita a contrapartida em troca da concessão.'},
+    {q:'Sob a aproximação de juros simples usada no curso, qual fórmula estima o custo de dias adicionais de prazo?',o:['Receita ÷ dias extras × taxa anual','Margem unitária × número de clientes','Taxa mensal ÷ receita financiada','Receita financiada × taxa mensal × (dias extras ÷ 30)'],a:3,f:'A fórmula estima o custo do período adicional em meses; o caso não inclui tributos, inadimplência ou capitalização.'},
+    {q:'Qual volume preserva a margem total de R$ 150.000 quando a nova margem unitária é R$ 25?',o:['6.000 unidades','5.250 unidades','7.500 unidades','4.000 unidades'],a:0,f:'Volume de equilíbrio = margem total de referência ÷ nova margem unitária: 150.000 ÷ 25 = 6.000.'},
+    {q:'Se o leitor usa 200 palavras por minuto como hipótese de planejamento, qual limite corresponde a dois minutos?',o:['200 palavras','400 palavras','600 palavras','1.000 palavras'],a:1,f:'Dois minutos × 200 palavras por minuto = 400 palavras; a velocidade é uma hipótese, não uma média universal.'},
+    {q:'O que deve constar em uma pauta eficiente para reunião com a diretoria?',o:['Somente o tema e a lista completa de participantes','Histórico detalhado, sem indicar o que será decidido','Objetivo, decisão esperada, participantes necessários, tempo e responsáveis','Uma apresentação longa com todas as informações disponíveis'],a:2,f:'A pauta explicita a decisão, quem precisa participar e quem conduz cada etapa.'},
+    {q:'Qual sequência organiza uma conversa difícil sem julgar o caráter da pessoa?',o:['Culpa, defesa, ultimato, encerramento e registro','Elogio, crítica, elogio e decisão unilateral','Ordem, justificativa, avaliação pessoal e punição','Fato observável, impacto, posição, pedido e escuta'],a:3,f:'A sequência separa observações e impacto de interpretações, inclui um pedido claro e abre espaço para escuta.'},
+    {q:'O que significa feedback SBI?',o:['Situação, Comportamento e Impacto','Sistema, Benefício e Incentivo','Sugestão, Bônus e Indicador','Sentimento, Base e Interpretação'],a:0,f:'SBI descreve a situação, o comportamento observado e seu impacto, sem rotular a pessoa.'},
+    {q:'No caso de feedback, o resultado sobe de 60% para 80% da meta. O que a conta permite concluir?',o:['Que a conversa foi a única causa da melhora','Que, sob as premissas, o cenário tem gap menor, mas isso não prova causalidade isolada','Que a melhora necessariamente se repetirá nos anos seguintes','Que não é preciso comparar outros fatores'],a:1,f:'O cálculo compara cenários definidos; não demonstra que a conversa, sozinha, causou a mudança.'}
+  ];
+  const form = document.getElementById('examForm');
+  const lock = document.getElementById('lock');
+  const results = document.getElementById('results');
+  const passedBox = document.getElementById('passedBox');
+  let state = api.readState();
+  const modulesDone = Array.from({length: 7}, (_, i) => state['m' + (i + 1)] && state['m' + (i + 1)].done === true).every(Boolean);
+  const earlierDone = modulesDone && Boolean(state.autoavaliacaoInicial && state.autoavaliacaoInicial.complete) && Boolean(state.autoavaliacaoFinal && state.autoavaliacaoFinal.complete) && Boolean(state.book && state.book.complete);
+  if (!earlierDone) lock.hidden = false;
+  else form.hidden = false;
+
+  const previous = state.miniProva || {};
+  const order = api.getOrder(state, 'mini-prova', 4);
+  const esc = (text) => String(text).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  document.getElementById('questions').innerHTML = questions.map((item, i) => `<fieldset class="question"><legend>${i + 1}. ${esc(item.q)}</legend>${order.map((choiceIndex, shownIndex) => `<label class="choice"><input type="radio" name="q${i}" value="${shownIndex}" ${Number(previous.answers && previous.answers[i]) === shownIndex ? 'checked' : ''}><span>${esc(item.o[choiceIndex])}</span></label>`).join('')}<p class="feedback" id="feedback${i}" aria-live="polite"></p></fieldset>`).join('');
+  const application = document.getElementById('application');
+  const justification = document.getElementById('justification');
+  application.value = previous.application || '';
+  justification.value = previous.justification || '';
+  const updateCounts = () => {
+    document.getElementById('applicationCount').textContent = `${application.value.trim().length}/150 caracteres`;
+    document.getElementById('justificationCount').textContent = `${justification.value.trim().length}/80 caracteres`;
+  };
+  const collectAnswers = () => {
+    const answers = {};
+    questions.forEach((_, i) => {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (selected) answers[i] = Number(selected.value);
+    });
+    return answers;
+  };
+  const saveDraft = () => {
+    api.updateState((current) => {
+      current.miniProva = {answers: collectAnswers(), application: application.value, justification: justification.value, passed: false};
+    });
+    passedBox.hidden = true;
+    results.hidden = true;
+    updateCounts();
+  };
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+  updateCounts();
+
+  if (previous.passed === true && earlierDone) {
+    results.hidden = false;
+    results.textContent = `Resultado desta sessão: ${previous.score}/10. Mini-prova aprovada (mínimo 7/10).`;
+    passedBox.hidden = false;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const answers = collectAnswers();
+    const missing = Object.keys(answers).length < questions.length;
+    const evidence = application.value.trim();
+    const reason = justification.value.trim();
+    if (missing || evidence.length < 150 || reason.length < 80) {
+      document.getElementById('examStatus').textContent = 'Responda às 10 questões e escreva pelo menos 150 caracteres na evidência e 80 na justificativa.';
+      return;
+    }
+    let score = 0;
+    questions.forEach((item, index) => {
+      const isCorrect = order[answers[index]] === item.a;
+      if (isCorrect) score += 1;
+      const feedback = document.getElementById('feedback' + index);
+      feedback.textContent = `${isCorrect ? 'Correto. ' : 'Revise. '}${item.f}`;
+      feedback.className = 'feedback ' + (isCorrect ? 'feedback-correct' : 'feedback-review');
+    });
+    const passed = score >= 7;
+    api.updateState((current) => {
+      current.miniProva = {answers, application: evidence, justification: reason, score, passed};
+    });
+    results.hidden = false;
+    results.textContent = passed
+      ? `Resultado desta sessão: ${score}/10. Aprovada — mínimo de 7/10 (70%) e evidências escritas válidas.`
+      : `Resultado desta sessão: ${score}/10. Ainda não aprovada; o mínimo é 7/10 (70%). Revise os feedbacks e tente novamente.`;
+    passedBox.hidden = !passed;
+    document.getElementById('examStatus').textContent = passed
+      ? 'Aprovação registrada somente nesta sessão. Este curso não emite certificado individual.'
+      : 'A evidência escrita foi registrada nesta sessão; revise os feedbacks antes de tentar novamente.';
+    api.initIndex();
+  });
+
+  document.getElementById('shareCourse').addEventListener('click', async () => {
+    const shareStatus = document.getElementById('shareStatus');
+    const shareData = {title: 'Negociação e comunicação executiva — EU⁺ Executivo', text: 'Compartilhe a trilha EU⁺ para que outras pessoas também recebam.', url: window.location.href};
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        shareStatus.textContent = 'Compartilhamento iniciado.';
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareData.url);
+        shareStatus.textContent = 'Link da mini-prova copiado para compartilhar.';
+      } else {
+        shareStatus.textContent = `Copie e compartilhe este endereço: ${shareData.url}`;
+      }
+    } catch (error) {
+      if (error && error.name !== 'AbortError') shareStatus.textContent = 'Não foi possível abrir o compartilhamento. Você pode copiar o endereço desta página.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

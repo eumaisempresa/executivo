@@ -9,6 +9,7 @@ import html5lib
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "cursos" / "lideranca"
 DRAFT_COURSE = ROOT / "cursos" / "governanca-carreira"
+COURSE7 = ROOT / "cursos" / "negociacao-comunicacao-executiva"
 HTML_NS = "{http://www.w3.org/1999/xhtml}"
 
 
@@ -115,13 +116,13 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertEqual(expected_titles, [item["titulo"] for item in catalogue["cursos"]])
         self.assertEqual(10, len(catalogue["cursos"]))
         self.assertEqual(
-            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva"],
-            [item["slug"] for item in catalogue["cursos"][:6]],
+            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva"],
+            [item["slug"] for item in catalogue["cursos"][:7]],
         )
-        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:6]))
-        for item in catalogue["cursos"][:6]:
+        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:7]))
+        for item in catalogue["cursos"][:7]:
             self.assertTrue((ROOT / item["url"]).is_file(), item["url"])
-        for item in catalogue["cursos"][6:]:
+        for item in catalogue["cursos"][7:]:
             self.assertFalse(item["disponivel"])
             self.assertEqual({"titulo", "disponivel"}, set(item))
         governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
@@ -537,6 +538,75 @@ class SiteIntegrityTests(unittest.TestCase):
                 self.assertTrue(any(src.endswith("euplus-executivo-gate-config.js") for src in scripts), page.relative_to(ROOT))
                 self.assertTrue(any(src.endswith("euplus-course-client.js") for src in scripts), page.relative_to(ROOT))
                 self.assertTrue(any(src.endswith("euplus-executivo-guest-gate.js") for src in scripts), page.relative_to(ROOT))
+
+    def test_course7_integration_and_review_corrections(self):
+        course = COURSE7
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        item = next(row for row in catalogue["cursos"] if row.get("courseId") == "curso-07")
+        self.assertEqual("negociacao-comunicacao-executiva", item["slug"])
+        self.assertTrue(item["disponivel"])
+        self.assertEqual("10 h estimadas", item["duracao"])
+        self.assertEqual("cursos/negociacao-comunicacao-executiva/index.html", item["url"])
+        self.assertIn('href="cursos/negociacao-comunicacao-executiva/index.html"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in (course / "modulos").glob("modulo*.html")})
+
+        data_text = (course / "curso-data.js").read_text(encoding="utf-8").strip()
+        self.assertTrue(data_text.startswith("window.EUExecCourseData = "))
+        data = json.loads(data_text.removeprefix("window.EUExecCourseData = ").removesuffix(";"))
+        self.assertEqual("curso-07", data["courseId"])
+        self.assertEqual("Negociação e comunicação executiva", data["title"])
+        self.assertEqual(7, len(data["modules"]))
+        correct_positions = [question["correctIndex"] for module in data["modules"] for question in module["quiz"]]
+        self.assertEqual(35, len(correct_positions))
+        self.assertLessEqual(max(correct_positions.count(i) for i in range(4)) - min(correct_positions.count(i) for i in range(4)), 1)
+        for module in data["modules"]:
+            self.assertEqual(5, len(module["quiz"]))
+            self.assertTrue(all(len(question["options"]) == 4 and question["feedback"].strip() for question in module["quiz"]))
+            self.assertTrue(module["case"]["fields"])
+            page = course / "modulos" / f"modulo{module['n']}.html"
+            page_text = text_content(self.trees[page])
+            self.assertIn("pelo menos 4 de 5", page_text)
+            self.assertIn("Estudo de caso com cálculo", page_text)
+
+        course_js = (course / "curso.js").read_text(encoding="utf-8")
+        self.assertIn("sessionStorage", course_js)
+        self.assertNotIn("localStorage", course_js)
+        self.assertIn("score >= 4", course_js)
+        self.assertIn("randomPermutation", course_js)
+        self.assertNotIn("euplus-executivo-guest-gate", course_js)
+        for page in course.rglob("*.html"):
+            self.assertNotIn("euplus-executivo-guest-gate", page.read_text(encoding="utf-8"))
+            self.assertNotIn('href="certificado.html"', page.read_text(encoding="utf-8"))
+
+        book = (course / "book.html").read_text(encoding="utf-8")
+        self.assertEqual(7, len(re.findall(r'<textarea[^>]+minlength="80"', book)))
+        self.assertIn("Imprimir / Exportar PDF", book)
+        self.assertIn("state.book = { entries: getEntries(), complete: false }", book)
+        self.assertNotIn("localStorage", book)
+
+        exam = (course / "mini-prova.html").read_text(encoding="utf-8")
+        exam_positions = [int(value) for value in re.findall(r"a:(\d+)", exam)]
+        self.assertEqual(10, len(exam_positions))
+        self.assertLessEqual(max(exam_positions.count(i) for i in range(4)) - min(exam_positions.count(i) for i in range(4)), 1)
+        self.assertIn("getOrder(state, 'mini-prova', 4)", exam)
+        self.assertIn("score >= 7", exam)
+        self.assertIn('minlength="150"', exam)
+        self.assertIn('minlength="80"', exam)
+        self.assertIn("Contribuição voluntária", exam)
+        self.assertIn("Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.", exam)
+        self.assertNotIn("localStorage", exam)
+        self.assertNotIn("gerarCertificado", exam)
+
+        source = (course / "conteudo.md").read_text(encoding="utf-8")
+        self.assertIn("Compare alternativas líquidas equivalentes", source)
+        self.assertIn("aproximação com juros simples e exposição constante", source)
+        self.assertIn("não como média universal", source)
+        self.assertIn("Reuniões continuam úteis", source)
+        self.assertIn("não prova que a conversa, isoladamente, causou a mudança", source)
+        self.assertIn("Se todas as notas forem 4 ou 5", source)
+        auto = (course / "autoavaliacao.html").read_text(encoding="utf-8")
+        self.assertNotIn("localStorage", auto)
+        self.assertIn("sessionStorage", course_js)
 
 
 if __name__ == "__main__":

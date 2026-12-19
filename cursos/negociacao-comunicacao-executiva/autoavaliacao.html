@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Autoavaliações inicial e final do Curso 7 — Negociação e comunicação executiva.">
+  <title>Autoavaliação — Negociação e comunicação executiva | EU⁺</title>
+  <link rel="stylesheet" href="curso.css">
+</head>
+<body>
+<header><b>EU⁺ EXECUTIVO</b><a href="index.html">← Curso 7</a></header>
+<main>
+  <p class="tag">CURSO 7 · AUTOAVALIAÇÃO</p>
+  <h1>Autoavaliação de negociação e comunicação</h1>
+  <p>Registre sua percepção antes do Módulo 1 e depois do Módulo 7. Use a mesma escala nas duas etapas; compare a evolução com suas respostas aos casos e às evidências do Book.</p>
+  <p class="callout">Esta é uma ferramenta educativa de reflexão, não um teste psicométrico validado nem uma avaliação de desempenho profissional. As respostas ficam apenas na sessão atual do navegador.</p>
+
+  <section class="panel" aria-labelledby="scale-title">
+    <h2 id="scale-title">Escala</h2>
+    <p><strong>1</strong> = ainda não sei fazer; <strong>3</strong> = faço com ajuda ou na minha área; <strong>5</strong> = faço e consigo explicar a outras pessoas com segurança. Use 2 e 4 para posições intermediárias.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="initial-title">
+    <h2 id="initial-title">Antes do Módulo 1</h2>
+    <p>Faça esta autoavaliação antes de iniciar o conteúdo. Cada item recebe uma nota de 1 a 5.</p>
+    <form id="initialForm" novalidate></form>
+    <button type="button" id="saveInitial">Registrar autoavaliação inicial</button>
+    <p id="initialStatus" class="status" role="status" aria-live="polite"></p>
+    <div id="initialResult" class="callout" hidden></div>
+  </section>
+
+  <section class="panel" id="final" aria-labelledby="final-title">
+    <h2 id="final-title">Depois do Módulo 7</h2>
+    <p>Responda novamente após concluir os sete módulos. O formulário é liberado quando todos os módulos estão registrados como concluídos nesta sessão.</p>
+    <div id="finalLock" class="callout" hidden>Conclua os sete módulos antes de registrar a autoavaliação final.</div>
+    <form id="finalForm" novalidate></form>
+    <button type="button" id="saveFinal">Registrar autoavaliação final</button>
+    <p id="finalStatus" class="status" role="status" aria-live="polite"></p>
+    <div id="finalResult" class="callout" hidden></div>
+  </section>
+  <p class="no-print"><a class="btn secondary" href="index.html">Voltar ao índice do curso</a></p>
+</main>
+<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
+<script src="curso-data.js"></script>
+<script src="curso.js"></script>
+<script>
+(() => {
+  const api = window.EUExecCourse;
+  const items = [
+    'Distingo posição de interesse e defino a minha BATNA e a zona de acordo.',
+    'Preparo uma negociação com meta, limite, BATNA e plano de concessões.',
+    'Conduzo uma negociação com perguntas, ritmo de concessões e contrapartidas.',
+    'Calculo o custo de prazo, preço e volume em uma negociação comercial.',
+    'Escrevo memos e e-mails com a recomendação no topo, dimensionados pelo tempo do leitor.',
+    'Apresento à diretoria com a decisão pedida e preparo as perguntas difíceis.',
+    'Conduzo conversas difíceis e estimo o custo de adiá-las.'
+  ];
+  const band = (score) => score <= 14 ? 'Base a construir' : score <= 24 ? 'Em desenvolvimento' : score <= 30 ? 'Sólido' : 'Avançado';
+  const guidance = (score) => score <= 14 ? 'Comece pelos Módulos 1 e 2: interesses, BATNA e preparação.' : score <= 24 ? 'Revise os módulos com nota 1, 2 ou 3 e teste os conceitos nos casos.' : score <= 30 ? 'Aprofunde os módulos com menor nota usando os estudos de caso.' : 'Teste suas premissas com dados reais, públicos ou anonimizados.';
+  const allModulesDone = (state) => Array.from({length: 7}, (_, i) => state['m' + (i + 1)] && state['m' + (i + 1)].done === true).every(Boolean);
+  const fields = (form, saved) => {
+    form.innerHTML = items.map((item, index) => {
+      const chosen = saved && saved.values ? Number(saved.values[index]) : 0;
+      return `<fieldset class="question"><legend>${index + 1}. ${item}</legend><div class="rating-row" role="radiogroup" aria-label="Nota para o item ${index + 1}">${[1,2,3,4,5].map((value) => `<label class="rating"><input type="radio" name="item-${index}" value="${value}" ${chosen === value ? 'checked' : ''}><span>${value}</span></label>`).join('')}</div></fieldset>`;
+    }).join('');
+  };
+  const readValues = (form) => items.map((_, index) => {
+    const selected = form.querySelector(`input[name="item-${index}"]:checked`);
+    return selected ? Number(selected.value) : null;
+  });
+  const drawResult = (node, score, priorScore) => {
+    let text = `Pontuação: ${score}/35 · ${band(score)}. ${guidance(score)}`;
+    if (Number.isFinite(priorScore)) {
+      const delta = score - priorScore;
+      text += ` Comparação com a autoavaliação inicial: ${delta > 0 ? '+' : ''}${delta} ponto(s). Use os casos e o Book para conferir se a percepção acompanha evidências práticas.`;
+    }
+    node.textContent = text;
+    node.hidden = false;
+  };
+
+  const initialForm = document.getElementById('initialForm');
+  const finalForm = document.getElementById('finalForm');
+  let state = api.readState();
+  fields(initialForm, state.autoavaliacaoInicial);
+  fields(finalForm, state.autoavaliacaoFinal);
+
+  const finalAllowed = allModulesDone(state);
+  document.getElementById('finalLock').hidden = finalAllowed;
+  finalForm.hidden = !finalAllowed;
+  document.getElementById('saveFinal').hidden = !finalAllowed;
+
+  if (state.autoavaliacaoInicial && state.autoavaliacaoInicial.complete) {
+    drawResult(document.getElementById('initialResult'), state.autoavaliacaoInicial.score);
+    document.getElementById('initialStatus').textContent = 'Registrada nesta sessão.';
+  }
+  if (state.autoavaliacaoFinal && state.autoavaliacaoFinal.complete) {
+    drawResult(document.getElementById('finalResult'), state.autoavaliacaoFinal.score, state.autoavaliacaoInicial && state.autoavaliacaoInicial.score);
+    document.getElementById('finalStatus').textContent = 'Registrada nesta sessão.';
+  }
+
+  function save(kind, form, status, result, previousScore) {
+    const values = readValues(form);
+    const missing = values.findIndex((value) => value === null);
+    if (missing >= 0) {
+      status.textContent = `Responda aos sete itens. Falta a nota do item ${missing + 1}.`;
+      form.querySelector(`input[name="item-${missing}"]`).focus();
+      return;
+    }
+    const score = values.reduce((sum, value) => sum + value, 0);
+    api.updateState((current) => {
+      current[kind] = { values, score, complete: true };
+      delete current.miniProva;
+    });
+    drawResult(result, score, previousScore);
+    status.textContent = 'Registrada somente nesta sessão.';
+    api.initIndex();
+  }
+
+  document.getElementById('saveInitial').addEventListener('click', () => save('autoavaliacaoInicial', initialForm, document.getElementById('initialStatus'), document.getElementById('initialResult')));
+  document.getElementById('saveFinal').addEventListener('click', () => save('autoavaliacaoFinal', finalForm, document.getElementById('finalStatus'), document.getElementById('finalResult'), api.readState().autoavaliacaoInicial && api.readState().autoavaliacaoInicial.score));
+
+  [initialForm, finalForm].forEach((form, index) => {
+    form.addEventListener('change', () => {
+      const values = readValues(form);
+      const kind = index === 0 ? 'autoavaliacaoInicial' : 'autoavaliacaoFinal';
+      api.updateState((current) => {
+        current[kind] = { values, complete: false };
+        delete current.miniProva;
+      });
+      document.getElementById(index === 0 ? 'initialResult' : 'finalResult').hidden = true;
+      document.getElementById(index === 0 ? 'initialStatus' : 'finalStatus').textContent = 'Rascunho salvo nesta sessão; registre novamente ao terminar.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

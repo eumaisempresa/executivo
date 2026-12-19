@@ -2,6 +2,8 @@
 
 Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne oito módulos, duas autoavaliações educativas e cinco materiais de apoio. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
 
+O **Curso 7 — Negociação e comunicação executiva** fica em `cursos/negociacao-comunicacao-executiva/`, com conteúdo-fonte em Markdown e sete módulos gerados. O acesso ao curso é aberto, sem código. O modelo aprovado prevê cadastro opcional para salvar progresso e cadastro necessário ao solicitar certificado; o fluxo de salvamento opcional ainda não está habilitado nesta integração, então respostas e progresso ficam apenas na sessão do navegador. O Curso 7, isoladamente, não emite certificado. A habilitação do salvamento opcional é uma pendência de acesso cross-track, pois a sincronização compartilhada continua desligada; a integração acrescenta este curso sem alterar outros fluxos da trilha.
+
 ## Abrir o curso localmente
 
 É possível abrir `index.html` no navegador, mas executar um servidor local evita diferenças de comportamento entre navegadores e permite testar os caminhos como no site publicado. A home do catálogo é `index.html`; a página do curso fica em `cursos/lideranca/index.html`. Com Python 3 instalado, na pasta do projeto execute:
@@ -21,12 +23,13 @@ python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -v
 ```
 
-A verificação cobre os caminhos antigos e novos, os links internos, o catálogo, o estado desativado do Apps Script, os consentimentos, a recuperação por chave, as respostas dos quizzes e os requisitos do certificado. Para conferir a experiência interativa, abra os oito módulos, conclua os quizzes e as autoavaliações e confira o status na home do curso.
+A verificação cobre os caminhos antigos e novos, os links internos, o catálogo, o estado desativado do Apps Script, os consentimentos, a recuperação por chave, as respostas dos quizzes e os requisitos do certificado. Para conferir a experiência de Liderança, abra os oito módulos, conclua os quizzes e as autoavaliações e confira o status na home do curso. Para validar o Curso 7, execute `python3 scripts/build_course7.py` antes dos testes; a reconstrução usa `Markdown`, listado em `requirements-dev.txt`.
 
 ## Estrutura do projeto
 
 - `index.html`: catálogo geral, preenchido a partir de `catalogo-cursos.json`.
 - `cursos/lideranca/`: pasta canônica do curso atual, com suas páginas, scripts, estilos, avaliações, materiais e certificado.
+- `cursos/negociacao-comunicacao-executiva/`: Curso 7; `conteudo.md` é a fonte editável e `scripts/build_course7.py` reconstrói as sete aulas e `curso-data.js`.
 - `curso-executivo-lideranca.html`: alias legado para a página canônica **Liderança**; não é um curso separado.
 - `catalogo.css` e `catalogo.js`: apresentação e leitura segura dos dados públicos do catálogo.
 - `validar-certificado.html`: consulta preparada, desativada até a publicação e os testes do backend.

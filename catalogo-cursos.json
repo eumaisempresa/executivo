@@ -58,8 +58,14 @@
       "url": "cursos/ia-gestao-executiva/index.html"
     },
     {
+      "courseId": "curso-07",
+      "slug": "negociacao-comunicacao-executiva",
       "titulo": "Negociação e comunicação executiva",
-      "disponivel": false
+      "descricao": "Negociação estratégica, preparação de BATNA e ZOPA, concessões comerciais, comunicação executiva escrita e oral, reuniões, conversas difíceis e gestão de conflitos.",
+      "duracao": "10 h estimadas",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/negociacao-comunicacao-executiva/index.html"
     },
     {
       "titulo": "Operações, compras e supply chain no varejo alimentar",
