@@ -103,14 +103,29 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
 
-    def test_catalogue_uses_distinct_approved_titles_and_keeps_governance_active(self):
+    def test_catalogue_uses_approved_order_and_only_links_courses_with_materials(self):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        self.assertEqual(["Liderança", "Governança e Carreira"], [item["titulo"] for item in catalogue["cursos"]])
-        self.assertEqual(["lideranca", "governanca-carreira"], [item["slug"] for item in catalogue["cursos"]])
-        self.assertTrue(all(item["disponivel"] for item in catalogue["cursos"]))
+        expected_titles = [
+            "Liderança", "Finanças e Estratégia", "Governança e Carreira",
+            "Operação de Vendas B2B", "Planejamento e Indicadores",
+            "IA na Gestão Executiva", "Negociação e comunicação executiva",
+            "Operações, compras e supply chain no varejo alimentar",
+            "Gestão de mudança e cultura", "Dados e análise para decisão",
+        ]
+        self.assertEqual(expected_titles, [item["titulo"] for item in catalogue["cursos"]])
+        self.assertEqual(10, len(catalogue["cursos"]))
+        self.assertEqual(
+            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores"],
+            [item["slug"] for item in catalogue["cursos"][:5]],
+        )
+        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:5]))
+        for item in catalogue["cursos"][:5]:
+            self.assertTrue((ROOT / item["url"]).is_file(), item["url"])
+        for item in catalogue["cursos"][5:]:
+            self.assertFalse(item["disponivel"])
+            self.assertEqual({"titulo", "disponivel"}, set(item))
         governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
-        self.assertTrue((ROOT / governance["url"]).is_file())
-        self.assertIn("governança, sucessão e carreira", governance["descricao"].lower())
+        self.assertIn("governança, sucessão", governance["descricao"].lower())
         self.assertIn("Governança e Carreira", text_content(self.trees[ROOT / governance["url"]]))
 
     def test_curricular_module_directories_use_unaccented_canonical_name(self):
@@ -156,7 +171,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertFalse(metadata["certificadoVerificavel"])
         self.assertEqual(7, len(list((course / "modulos").glob("modulo*.html"))))
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        item = next(c for c in catalogue["cursos"] if c["courseId"] == metadata["courseId"])
+        item = next(c for c in catalogue["cursos"] if c.get("courseId") == metadata["courseId"])
         self.assertTrue(item["disponivel"])
         self.assertEqual("Governança e Carreira", item["titulo"])
         self.assertEqual("cursos/governanca-carreira/index.html", item["url"])
@@ -205,13 +220,15 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("localStorage.removeItem(COURSE_KEY)", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
         self.assertIn("replace(',','.')", (DRAFT_COURSE / "assets/js/curso.js").read_text(encoding="utf-8"))
 
-    def test_finance_course_has_one_canonical_folder_and_is_not_catalogued(self):
+    def test_finance_course_has_one_canonical_folder_and_is_catalogued(self):
         finance = ROOT / "cursos" / "financas-estrategia"
         self.assertTrue((finance / "index.html").is_file())
         self.assertEqual(7, len(list((finance / "modulos").glob("modulo*.html"))))
         self.assertIn("../curso-executivo-lideranca/index.html", (finance / "index.html").read_text(encoding="utf-8"))
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
-        self.assertEqual(["lideranca-executiva-001", "governanca-carreira-003"], [course["courseId"] for course in catalogue["cursos"]])
+        self.assertEqual("Finanças e Estratégia", catalogue["cursos"][1]["titulo"])
+        self.assertEqual("12 h 20 min", catalogue["cursos"][1]["duracao"])
+        self.assertEqual("cursos/financas-estrategia/index.html", catalogue["cursos"][1]["url"])
         self.assertIn("permanece como recebido", (finance / "autoavaliacao.html").read_text(encoding="utf-8"))
         self.assertIn("permanece como recebido", (finance / "certificado.html").read_text(encoding="utf-8"))
         self.assertFalse((ROOT / "financas-estrategia").exists())

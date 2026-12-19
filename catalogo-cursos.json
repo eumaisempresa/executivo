@@ -4,21 +4,68 @@
       "courseId": "lideranca-executiva-001",
       "slug": "lideranca",
       "titulo": "Liderança",
-      "descricao": "Fundamentos e prática em liderança: oito módulos, exercícios, duas autoavaliações educativas e materiais para aplicar no trabalho.",
-      "duracao": "19 horas",
+      "descricao": "Fundamentos e prática para liderar pessoas e equipes: estratégia, desenvolvimento, comunicação, execução, mudança e ética, com exercícios e materiais de aplicação.",
+      "duracao": "19 h",
       "gratuito": true,
       "disponivel": true,
       "url": "cursos/lideranca/index.html"
     },
     {
+      "slug": "financas-estrategia",
+      "titulo": "Finanças e Estratégia",
+      "descricao": "Leitura de demonstrações financeiras, margem de contribuição, retorno, escolhas de crescimento e decisões sob incerteza.",
+      "duracao": "12 h 20 min",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/financas-estrategia/index.html"
+    },
+    {
       "courseId": "governanca-carreira-003",
       "slug": "governanca-carreira",
       "titulo": "Governança e Carreira",
-      "descricao": "Sete módulos gratuitos sobre governança, sucessão e carreira executiva, incluindo marca executiva, rede de pares e decisões de carreira.",
-      "duracao": "7 módulos · atividades e autoavaliações",
+      "descricao": "Estrutura organizacional, governança, sucessão, marca executiva, rede de pares e decisões de carreira.",
+      "duracao": "15 h",
       "gratuito": true,
       "disponivel": true,
       "url": "cursos/governanca-carreira/index.html"
+    },
+    {
+      "slug": "operacao-vendas-b2b",
+      "titulo": "Operação de Vendas B2B",
+      "descricao": "Diagnóstico e estruturação de uma operação comercial B2B: mercado, perfil de cliente, equipe, funil, rotina de gestão, contratação e escala.",
+      "duracao": "10 h",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/operacao-vendas-b2b/index.html"
+    },
+    {
+      "slug": "planejamento-indicadores",
+      "titulo": "Planejamento e Indicadores",
+      "descricao": "Transformar estratégia em metas, indicadores, orçamento e rotina de acompanhamento, a partir de diagnóstico e revisão de resultados.",
+      "duracao": "10 h 10 min",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/planejamento-indicadores/index.html"
+    },
+    {
+      "titulo": "IA na Gestão Executiva",
+      "disponivel": false
+    },
+    {
+      "titulo": "Negociação e comunicação executiva",
+      "disponivel": false
+    },
+    {
+      "titulo": "Operações, compras e supply chain no varejo alimentar",
+      "disponivel": false
+    },
+    {
+      "titulo": "Gestão de mudança e cultura",
+      "disponivel": false
+    },
+    {
+      "titulo": "Dados e análise para decisão",
+      "disponivel": false
     }
   ]
 }

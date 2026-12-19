@@ -4,19 +4,29 @@
 
   function criarCartao(curso) {
     const article = document.createElement('article');
-    article.className = 'cartao-curso';
-    const etiqueta = document.createElement('p');
-    etiqueta.className = 'etiqueta-curso';
-    etiqueta.textContent = `${curso.gratuito ? 'CURSO GRATUITO' : 'CURSO'}${curso.duracao ? ` · ${curso.duracao}` : ''}`;
+    const disponivel = curso.disponivel === true && typeof curso.url === 'string' && curso.url.length > 0;
+    article.className = disponivel ? 'cartao-curso' : 'cartao-curso cartao-somente-titulo';
+    if (disponivel && (curso.gratuito || curso.duracao)) {
+      const etiqueta = document.createElement('p');
+      etiqueta.className = 'etiqueta-curso';
+      etiqueta.textContent = `${curso.gratuito ? 'CURSO GRATUITO' : 'CURSO'}${curso.duracao ? ` · ${curso.duracao}` : ''}`;
+      article.append(etiqueta);
+    }
     const titulo = document.createElement('h3');
     titulo.textContent = curso.titulo || 'Curso';
-    const descricao = document.createElement('p');
-    descricao.textContent = curso.descricao || '';
-    const link = document.createElement('a');
-    link.className = 'botao-catalogo';
-    link.href = curso.url;
-    link.textContent = 'Acessar curso →';
-    article.append(etiqueta, titulo, descricao, link);
+    article.append(titulo);
+    if (curso.descricao) {
+      const descricao = document.createElement('p');
+      descricao.textContent = curso.descricao;
+      article.append(descricao);
+    }
+    if (disponivel) {
+      const link = document.createElement('a');
+      link.className = 'botao-catalogo';
+      link.href = curso.url;
+      link.textContent = 'Acessar curso →';
+      article.append(link);
+    }
     return article;
   }
 
@@ -27,11 +37,11 @@
       const resposta = await fetch('catalogo-cursos.json', { cache: 'no-store' });
       if (!resposta.ok) throw new Error('Catálogo indisponível');
       const dados = await resposta.json();
-      const cursos = Array.isArray(dados.cursos) ? dados.cursos.filter((curso) => curso.disponivel && curso.url) : [];
+      const cursos = Array.isArray(dados.cursos) ? dados.cursos.filter((curso) => typeof curso.titulo === 'string' && curso.titulo.trim()) : [];
       if (!cursos.length) return;
       container.replaceChildren(...cursos.map(criarCartao));
     } catch (erro) {
-      // O cartão estático da página continua disponível se o JSON falhar.
+      // Os cartões estáticos da página continuam disponíveis se o JSON falhar.
       console.warn('Não foi possível atualizar os cursos do catálogo.', erro);
     }
   });
