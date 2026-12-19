@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 2 — Como pedir: prompts que funcionam | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 2 DE 7</span>
+<h1>Como pedir: prompts que funcionam</h1>
+<div class="card"><b>Objetivos</b><ul><li>Montar um pedido com contexto, tarefa, dados, formato e critérios.</li><li>Iterar com feedback específico.</li><li>Medir o efeito de um bom pedido no tempo total.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Os cinco elementos de um bom pedido</h3>
+<p><b>Contexto</b> (quem você é e para quem é o resultado), <b>tarefa</b> (o que fazer, com verbo claro), <b>dados</b> (o material a usar), <b>formato</b> (tabela, lista, tamanho) e <b>critérios</b> (restrições, premissas, o que evitar). Opcionalmente, um <b>exemplo</b> do resultado desejado.</p>
+<h3>2. Ambiguidade gera genérico</h3>
+<p>"Faça uma análise de vendas" produz um texto genérico. Quanto mais específico o pedido, menos rodadas de correção e mais fácil verificar o resultado.</p>
+<h3>3. Pedir o formato certo</h3>
+<p>Uma tabela com colunas definidas é mais fácil de conferir do que um parágrafo. Peça também as premissas e, em cálculos, os passos.</p>
+<h3>4. Iterar com feedback específico</h3>
+<p>Em vez de "melhore", diga o que está errado e o que quer: "a margem da linha 3 não bate com a soma; refaça mostrando os passos". Cada rodada deve corrigir algo concreto.</p>
+<p class="mu">Não cole dados confidenciais em ferramentas sem política da empresa (ver Módulo 6).</p>
+<div class="card"><b>Reflexão</b><p>Qual foi o último pedido que você fez a uma IA e que voltou genérico? Que elemento estava faltando?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Três pedidos para a mesma análise de margem por cliente. Pontue 1 ponto por elemento presente (contexto, tarefa, dados, formato, critérios).</p>
+<table><tr><th>Pedido</th><th>Texto resumido</th></tr><tr><td>P1</td><td>"Faça uma análise de vendas."</td></tr><tr><td>P2</td><td>"Você é analista comercial de uma distribuidora de alimentos. Analise os dados abaixo e liste as 3 maiores quedas de margem por cliente. [dados]"</td></tr><tr><td>P3</td><td>"Você é analista comercial de uma distribuidora. Analise os dados abaixo. Entregue uma tabela (cliente, margem anterior, margem atual, variação). Considere só clientes com receita acima de R$ 50 mil e explique cada premissa. [dados]"</td></tr></table>
+<table><tr><th>Pedido</th><th>Escrever</th><th>Rodadas (5 min cada)</th><th>Verificar</th></tr><tr><td>P1</td><td>1 min</td><td>4</td><td>25 min</td></tr><tr><td>P2</td><td>3 min</td><td>2</td><td>15 min</td></tr><tr><td>P3</td><td>8 min</td><td>1</td><td>8 min</td></tr></table><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>P1</td><td>apenas a tarefa = <b>1 ponto</b></td></tr><tr><td>P2</td><td>contexto, tarefa e dados = <b>3 pontos</b></td></tr><tr><td>P3</td><td>contexto, tarefa, dados, formato e critérios = <b>5 pontos</b></td></tr><tr><td>Tempo total de P3</td><td>8 + 1 × 5 + 8 = <b>21 min</b></td></tr><tr><td>Tempo total de P1</td><td>1 + 4 × 5 + 25 = 46 min</td></tr><tr><td>Economia de P3 sobre P1</td><td>46 − 21 = <b>25 min</b></td></tr></table><p>P2 leva 3 + 10 + 15 = 28 minutos. Escrever melhor custa mais tempo no início, mas reduz rodadas e a verificação. Os números de tempo do caso são ilustrativos: meça os seus.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo3.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:2,quiz:[
+{q:"Qual conjunto descreve um pedido bem formulado?",o:["Só a tarefa","Contexto, tarefa, dados, formato e critérios","Apenas o formato","Um texto longo qualquer"],a:1,e:"Cada elemento reduz ambiguidade."},
+{q:"Pedir o resultado em uma tabela com colunas definidas ajuda porque:",o:["Fica mais bonito","Facilita conferir os números","Reduz o custo","Elimina erros"],a:1,e:"O formato certo facilita a verificação."},
+{q:"Um pedido vago como \"faça uma análise de vendas\" tende a produzir:",o:["Uma análise precisa","Um texto genérico, com mais rodadas de correção","Um relatório pronto para o conselho","Um cálculo exato"],a:1,e:"Sem especificidade, o resultado é genérico."},
+{q:"Ao iterar, o ideal é:",o:["Escrever apenas \"melhore\"","Dizer o que está errado e o que se espera","Recomeçar do zero sempre","Pedir um texto maior"],a:1,e:"Feedback específico corrige algo concreto."},
+{q:"Em cálculos, vale pedir à IA que:",o:["Entregue só o resultado final","Mostre os passos e as premissas","Escolha as premissas sozinha","Evite números"],a:1,e:"Passos e premissas permitem verificar."}],
+caso:{campos:[{l:"Pontos do P1:",v:1,t:0},{l:"Pontos do P2:",v:3,t:0},{l:"Pontos do P3:",v:5,t:0},{l:"Tempo total do P3 (min):",v:21,t:0},{l:"Economia do P3 sobre o P1 (min):",v:25,t:0}]}};modulo()</script></body></html>

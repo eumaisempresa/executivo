@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 1 — IA no trabalho executivo: onde ajuda e onde falha | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 1 DE 7</span>
+<h1>IA no trabalho executivo: onde ajuda e onde falha</h1>
+<div class="card"><b>Objetivos</b><ul><li>Identificar tarefas em que a IA ajuda e em que falha.</li><li>Entender por que a verificação humana é obrigatória.</li><li>Calcular o ganho líquido de tempo, descontando o custo de verificar e de corrigir.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. Onde a IA ajuda</h3>
+<p>Rascunhos e reescritas, resumos de textos longos, estruturação de ideias, comparação de alternativas, perguntas para testar um raciocínio e análises exploratórias. São tarefas em que um primeiro resultado rápido, revisado por você, economiza tempo.</p>
+<h3>2. Onde a IA falha</h3>
+<p>Ela pode produzir respostas plausíveis e erradas (inclusive números, fontes e citações inventadas), errar contas longas, ignorar o contexto que você não informou e não conhecer fatos recentes ou internos da sua empresa. O texto convincente não prova que o conteúdo está certo.</p>
+<h3>3. Responsabilidade é sua</h3>
+<p>Quem usa o resultado responde por ele. A regra prática é confiar, mas verificar: confira fontes, refaça ao menos uma conta à mão e peça à IA que mostre os passos e as premissas.</p>
+<h3>4. Triagem de tarefas</h3>
+<p>Use mais a IA onde o ganho é alto e o risco de erro é baixo ou fácil de checar (resumo, rascunho). Use com cuidado onde o erro custa caro (números que irão ao conselho, jurídico, dados confidenciais). O ganho líquido é a economia de tempo menos o tempo de verificar e de corrigir os erros esperados.</p>
+<div class="card"><b>Reflexão</b><p>Que tarefa sua é repetitiva, de baixo risco e cheia de texto? Que tarefa seria perigoso entregar à IA sem checagem?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Um gerente testou a IA em três tarefas mensais. Tempos em minutos por execução (com IA já incluem a revisão):</p>
+<table><tr><th>Tarefa</th><th>Manual</th><th>Com IA</th><th>Vezes por mês</th></tr><tr><td>T1 Resumir ata de reunião</td><td>30</td><td>10</td><td>20</td></tr><tr><td>T2 Análise de margem por cliente</td><td>120</td><td>70</td><td>4</td></tr><tr><td>T3 E-mail de cobrança</td><td>15</td><td>5</td><td>40</td></tr></table>
+<p>Na T2, a IA erra em 15% das execuções e cada erro leva 90 minutos para corrigir. Hora do gerente: R$ 80. Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>T1</td><td>(30 − 10) × 20 = <b>400 min</b></td></tr><tr><td>T3</td><td>(15 − 5) × 40 = <b>400 min</b></td></tr><tr><td>T2, bruto</td><td>(120 − 70) × 4 = 200 min</td></tr><tr><td>T2, erros esperados</td><td>4 × 15% × 90 = 54 min</td></tr><tr><td>T2, líquido</td><td>200 − 54 = <b>146 min</b></td></tr><tr><td>Total bruto em horas</td><td>(400 + 200 + 400) ÷ 60 ≈ <b>16,7 h</b></td></tr><tr><td>Valor do total bruto</td><td>16,67 × 80 ≈ <b>R$ 1.333</b></td></tr></table><p>Com o desconto dos erros da T2, o total líquido é de 946 minutos (cerca de 15,8 h). O maior ganho está nas tarefas simples e repetitivas (T1 e T3); a T2 rende menos e exige verificação, porque números errados podem levar a decisões erradas. Meça o ganho líquido, e não só o tempo de produzir a primeira versão.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo2.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:1,quiz:[
+{q:"A IA generativa pode produzir:",o:["Apenas respostas corretas","Respostas plausíveis, porém erradas, inclusive números e fontes inventadas","Só resumos","Resultados sempre verificados"],a:1,e:"O texto convincente não prova que o conteúdo está certo."},
+{q:"Qual tarefa tem alto ganho e baixo risco?",o:["Números finais para o conselho","Rascunho de e-mail de cobrança ou resumo de ata","Contrato jurídico sem revisão","Dados confidenciais sem política"],a:1,e:"Fácil de revisar e de baixo custo de erro."},
+{q:"Quem responde pelo resultado usado?",o:["A ferramenta","A pessoa que o usa","O fornecedor","Ninguém"],a:1,e:"A responsabilidade é humana."},
+{q:"O ganho líquido de uma tarefa com IA é:",o:["O tempo de gerar a resposta","A economia de tempo menos o tempo de verificar e corrigir erros esperados","O custo da ferramenta","O número de usos"],a:1,e:"Ignorar a verificação superestima o ganho."},
+{q:"Uma boa prática ao receber uma análise numérica da IA é:",o:["Aceitar se parecer correta","Pedir os passos e premissas e refazer ao menos uma conta à mão","Compartilhar sem revisar","Pedir outra análise e escolher a mais longa"],a:1,e:"Confiar, mas verificar."}],
+caso:{campos:[{l:"Economia da T1 por mês (min):",v:400,t:0},{l:"Economia da T3 por mês (min):",v:400,t:0},{l:"Economia líquida da T2 após erros esperados (min):",v:146,t:0},{l:"Total bruto em horas (T1 + T2 + T3):",v:16.7,t:0.1},{l:"Valor do total bruto a R$ 80 por hora (R$):",v:1333,t:2}]}};modulo()</script></body></html>

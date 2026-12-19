@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 3 — IA para análise de dados e cenários | EU⁺</title><link rel="stylesheet" href="../css/curso.css"></head><body>
+<header><b>EU⁺ EXECUTIVO</b><a href="../index.html">← Índice do curso</a></header>
+<main><span class="tag">MÓDULO 3 DE 7</span>
+<h1>IA para análise de dados e cenários</h1>
+<div class="card"><b>Objetivos</b><ul><li>Usar a IA para organizar dados, levantar hipóteses e montar cenários.</li><li>Verificar os números com reconciliação e testes de sanidade.</li><li>Evitar premissas ocultas e vazamento de dados.</li></ul></div>
+<h2>Conteúdo</h2>
+<h3>1. O que a IA faz bem na análise</h3>
+<p>Organizar e limpar tabelas, sugerir recortes e hipóteses, montar cenários com premissas que você define, explicar um resultado em linguagem simples e revisar uma conta. Ela acelera o começo da análise, mas não substitui a conferência.</p>
+<h3>2. Reconciliação</h3>
+<p>Compare os totais que a IA devolve com a fonte: some as linhas, confira se as partes fecham com o todo e se os percentuais batem com os valores em reais. Se o total não fecha, há erro, e o resto da análise não vale.</p>
+<h3>3. Teste de sanidade</h3>
+<p>Antes de aceitar um número, pergunte: está na ordem de grandeza esperada? Uma margem de 60% em um atacado alimentar seria suspeita. Compare com o histórico e com um cálculo rápido à mão.</p>
+<h3>4. Premissas ocultas e dados sensíveis</h3>
+<p>Peça que a IA liste as premissas que usou e questione-as. Não cole dados confidenciais (clientes, preços, margens reais) em ferramentas sem política da empresa; use dados anonimizados ou em índice (ver Módulo 6).</p>
+<div class="card"><b>Reflexão</b><p>Qual número gerado por IA você usou sem conferir? Como você faria a reconciliação hoje?</p></div>
+<h2>Quiz (5 questões)</h2><div id="quiz"></div>
+<h2>Estudo de caso com cálculo</h2>
+<div class="card"><p>Uma IA devolveu um resumo do mês. Você tem os dados-fonte:</p>
+<table><tr><th>Item</th><th>Fonte</th><th>O que a IA informou</th></tr><tr><td>Receita dos 5 maiores clientes</td><td>120.000 + 95.000 + 80.000 + 60.000 + 45.000</td><td>R$ 410.000</td></tr><tr><td>Margem de contribuição</td><td>Receita R$ 1.000.000; custos variáveis R$ 720.000</td><td>R$ 310.000 (31%)</td></tr><tr><td>Crescimento da receita</td><td>De R$ 900.000 para R$ 1.080.000</td><td>18%</td></tr></table><p class="mu">Use vírgula para decimais.</p><div id="campos"></div></div>
+<div id="gab" class="card hid"><b>Gabarito</b><table><tr><td>Soma dos 5 maiores</td><td>120 + 95 + 80 + 60 + 45 = <b>R$ 400.000</b></td></tr><tr><td>Diferença para o informado</td><td>410.000 − 400.000 = <b>R$ 10.000</b> (a IA superestimou)</td></tr><tr><td>Margem de contribuição</td><td>1.000.000 − 720.000 = <b>R$ 280.000</b> (a IA disse 310.000)</td></tr><tr><td>Margem percentual</td><td>280.000 ÷ 1.000.000 = <b>28%</b> (a IA disse 31%)</td></tr><tr><td>Crescimento</td><td>1.080.000 ÷ 900.000 − 1 = <b>20%</b> (a IA disse 18%)</td></tr></table><p>Os três números da IA estavam errados, e todos pareciam razoáveis. A margem informada (R$ 310.000) teria superestimado o resultado em R$ 30.000. Sem reconciliação com a fonte, o erro iria para a apresentação. Regra: nenhum número gerado por IA vai para uma decisão sem ser conferido com a fonte.</p></div>
+<p id="st" class="mu"></p><p><button id="bf">Concluir módulo</button> <a class="btn" href="modulo4.html">Próximo módulo →</a></p>
+</main><script src="../js/curso.js"></script>
+<script>window.MOD={n:3,quiz:[
+{q:"Reconciliar os números da IA significa:",o:["Pedir outro resumo","Conferir os totais e percentuais com a fonte","Reduzir o número de casas decimais","Mudar a ferramenta"],a:1,e:"Se o total não fecha, há erro."},
+{q:"O teste de sanidade consiste em:",o:["Aceitar o resultado se for plausível","Verificar se o número está na ordem de grandeza esperada","Pedir ao colega","Repetir o pedido"],a:1,e:"Compare com o histórico e com uma conta rápida à mão."},
+{q:"A IA é mais útil na análise para:",o:["Substituir a conferência dos números","Organizar dados, levantar hipóteses e montar cenários com premissas suas","Decidir sozinha","Substituir a fonte"],a:1,e:"Acelera o começo, mas não dispensa a verificação."},
+{q:"Premissas ocultas se tratam:",o:["Ignorando","Pedindo que a IA liste as premissas e questionando-as","Aceitando sem olhar","Apagando-as"],a:1,e:"Premissas escondidas viram erro silencioso."},
+{q:"Ao analisar dados reais de clientes e margens, o cuidado essencial é:",o:["Colar tudo na ferramenta","Usar dados anonimizados ou em índice e seguir a política da empresa","Enviar por e-mail","Compartilhar com a equipe toda"],a:1,e:"Confidencialidade vem antes da conveniência."}],
+caso:{campos:[{l:"Soma correta da receita dos 5 maiores (R$):",v:400000,t:0},{l:"Diferença para o valor informado pela IA (R$):",v:10000,t:0},{l:"Margem de contribuição correta (R$):",v:280000,t:0},{l:"Margem percentual correta (%):",v:28,t:0.1},{l:"Crescimento correto da receita (%):",v:20,t:0.1}]}};modulo()</script></body></html>
