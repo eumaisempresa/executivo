@@ -31,8 +31,8 @@
 
   <section class="panel" id="final" aria-labelledby="final-title">
     <h2 id="final-title">Depois do Módulo 7</h2>
-    <p>Responda novamente após concluir os sete módulos. O formulário é liberado quando todos os módulos estão registrados como concluídos nesta sessão.</p>
-    <div id="finalLock" class="callout" hidden>Conclua os sete módulos antes de registrar a autoavaliação final.</div>
+    <p>Responda novamente após visitar os sete módulos. O formulário é liberado quando todos foram visitados nesta sessão; quizzes pendentes não bloqueiam a autoavaliação.</p>
+    <div id="finalLock" class="callout" hidden>Visite os sete módulos antes de registrar a autoavaliação final. Quiz pendente não bloqueia esta etapa.</div>
     <form id="finalForm" novalidate></form>
     <button type="button" id="saveFinal">Registrar autoavaliação final</button>
     <p id="finalStatus" class="status" role="status" aria-live="polite"></p>
@@ -57,7 +57,10 @@
   ];
   const band = (score) => score <= 14 ? 'Base a construir' : score <= 24 ? 'Em desenvolvimento' : score <= 30 ? 'Sólido' : 'Avançado';
   const guidance = (score) => score <= 14 ? 'Comece pelos Módulos 1 e 2: interesses, BATNA e preparação.' : score <= 24 ? 'Revise os módulos com nota 1, 2 ou 3 e teste os conceitos nos casos.' : score <= 30 ? 'Aprofunde os módulos com menor nota usando os estudos de caso.' : 'Teste suas premissas com dados reais, públicos ou anonimizados.';
-  const allModulesDone = (state) => Array.from({length: 7}, (_, i) => state['m' + (i + 1)] && state['m' + (i + 1)].done === true).every(Boolean);
+  const allModulesVisited = (state) => Array.from({length: 7}, (_, i) => {
+    const module = state['m' + (i + 1)];
+    return module && (module.visited === true || module.done === true);
+  }).every(Boolean);
   const fields = (form, saved) => {
     form.innerHTML = items.map((item, index) => {
       const chosen = saved && saved.values ? Number(saved.values[index]) : 0;
@@ -84,7 +87,7 @@
   fields(initialForm, state.autoavaliacaoInicial);
   fields(finalForm, state.autoavaliacaoFinal);
 
-  const finalAllowed = allModulesDone(state);
+  const finalAllowed = allModulesVisited(state);
   document.getElementById('finalLock').hidden = finalAllowed;
   finalForm.hidden = !finalAllowed;
   document.getElementById('saveFinal').hidden = !finalAllowed;

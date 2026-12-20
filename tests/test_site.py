@@ -116,13 +116,13 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertEqual(expected_titles, [item["titulo"] for item in catalogue["cursos"]])
         self.assertEqual(10, len(catalogue["cursos"]))
         self.assertEqual(
-            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva"],
-            [item["slug"] for item in catalogue["cursos"][:7]],
+            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva", "operacoes-compras-supply-chain-varejo-alimentar"],
+            [item["slug"] for item in catalogue["cursos"][:8]],
         )
-        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:7]))
-        for item in catalogue["cursos"][:7]:
+        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:8]))
+        for item in catalogue["cursos"][:8]:
             self.assertTrue((ROOT / item["url"]).is_file(), item["url"])
-        for item in catalogue["cursos"][7:]:
+        for item in catalogue["cursos"][8:]:
             self.assertFalse(item["disponivel"])
             self.assertEqual({"titulo", "disponivel"}, set(item))
         governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
@@ -495,13 +495,18 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertTrue(module["case"]["fields"])
             page = course / "modulos" / f"modulo{module['n']}.html"
             page_text = text_content(self.trees[page])
-            self.assertIn("pelo menos 4 de 5", page_text)
+            self.assertIn("mínimo é 4/5 para elegibilidade ao certificado", page_text)
+            self.assertIn("quiz pendente não bloqueia o avanço", page_text)
+            self.assertIn("Quiz pendente não bloqueia o avanço", page_text)
             self.assertIn("Estudo de caso com cálculo", page_text)
 
         course_js = (course / "curso.js").read_text(encoding="utf-8")
         self.assertIn("sessionStorage", course_js)
         self.assertNotIn("localStorage", course_js)
         self.assertIn("score >= 4", course_js)
+        self.assertIn("const complete = row.casePassed === true;", course_js)
+        self.assertIn("if (row.casePassed !== true) return;", course_js)
+        self.assertNotIn("row.quizPassed === true && row.casePassed === true", course_js)
         self.assertIn("randomPermutation", course_js)
         self.assertNotIn("euplus-executivo-guest-gate", course_js)
         for page in course.rglob("*.html"):
@@ -523,6 +528,11 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn('minlength="150"', exam)
         self.assertIn('minlength="80"', exam)
         self.assertIn("Contribuição voluntária", exam)
+        self.assertIn('href="https://www.asaas.com/000/c/sn1pse2obv3fpi7w"', exam)
+        self.assertNotIn('id="contribution" disabled', exam)
+        self.assertNotIn('id="shareCourse" class="secondary"', exam)
+        self.assertIn('<a class="btn" id="contribution"', exam)
+        self.assertIn('<button type="button" id="shareCourse">', exam)
         self.assertIn("Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.", exam)
         self.assertNotIn("localStorage", exam)
         self.assertNotIn("gerarCertificado", exam)
@@ -535,8 +545,27 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("não prova que a conversa, isoladamente, causou a mudança", source)
         self.assertIn("Se todas as notas forem 4 ou 5", source)
         auto = (course / "autoavaliacao.html").read_text(encoding="utf-8")
+        self.assertIn("allModulesVisited", auto)
+        self.assertNotIn("allModulesDone", auto)
+        self.assertIn("module.visited === true || module.done === true", auto)
+        self.assertIn("quizzes pendentes não bloqueiam a autoavaliação", auto)
         self.assertNotIn("localStorage", auto)
         self.assertIn("sessionStorage", course_js)
+
+    def test_course8_quiz_state_does_not_gate_module_completion(self):
+        quiz = (ROOT / "cursos" / "shared" / "module-quiz.js").read_text(encoding="utf-8")
+        change_start = quiz.index('form.addEventListener("change", (event) => {')
+        change_end = quiz.index("\n    });", change_start)
+        quiz_change_handler = quiz[change_start:change_end]
+        self.assertNotIn(":concluido", quiz_change_handler)
+        self.assertNotIn(":atividadeConcluida", quiz_change_handler)
+        self.assertIn('sessionSet(`${storageKey}:concluido`, "true");', quiz)
+        self.assertIn("quiz pendente afeta apenas a elegibilidade ao certificado", quiz)
+        continue_js = (ROOT / "cursos" / "shared" / "continue-course.js").read_text(encoding="utf-8")
+        self.assertIn('if (next[0] === "miniProva:concluida")', continue_js)
+        self.assertIn("get(`modulo${number}:atividadeConcluida`)", continue_js)
+        self.assertIn("caso pendente", continue_js)
+        self.assertNotIn("quiz ou caso pendente", continue_js)
 
 
 if __name__ == "__main__":

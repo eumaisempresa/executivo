@@ -65,6 +65,10 @@
     if (!module) return;
     const state = readState();
     const saved = state['m' + number] || {};
+    saved.visited = true;
+    state['m' + number] = saved;
+    writeState(state);
+    bindPendingQuizWarnings(number);
     const quizRoot = $('#quiz');
     const caseRoot = $('#caseFields');
     if (!quizRoot || !caseRoot) return;
@@ -102,7 +106,6 @@
         row.quizAnswers = answers;
         row.quizPassed = false;
         row.checkedQuiz = false;
-        delete row.done;
         current['m' + number] = row;
       });
       $('#quizStatus').textContent = 'Respostas alteradas. Corrija novamente para registrar o resultado.';
@@ -190,7 +193,7 @@
     $('#completeModule').addEventListener('click', () => {
       const current = readState();
       const row = current['m' + number] || {};
-      if (!(row.quizPassed === true && row.casePassed === true)) return;
+      if (row.casePassed !== true) return;
       row.done = true;
       current['m' + number] = row;
       writeState(current);
@@ -213,7 +216,7 @@
       feedback.className = 'feedback ' + (correct ? 'feedback-correct' : 'feedback-review');
     });
     const passed = score >= 4;
-    $('#quizStatus').textContent = `Resultado: ${score}/5. ${passed ? 'Aprovado (mínimo 4/5).' : 'Ainda não aprovado; o mínimo é 4/5.'}`;
+    $('#quizStatus').textContent = `Resultado: ${score}/5. ${passed ? 'Aprovado (mínimo 4/5).' : 'Pendente para elegibilidade ao certificado; mínimo 4/5.'} Você pode avançar para o próximo módulo; a pendência afeta apenas a elegibilidade ao certificado.`;
   }
 
   function showCaseFeedback(module, answers) {
@@ -235,7 +238,7 @@
   function syncModuleCompletion(number, module) {
     const state = readState();
     const row = state['m' + number] || {};
-    const complete = row.quizPassed === true && row.casePassed === true;
+    const complete = row.casePassed === true;
     const status = $('#moduleStatus');
     const button = $('#completeModule');
     if (button) {
@@ -246,9 +249,37 @@
       status.textContent = row.done === true
         ? 'Módulo concluído nesta sessão.'
         : complete
-          ? 'Quiz aprovado e caso resolvido. Registre a conclusão do módulo.'
-          : 'Conclua o quiz com pelo menos 4/5 e resolva todos os itens do caso.';
+          ? 'Caso resolvido. Registre a conclusão do módulo; o quiz pendente não bloqueia o avanço e afeta apenas a elegibilidade ao certificado.'
+          : 'Resolva o estudo de caso e registre a conclusão do módulo. Quiz pendente não bloqueia o avanço e afeta apenas a elegibilidade ao certificado.';
     }
+  }
+
+  function bindPendingQuizWarnings(currentModule) {
+    if (!document.body) return;
+    document.body.dataset.currentCourseModule = String(currentModule);
+    if (document.body.dataset.pendingQuizWarningBound === 'true') return;
+    document.body.dataset.pendingQuizWarningBound = 'true';
+    document.addEventListener('click', (event) => {
+      const clicked = event.target && event.target.closest ? event.target : event.target && event.target.parentElement;
+      const link = clicked && clicked.closest ? clicked.closest('a[href]') : null;
+      if (!link) return;
+      let url;
+      try { url = new URL(link.href, window.location.href); } catch (_) { return; }
+      const moduleMatch = url.pathname.match(/modulo(\d+)\.html$/i);
+      let targetModule = moduleMatch ? Number(moduleMatch[1]) : null;
+      const current = Number(document.body.dataset.currentCourseModule || 0);
+      if (!targetModule && /autoavaliacao\.html$/i.test(url.pathname)) {
+        if (url.hash.toLowerCase() === '#final' || current === DATA.modules.length) targetModule = DATA.modules.length + 1;
+      }
+      if (!targetModule || targetModule <= current) return;
+      const state = readState();
+      const pending = DATA.modules
+        .filter((item) => item.n < targetModule && !(state['m' + item.n] && state['m' + item.n].quizPassed === true))
+        .map((item) => item.n);
+      if (!pending.length) return;
+      const message = `Quiz pendente nos módulos ${pending.join(', ')}. Você pode avançar sem concluí-los; a pendência afeta apenas a elegibilidade ao certificado. Deseja continuar?`;
+      if (!window.confirm(message)) event.preventDefault();
+    });
   }
 
   function initIndex() {
@@ -257,9 +288,10 @@
     const modules = DATA.modules;
     const list = $('#moduleList');
     if (!list) return;
+    bindPendingQuizWarnings(0);
     list.innerHTML = modules.map((module) => {
       const row = state['m' + module.n] || {};
-      const status = row.done === true ? 'Concluído nesta sessão' : row.quizScore !== undefined ? `Em andamento · quiz ${row.quizScore}/5` : 'Não iniciado';
+      const status = row.done === true ? 'Concluído nesta sessão' : row.quizPassed === true ? 'Quiz aprovado · caso/módulo pendente' : row.checkedQuiz === true ? `Visitado · quiz ${row.quizScore}/5 pendente` : row.visited === true ? 'Visitado · quiz pendente' : 'Não iniciado';
       return `<li class="module-row"><a href="modulos/modulo${module.n}.html"><span class="module-number">${module.n}</span><span><strong>${escapeHtml(module.title)}</strong><small>${status}</small></span></a></li>`;
     }).join('');
 
@@ -268,6 +300,12 @@
     const startDone = Boolean(state.autoavaliacaoInicial && state.autoavaliacaoInicial.complete === true);
     const endDone = Boolean(state.autoavaliacaoFinal && state.autoavaliacaoFinal.complete === true);
     const moduleCount = modules.filter((module) => state['m' + module.n] && state['m' + module.n].done === true).length;
+    const wasVisited = (module) => {
+      const row = state['m' + module.n] || {};
+      return row.visited === true || row.done === true || row.checkedQuiz === true || row.caseChecked === true;
+    };
+    const firstUnvisitedModule = modules.find((module) => !wasVisited(module));
+    const firstPendingModule = modules.find((module) => !(state['m' + module.n] && state['m' + module.n].done === true));
     const doneCount = moduleCount + Number(startDone) + Number(endDone) + Number(bookDone) + Number(examDone);
     const total = modules.length + 4;
     const bar = $('#progressBar');
@@ -281,15 +319,18 @@
       if (!startDone) {
         next.href = 'autoavaliacao.html';
         next.textContent = 'Começar: autoavaliação inicial →';
-      } else if (firstPendingModule) {
-        next.href = `modulos/modulo${firstPendingModule.n}.html`;
-        next.textContent = `Continuar: Módulo ${firstPendingModule.n} →`;
+      } else if (firstUnvisitedModule) {
+        next.href = `modulos/modulo${firstUnvisitedModule.n}.html`;
+        next.textContent = `Continuar: Módulo ${firstUnvisitedModule.n} →`;
       } else if (!endDone) {
         next.href = 'autoavaliacao.html#final';
         next.textContent = 'Continuar: autoavaliação final →';
       } else if (!bookDone) {
         next.href = 'book.html';
         next.textContent = 'Continuar: Book de aplicação →';
+      } else if (firstPendingModule) {
+        next.href = `modulos/modulo${firstPendingModule.n}.html`;
+        next.textContent = `Revisar Módulo ${firstPendingModule.n} · pendência para elegibilidade →`;
       } else if (!examDone) {
         next.href = 'mini-prova.html';
         next.textContent = 'Continuar: mini-prova →';

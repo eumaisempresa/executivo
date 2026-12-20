@@ -7,13 +7,13 @@
   const prefix = `euplus:executivo:draft:curso${sequence}:`;
   const steps = [
     ["autoavaliacao:initial:concluida", "avaliacoes/autoavaliacao.html#autoavaliacao-inicial", "Continuar: autoavaliação inicial →"],
-    ["modulo1:concluido", "modulos/modulo1.html", "Continuar: módulo 1 →"],
-    ["modulo2:concluido", "modulos/modulo2.html", "Continuar: módulo 2 →"],
-    ["modulo3:concluido", "modulos/modulo3.html", "Continuar: módulo 3 →"],
-    ["modulo4:concluido", "modulos/modulo4.html", "Continuar: módulo 4 →"],
-    ["modulo5:concluido", "modulos/modulo5.html", "Continuar: módulo 5 →"],
-    ["modulo6:concluido", "modulos/modulo6.html", "Continuar: módulo 6 →"],
-    ["modulo7:concluido", "modulos/modulo7.html", "Continuar: módulo 7 →"],
+    ["modulo1:visitado", "modulos/modulo1.html", "Continuar: módulo 1 →", "modulo1:concluido"],
+    ["modulo2:visitado", "modulos/modulo2.html", "Continuar: módulo 2 →", "modulo2:concluido"],
+    ["modulo3:visitado", "modulos/modulo3.html", "Continuar: módulo 3 →", "modulo3:concluido"],
+    ["modulo4:visitado", "modulos/modulo4.html", "Continuar: módulo 4 →", "modulo4:concluido"],
+    ["modulo5:visitado", "modulos/modulo5.html", "Continuar: módulo 5 →", "modulo5:concluido"],
+    ["modulo6:visitado", "modulos/modulo6.html", "Continuar: módulo 6 →", "modulo6:concluido"],
+    ["modulo7:visitado", "modulos/modulo7.html", "Continuar: módulo 7 →", "modulo7:concluido"],
     ["autoavaliacao:final:concluida", "avaliacoes/autoavaliacao.html#autoavaliacao-final", "Continuar: autoavaliação final →"],
     ["book:concluido", "materiais/book.html", "Continuar: Book de aplicação →"],
     ["miniProva:concluida", "avaliacoes/mini-prova.html", "Continuar: mini-prova aplicada →"],
@@ -22,13 +22,33 @@
   const get = (key) => {
     try { return sessionStorage.getItem(key); } catch (_) { return null; }
   };
-  const next = steps.find(([key]) => get(`${prefix}${key}`) !== "true");
+  const isDone = ([key, , , legacyKey]) => get(`${prefix}${key}`) === "true" || (legacyKey && get(`${prefix}${legacyKey}`) === "true");
+  const next = steps.find((step) => !isDone(step));
   if (next) {
+    if (next[0] === "miniProva:concluida") {
+      const pendingCase = Array.from({ length: 7 }, (_, index) => index + 1)
+        .find((number) => get(`modulo${number}:atividadeConcluida`) !== "true" && get(`modulo${number}:concluido`) !== "true");
+      if (pendingCase) {
+        link.href = `modulos/modulo${pendingCase}.html`;
+        link.textContent = `Revisar módulo ${pendingCase} · caso pendente →`;
+        if (status) status.textContent = "Registre a resposta do caso antes da mini-prova. Quiz pendente afeta apenas a elegibilidade ao certificado.";
+        return;
+      }
+    }
     link.href = next[1];
     link.textContent = next[2];
     return;
   }
 
+  const pendingModule = Array.from({ length: 7 }, (_, index) => index + 1)
+    .find((number) => get(`${prefix}modulo${number}:concluido`) !== "true");
+  if (pendingModule) {
+    link.href = `modulos/modulo${pendingModule}.html`;
+    link.textContent = `Revisar módulo ${pendingModule} · caso pendente →`;
+    if (status) status.textContent = "O percurso foi visitado. Quiz pendente afeta apenas a elegibilidade ao certificado; revise o caso quando necessário.";
+    return;
+  }
+
   link.hidden = true;
-  if (status) status.textContent = "Curso concluído nesta sessão. O andamento não é salvo após encerrar o navegador.";
+  if (status) status.textContent = "Todas as atividades e avaliações estão registradas nesta sessão. Este curso não emite certificado individual.";
 })();
