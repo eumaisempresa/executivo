@@ -3,115 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#071522">
-  <meta name="description" content="Catálogo da formação aberta EU+ Executivo: dez cursos em sequência aprovada, com nove páginas curriculares disponíveis.">
-  <title>Catálogo de Cursos | EU⁺ Executivo</title>
-  <link rel="stylesheet" href="catalogo.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script src="backend-config.js" defer></script>
-  <script src="backend-client.js" defer></script>
-  <script src="catalogo.js" defer></script>
+  <meta name="description" content="EU⁺ Executivo está em desenvolvimento. A trilha ainda não está disponível para acesso público como percurso completo.">
+  <title>EU⁺ Executivo · Em desenvolvimento</title>
+  <style>
+    :root{color-scheme:light;--night:#071522;--ink:#172536;--muted:#5b6877;--gold:#b88a3d;--paper:#f7f5ef;--white:#fffefa}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{min-height:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+    .page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+    header{padding:22px clamp(22px,6vw,84px);background:var(--night);color:var(--white);border-bottom:1px solid rgba(184,138,61,.4)}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:inherit}
+    .mark{font:600 2rem/1 Georgia,serif;letter-spacing:-.04em}.mark sup{color:#d2aa64;font-size:.45em}
+    .brand-name{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.brand-sub{display:block;color:#bfc9d4;font-size:.68rem;letter-spacing:.08em;margin-top:3px}
+    main{display:grid;place-items:center;padding:72px 22px}
+    .notice{width:min(680px,100%);padding:clamp(30px,6vw,64px);background:var(--white);border:1px solid #e1ddd2;border-radius:20px;box-shadow:0 12px 36px rgba(23,37,54,.06);text-align:center}
+    .eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.notice h1{margin:18px 0 16px;font:600 clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif;color:var(--night)}
+    .notice p{margin:0 auto;max-width:520px;color:var(--muted);font-size:1.04rem}.status{display:inline-block;margin-top:28px;padding:8px 14px;border:1px solid #d7c39b;border-radius:999px;color:#765a25;background:#fbf7eb;font-size:.78rem;font-weight:750}
+    footer{padding:24px 22px 30px;text-align:center;color:#788492;font-size:.76rem}
+  </style>
 </head>
-<body class="catalogo">
-  <a class="pular-conteudo" href="#cursos">Pular para o catálogo</a>
-  <header class="cabecalho-catalogo">
-    <a class="marca-catalogo" href="index.html" aria-label="EU+ Executivo — catálogo de cursos">
-      <span class="marca-simbolo">EU<sup>+</sup></span>
-      <span class="marca-divisor" aria-hidden="true"></span>
-      <span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>ESCOLA DE LIDERANÇA</small></span>
-    </a>
-  </header>
-  <main>
-    <section class="hero-catalogo" aria-labelledby="titulo-catalogo">
-      <p class="sobretitulo">EU⁺ EXECUTIVO · APRENDIZAGEM ABERTA</p>
-      <h1 id="titulo-catalogo">Formação para liderar com mais intenção.</h1>
-      <p>Explore a sequência aprovada da formação. Cada página informa as atividades do curso e como o andamento é tratado.</p>
-      <a class="botao-catalogo" href="#cursos">Explorar os cursos <span aria-hidden="true">↓</span></a>
-    </section>
-    <section id="cursos" class="secao-cursos" aria-labelledby="titulo-cursos">
-      <div class="cabecalho-secao-catalogo">
-        <div><p class="sobretitulo">CATÁLOGO DE FORMAÇÃO</p><h2 id="titulo-cursos">Cursos disponíveis</h2></div>
-        <p>Conheça a sequência aprovada da trilha. Os cursos com materiais e páginas disponíveis podem ser acessados; o Curso 10 aparece somente pelo título.</p>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand" aria-label="EU⁺ Executivo">
+        <span class="mark" aria-hidden="true">EU<sup>+</sup></span>
+        <span><span class="brand-name">Executivo</span><span class="brand-sub">Trilha de Formação</span></span>
       </div>
-      <div id="listaCursos" class="grade-cursos" aria-live="polite">
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 19 H ESTIMADAS</p>
-          <h3>Liderança</h3>
-          <p>Fundamentos e prática para liderar pessoas e equipes: estratégia, desenvolvimento, comunicação, execução, mudança e ética, com exercícios e materiais de aplicação.</p>
-          <a href="cursos/lideranca/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 12 H 20 MIN ESTIMADAS</p>
-          <h3>Finanças e Estratégia</h3>
-          <p>Leitura de demonstrações financeiras, margem de contribuição, retorno, escolhas de crescimento e decisões sob incerteza.</p>
-          <a href="cursos/financas-estrategia/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 15 H ESTIMADAS</p>
-          <h3>Governança e Carreira</h3>
-          <p>Estrutura organizacional, governança, sucessão, marca executiva, rede de pares e decisões de carreira.</p>
-          <a href="cursos/governanca-carreira/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 10 H ESTIMADAS</p>
-          <h3>Operação de Vendas B2B</h3>
-          <p>Diagnóstico e estruturação de uma operação comercial B2B: mercado, perfil de cliente, equipe, funil, rotina de gestão, contratação e escala.</p>
-          <a href="cursos/operacao-vendas-b2b/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 10 H 10 MIN ESTIMADAS</p>
-          <h3>Planejamento e Indicadores</h3>
-          <p>Transformar estratégia em metas, indicadores, orçamento e rotina de acompanhamento, a partir de diagnóstico e revisão de resultados.</p>
-          <a href="cursos/planejamento-indicadores/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 7 H ESTIMADAS</p>
-          <h3>IA na Gestão Executiva</h3>
-          <p>Aplicação responsável de IA em tarefas executivas, prompts, análise de dados e cenários, comunicação, operação comercial, governança de riscos e pilotos com métricas de valor.</p>
-          <a href="cursos/ia-gestao-executiva/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 10 H ESTIMADAS</p>
-          <h3>Negociação e comunicação executiva</h3>
-          <p>Negociação estratégica, preparação de BATNA e ZOPA, concessões comerciais, comunicação executiva escrita e oral, reuniões, conversas difíceis e gestão de conflitos.</p>
-          <a href="cursos/negociacao-comunicacao-executiva/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 10 H ESTIMADAS</p>
-          <h3>Operações, compras e supply chain no varejo alimentar</h3>
-          <p>Curso para executivos que lideram ou se relacionam com operações, compras e logística no varejo e no atacado alimentar, onde estoque, perdas e custo de servir pesam na margem. Cada módulo traz objetivos, conteúdo, reflexão, quiz e estudo de caso com cálculo; o percurso começa e termina com uma autoavaliação.</p>
-          <a href="cursos/operacoes-compras-supply-chain-varejo-alimentar/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso">
-          <p class="etiqueta-curso">MATERIAL DISPONÍVEL · 10 H ESTIMADAS</p>
-          <h3>Gestão de mudança e cultura</h3>
-          <p>Estruture a adoção de mudanças organizacionais com diagnóstico de prontidão, coalizão de apoio, cultura, implantação, medição de benefícios e sustentação.</p>
-          <a href="cursos/gestao-mudanca-cultura/index.html" class="botao-catalogo">Acessar curso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="cartao-curso cartao-somente-titulo">
-          <h3>Dados e análise para decisão</h3>
-        </article>
-      </div>
-      <p class="nota-catalogo">Negociação e comunicação executiva (Curso 7), Operações, compras e supply chain no varejo alimentar (Curso 8) e Gestão de mudança e cultura (Curso 9) têm páginas curriculares e podem ser acessados sem código ou login Google. As respostas e o progresso ficam apenas na sessão atual; o cadastro opcional para salvar progresso ainda não está habilitado. O Curso 10, Dados e análise para decisão, permanece somente como título, sem link de conteúdo.</p>
-    </section>
-    <section class="painel-aberto" aria-label="Acesso aberto">
-      <h2>Acesso e andamento</h2>
-      <p><strong>Formação aberta, sem cobrança.</strong> Os Cursos 7, 8 e 9 podem ser acessados sem código ou login Google. O cadastro opcional para salvar progresso não está habilitado nesta integração; portanto, respostas e andamento ficam apenas na sessão atual.</p>
-      <p>Os Cursos 7, 8 e 9 não emitem certificado individual. O certificado de conclusão da trilha depende da conclusão das atividades e de consentimento explícito; o fluxo de emissão ainda não está habilitado nesta integração.</p>
-      <p>O Curso 10, Dados e análise para decisão, segue como título sem página curricular disponível.</p>
-    </section>
-  </main>
-  <footer class="rodape-catalogo">
-    <div class="rodape-hierarquia"><span>Ecossistema EU⁺</span><span aria-hidden="true">›</span><span>EU⁺ Empresa</span><span aria-hidden="true">›</span><strong>EU⁺ Executivo</strong></div>
-    <nav aria-label="Canais oficiais">
-      <a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Portal EU⁺ Empresa</a>
-      <a href="https://www.linkedin.com/company/eumaisempresa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/eumaisexecutivo/" target="_blank" rel="noopener noreferrer">Instagram · @eumaisexecutivo</a>
-      <a href="mailto:eumaisempresa@gmail.com">E-mail</a>
-    </nav>
-    <p>Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692 · registro em 22/09/2020</p>
-    <p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p>
-    <small>© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
-  </footer>
+    </header>
+    <main>
+      <section class="notice" aria-labelledby="titulo">
+        <div class="eyebrow">EU⁺ Executivo</div>
+        <h1 id="titulo">Em desenvolvimento</h1>
+        <p>A Trilha de Formação Executiva ainda está em desenvolvimento e não está disponível para acesso público como percurso completo.</p>
+        <span class="status">Percurso completo ainda não disponível</span>
+      </section>
+    </main>
+    <footer>
+      <p>Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692</p>
+      <p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade e proteção de dados (AILs)</a></p>
+      <p>Ecossistema EU⁺ · Trilhas de Formação</p>
+    </footer>
+  </div>
 </body>
 </html>
