@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "cursos" / "lideranca"
 DRAFT_COURSE = ROOT / "cursos" / "governanca-carreira"
 COURSE7 = ROOT / "cursos" / "negociacao-comunicacao-executiva"
+COURSE9 = ROOT / "cursos" / "gestao-mudanca-cultura"
 HTML_NS = "{http://www.w3.org/1999/xhtml}"
 
 
@@ -119,10 +120,11 @@ class SiteIntegrityTests(unittest.TestCase):
             ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva", "operacoes-compras-supply-chain-varejo-alimentar"],
             [item["slug"] for item in catalogue["cursos"][:8]],
         )
-        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:8]))
-        for item in catalogue["cursos"][:8]:
+        self.assertEqual("gestao-mudanca-cultura", catalogue["cursos"][8]["slug"])
+        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:9]))
+        for item in catalogue["cursos"][:9]:
             self.assertTrue((ROOT / item["url"]).is_file(), item["url"])
-        for item in catalogue["cursos"][8:]:
+        for item in catalogue["cursos"][9:]:
             self.assertFalse(item["disponivel"])
             self.assertEqual({"titulo", "disponivel"}, set(item))
         governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
@@ -566,6 +568,42 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("get(`modulo${number}:atividadeConcluida`)", continue_js)
         self.assertIn("caso pendente", continue_js)
         self.assertNotIn("quiz ou caso pendente", continue_js)
+
+
+    def test_course9_is_public_with_official_number_and_course10_remains_title_only(self):
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        course9 = next(item for item in catalogue["cursos"] if item.get("slug") == "gestao-mudanca-cultura")
+        self.assertEqual("Gestão de mudança e cultura", course9["titulo"])
+        self.assertTrue(course9["disponivel"])
+        self.assertEqual("cursos/gestao-mudanca-cultura/index.html", course9["url"])
+        self.assertIn('href="cursos/gestao-mudanca-cultura/index.html"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in (COURSE9 / "modulos").glob("modulo*.html")})
+        home = text_content(self.trees[COURSE9 / "index.html"])
+        self.assertIn("EU⁺ EXECUTIVO · CURSO 09", home)
+        self.assertIn("acesso sem código ou login google", home.lower())
+        self.assertIn("não emite certificado individual", home.lower())
+        for page in COURSE9.rglob("*.html"):
+            source = page.read_text(encoding="utf-8")
+            self.assertNotIn("noindex", source.lower(), page.relative_to(ROOT))
+            self.assertNotIn("Rascunho em revisão", source, page.relative_to(ROOT))
+            self.assertNotIn("não catalogado", source.lower(), page.relative_to(ROOT))
+        module = text_content(self.trees[COURSE9 / "modulos" / "modulo1.html"])
+        self.assertIn("MÍNIMO 3 de 5 (60%)", module)
+        self.assertIn("Você pode avançar com pendências", module)
+        self.assertIn("elegibilidade ao certificado", module)
+        exam_path = COURSE9 / "avaliacoes" / "mini-prova.html"
+        exam = exam_path.read_text(encoding="utf-8")
+        self.assertIn("MÍNIMO 7 de 10 (70%)", text_content(self.trees[exam_path]))
+        self.assertIn('href="https://www.asaas.com/000/c/sn1pse2obv3fpi7w"', exam)
+        self.assertIn('data-after-pass hidden', exam)
+        self.assertIn('class="action-button contribution-action"', exam)
+        self.assertIn('data-share-track', exam)
+        self.assertNotIn('disabled>Contribuição voluntária', exam)
+        self.assertIn("Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto.", exam)
+        self.assertIn(".contribution-option .contribution-action { width: 100%; margin-top: auto; }", (ROOT / "cursos" / "shared" / "course-draft.css").read_text(encoding="utf-8"))
+        self.assertIn("Dados e análise para decisão", catalogue["cursos"][9]["titulo"])
+        self.assertEqual({"titulo", "disponivel"}, set(catalogue["cursos"][9]))
+        self.assertFalse(catalogue["cursos"][9]["disponivel"])
 
 
 if __name__ == "__main__":

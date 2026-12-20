@@ -29,8 +29,8 @@ class PublicEntryCopyTests(unittest.TestCase):
         self.assertIn("apenas na sessão atual", html)
         self.assertIn("não emite certificado individual", course)
 
-        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 8)
-        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 2)
+        self.assertEqual(len(re.findall(r'href="cursos/[^" ]+/index\.html"', html)), 9)
+        self.assertEqual(len(re.findall(r'class="cartao-curso cartao-somente-titulo"', html)), 1)
         self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", html)
 
 

@@ -77,8 +77,13 @@
       "url": "cursos/operacoes-compras-supply-chain-varejo-alimentar/index.html"
     },
     {
+      "slug": "gestao-mudanca-cultura",
       "titulo": "Gestão de mudança e cultura",
-      "disponivel": false
+      "descricao": "Curso para estruturar a adoção de mudanças organizacionais: prontidão, coalizão de apoio, cultura, implantação, medição de benefícios e sustentação.",
+      "duracao": "10 h estimadas",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/gestao-mudanca-cultura/index.html"
     },
     {
       "titulo": "Dados e análise para decisão",
