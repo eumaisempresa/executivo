@@ -69,7 +69,12 @@
     },
     {
       "titulo": "Operações, compras e supply chain no varejo alimentar",
-      "disponivel": false
+      "disponivel": true,
+      "slug": "operacoes-compras-supply-chain-varejo-alimentar",
+      "descricao": "Curso para executivos que lideram ou se relacionam com operações, compras e logística no varejo e no atacado alimentar, onde estoque, perdas e custo de servir pesam na margem. Cada módulo traz objetivos, conteúdo, reflexão, quiz e estudo de caso com cálculo; o percurso começa e termina com uma autoavaliação.",
+      "duracao": "10 h estimadas",
+      "gratuito": true,
+      "url": "cursos/operacoes-compras-supply-chain-varejo-alimentar/index.html"
     },
     {
       "titulo": "Gestão de mudança e cultura",

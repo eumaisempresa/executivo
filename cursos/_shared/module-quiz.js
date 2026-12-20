@@ -1,0 +1,96 @@
+(() => {
+  const shuffle = (items) => {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  const arrangeBalanced = (questions) => {
+    const optionCount = questions[0]?.querySelectorAll(".quiz-option").length || 4;
+    const offset = Math.floor(Math.random() * optionCount);
+    questions.forEach((question, index) => {
+      const container = question.querySelector(".quiz-options");
+      const options = [...container.querySelectorAll(".quiz-option")];
+      const correct = options.find((label) => label.querySelector('input[data-correct="true"]'));
+      if (!correct || options.length < 2) {
+        shuffle(options).forEach((label) => container.appendChild(label));
+        return;
+      }
+      const target = (index + offset) % options.length;
+      const ordered = shuffle(options.filter((label) => label !== correct));
+      ordered.splice(target, 0, correct);
+      ordered.forEach((label) => container.appendChild(label));
+    });
+  };
+  const sessionSet = (key, value) => {
+    try { sessionStorage.setItem(key, value); } catch (_) { /* sessão indisponível */ }
+  };
+  const sessionGet = (key) => {
+    try { return sessionStorage.getItem(key); } catch (_) { return null; }
+  };
+  const sessionRemove = (key) => {
+    try { sessionStorage.removeItem(key); } catch (_) { /* sessão indisponível */ }
+  };
+
+  document.querySelectorAll("form.module-quiz").forEach((form) => {
+    const sequence = form.dataset.sequence;
+    const moduleNumber = form.dataset.module;
+    const storageKey = `euplus:executivo:draft:curso${sequence}:modulo${moduleNumber}`;
+    const caseAnswer = document.querySelector("[data-case-answer]");
+    const caseKey = `${storageKey}:respostaCaso`;
+    if (caseAnswer) {
+      caseAnswer.value = sessionGet(caseKey) || "";
+      caseAnswer.addEventListener("input", () => {
+        sessionSet(caseKey, caseAnswer.value);
+        sessionRemove(`${storageKey}:concluido`);
+      });
+    }
+
+    const questionSets = [...form.querySelectorAll(".quiz-question")];
+    arrangeBalanced(questionSets);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let score = 0;
+      let unanswered = false;
+      questionSets.forEach((question) => {
+        const selected = question.querySelector('input[type="radio"]:checked');
+        const feedback = question.querySelector(".question-feedback");
+        const correctInput = question.querySelector('input[data-correct="true"]');
+        const correctText = correctInput?.closest("label")?.querySelector(".option-copy")?.textContent || "";
+        const explanation = question.dataset.explanation || "";
+        if (!selected) {
+          unanswered = true;
+          feedback.textContent = "Selecione uma alternativa.";
+          return;
+        }
+        if (selected.dataset.correct === "true") {
+          score += 1;
+          feedback.textContent = `Correto. ${explanation}`;
+        } else {
+          feedback.textContent = `A resposta correta é “${correctText}”. ${explanation}`;
+        }
+      });
+      const result = form.querySelector(".quiz-result");
+      if (unanswered) {
+        result.textContent = "Responda às cinco questões para conferir o resultado.";
+        sessionRemove(`${storageKey}:concluido`);
+        return;
+      }
+      const threshold = Number(form.closest(".quiz-panel")?.dataset.quizThreshold || 4);
+      const passedQuiz = score >= threshold;
+      const answeredCase = Boolean(caseAnswer && caseAnswer.value.trim().length > 0);
+      if (passedQuiz && answeredCase) {
+        result.textContent = `Aprovado no quiz: ${score}/${questionSets.length}. Quiz e estudo de caso registrados nesta sessão.`;
+        sessionSet(`${storageKey}:concluido`, "true");
+      } else {
+        const quizText = passedQuiz ? `Quiz: ${score}/${questionSets.length}, aprovado.` : `Quiz: ${score}/${questionSets.length}; mínimo ${threshold}/${questionSets.length}.`;
+        const caseText = answeredCase ? "" : " Registre sua resposta ao caso para concluir a atividade.";
+        result.textContent = `${quizText}${caseText}`;
+        sessionRemove(`${storageKey}:concluido`);
+      }
+    });
+  });
+})();
