@@ -22,6 +22,12 @@
     .eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.notice h1{margin:18px 0 16px;font:600 clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif;color:var(--night)}
     .notice p{margin:0 auto;max-width:520px;color:var(--muted);font-size:1.04rem}.status{display:inline-block;margin-top:28px;padding:8px 14px;border:1px solid #d7c39b;border-radius:999px;color:#765a25;background:#fbf7eb;font-size:.78rem;font-weight:750}
     footer{padding:24px 22px 30px;text-align:center;color:#788492;font-size:.76rem}
+    @media (max-width: 360px) {
+      .page { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+      main { min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 48px 16px; }
+      .notice { min-width: 0; width: 100%; }
+      .notice h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); overflow-wrap: break-word; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
