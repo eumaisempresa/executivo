@@ -86,9 +86,11 @@
         }
       });
       const result = form.querySelector(".quiz-result");
-      const answeredCase = Boolean(caseAnswer && caseAnswer.value.trim().length > 0);
+      const caseMinimum = Number(caseAnswer?.dataset.minimumLength || caseAnswer?.getAttribute("minlength") || 1);
+      const caseLength = caseAnswer ? caseAnswer.value.trim().length : 0;
+      const answeredCase = Boolean(caseAnswer && caseLength >= caseMinimum);
       if (unanswered) {
-        result.textContent = "Responda às cinco questões para conferir o resultado.";
+        result.textContent = `Responda às ${questionSets.length} questões para conferir o resultado.`;
         sessionRemove(`${storageKey}:quizAprovado`);
         if (answeredCase) {
           sessionSet(`${storageKey}:atividadeConcluida`, "true");
@@ -114,7 +116,7 @@
         result.textContent = `Aprovado no quiz: ${score}/${questionSets.length}. Quiz e estudo de caso registrados nesta sessão. Você pode avançar; quizzes pendentes afetam apenas a elegibilidade ao certificado.`;
       } else {
         const quizText = passedQuiz ? `Quiz: ${score}/${questionSets.length}, aprovado.` : `Quiz: ${score}/${questionSets.length}; mínimo ${threshold}/${questionSets.length}.`;
-        const caseText = answeredCase ? "" : " Registre sua resposta ao caso para concluir a atividade.";
+        const caseText = answeredCase ? "" : caseAnswer ? ` Registre pelo menos ${caseMinimum} caracteres no estudo de caso para concluir a atividade.` : " Registre sua resposta ao caso para concluir a atividade.";
         result.textContent = `${quizText}${caseText} Você pode avançar sem aprovação; quiz pendente afeta apenas a elegibilidade ao certificado.`;
       }
     });

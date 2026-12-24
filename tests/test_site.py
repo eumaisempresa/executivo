@@ -69,7 +69,8 @@ class SiteIntegrityTests(unittest.TestCase):
                     if not value or urlsplit(value).scheme or value.startswith("//"):
                         continue
                     parts = urlsplit(value)
-                    target = (page.parent / unquote(parts.path)).resolve()
+                    resource_path = unquote(parts.path)
+                    target = (ROOT / resource_path.lstrip("/") if resource_path.startswith("/") else page.parent / resource_path).resolve()
                     self.assertTrue(target.is_file(), f"{page.relative_to(ROOT)} loads missing {value}")
 
     def test_legacy_course_assets_are_not_kept_loose_at_repository_root(self):
@@ -105,7 +106,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue((ROOT / "validar-certificado.html").is_file())
         self.assertIn("catalogo-cursos.json", (ROOT / "catalogo.js").read_text(encoding="utf-8"))
 
-    def test_catalogue_uses_approved_order_and_only_links_courses_with_materials(self):
+    def test_catalogue_uses_approved_order_and_links_all_ten_courses(self):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
         expected_titles = [
             "Liderança", "Finanças e Estratégia", "Governança e Carreira",
@@ -116,17 +117,19 @@ class SiteIntegrityTests(unittest.TestCase):
         ]
         self.assertEqual(expected_titles, [item["titulo"] for item in catalogue["cursos"]])
         self.assertEqual(10, len(catalogue["cursos"]))
+        self.assertEqual({"totalCursos": 10, "totalModulos": 70, "cargaHorariaEstimada": "117h30"}, catalogue["resumoTrilha"])
         self.assertEqual(
-            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva", "operacoes-compras-supply-chain-varejo-alimentar"],
-            [item["slug"] for item in catalogue["cursos"][:8]],
+            ["lideranca", "financas-estrategia", "governanca-carreira", "operacao-vendas-b2b", "planejamento-indicadores", "ia-gestao-executiva", "negociacao-comunicacao-executiva", "operacoes-compras-supply-chain-varejo-alimentar", "gestao-mudanca-cultura", "dados-analise-decisao"],
+            [item["slug"] for item in catalogue["cursos"]],
         )
         self.assertEqual("gestao-mudanca-cultura", catalogue["cursos"][8]["slug"])
-        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") for item in catalogue["cursos"][:9]))
-        for item in catalogue["cursos"][:9]:
+        self.assertTrue(all(item["disponivel"] and item.get("url") and item.get("descricao") and item.get("duracao") and item.get("gratuito") for item in catalogue["cursos"]))
+        root_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for item in catalogue["cursos"]:
             self.assertTrue((ROOT / item["url"]).is_file(), item["url"])
-        for item in catalogue["cursos"][9:]:
-            self.assertFalse(item["disponivel"])
-            self.assertEqual({"titulo", "disponivel"}, set(item))
+            self.assertIn(f'href="{item["url"]}"', root_html)
+        self.assertIn("117h30", root_html)
+        self.assertIn("carga horária total estimada", root_html.lower())
         governance = next(item for item in catalogue["cursos"] if item["slug"] == "governanca-carreira")
         self.assertIn("governança, sucessão", governance["descricao"].lower())
         self.assertIn("Governança e Carreira", text_content(self.trees[ROOT / governance["url"]]))
@@ -276,9 +279,12 @@ class SiteIntegrityTests(unittest.TestCase):
         content = text_content(home)
         self.assertIn("Status dos módulos", content)
         self.assertIn("Requisitos das autoavaliações", content)
-        for module in range(1, 9):
+        for module in range(1, 8):
             node = next((item for item in elements(home, "li") if item.attrib.get("data-status-modulo") == str(module)), None)
             self.assertIsNotNone(node, f"Module {module} needs an individual status row")
+        self.assertIsNone(next((item for item in elements(home, "li") if item.attrib.get("data-status-modulo") == "8"), None))
+        self.assertIn("Ética e Legado do Líder", content)
+        self.assertIn("complementar opcional", content.lower())
         js = (COURSE / "script.js").read_text(encoding="utf-8")
         self.assertIn("Progresso.moduloConcluido(numero)", js)
         self.assertIn("pendenciasCertificado", js)
@@ -292,7 +298,10 @@ class SiteIntegrityTests(unittest.TestCase):
         for number in range(1, 9):
             root = self.trees[COURSE / "modulos" / f"modulo{number}.html"]
             body = next(elements(root, "body"))
-            self.assertEqual(str(number), body.attrib.get("data-modulo"))
+            if number <= 7:
+                self.assertEqual(str(number), body.attrib.get("data-modulo"))
+            else:
+                self.assertIsNone(body.attrib.get("data-modulo"), "The optional page must not count toward course progress")
             self.assertIn("../style.css?v=popup-2026-12-10", [node.attrib.get("href") for node in elements(root, "link")])
             self.assertIn("../script.js?v=popup-2026-12-10", [node.attrib.get("src") for node in elements(root, "script")])
         js = (COURSE / "script.js").read_text(encoding="utf-8")
@@ -311,9 +320,13 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("formatarProgressoRemoto", js)
         self.assertIn("randomUUID", js)
 
-    def test_module_eight_prints_lesson_and_keeps_certificate_unavailable(self):
+    def test_module_eight_is_preserved_as_optional_material(self):
         module = self.trees[COURSE / "modulos" / "modulo8.html"]
         text = text_content(module)
+        body = next(elements(module, "body"))
+        self.assertIn("Material complementar opcional", text)
+        self.assertIn("fora das 17 horas curriculares", text)
+        self.assertIsNone(body.attrib.get("data-modulo"))
         self.assertIn("Imprimir / salvar esta aula", text)
         self.assertIn("Certificado não disponível nesta preparação.", text)
         self.assertNotIn("Verificar requisitos e acessar o certificado", text)
@@ -336,18 +349,21 @@ class SiteIntegrityTests(unittest.TestCase):
             "Fundamentos da Liderança e Gestão", "Autoconhecimento e Inteligência Emocional",
             "Estilos de Liderança e Flexibilidade", "Pensamento Estratégico e Visão",
             "Gestão de Pessoas e Desenvolvimento de Equipes", "Comunicação Eficaz e Influência",
-            "Liderando Mudanças", "Ética e Legado do Líder",
+            "Liderando Mudanças",
         ]
         index = self.trees[COURSE / "index.html"]
         certificate = self.trees[COURSE / "certificado.html"]
-        final_module = self.trees[COURSE / "modulos" / "modulo8.html"]
-        for title in expected:
+        supplement = self.trees[COURSE / "modulos" / "modulo8.html"]
+        for number, title in enumerate(expected, 1):
             self.assertIn(title, text_content(index))
-            self.assertIn(title, text_content(final_module))
+            self.assertIn(title, text_content(self.trees[COURSE / "modulos" / f"modulo{number}.html"]))
+        self.assertIn("Ética e Legado do Líder", text_content(index))
+        self.assertIn("Material complementar opcional", text_content(supplement))
         certificate_text = text_content(certificate)
         self.assertIn("Certificado não disponível", certificate_text)
         self.assertIn("não emite certificados", certificate_text)
         self.assertIn("sessionStorage", certificate_text)
+        self.assertIn("17 HORAS CURRICULARES", certificate_text.upper())
         self.assertNotIn("gerarCertificado", certificate_text)
 
     def test_support_materials_are_integrated_and_printable(self):
@@ -422,14 +438,16 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_module_hours_match_announced_total(self):
         hours = []
-        for number in range(1, 9):
+        for number in range(1, 8):
             page = (COURSE / "modulos" / f"modulo{number}.html").read_text(encoding="utf-8")
             match = re.search(r"Tempo estimado:</strong>\s*([0-9]+(?:[.,][0-9]+)?) horas", page)
             self.assertIsNotNone(match, f"Module {number} is missing its estimated duration")
             hours.append(float(match.group(1).replace(",", ".")))
-        self.assertEqual(19, sum(hours))
-        self.assertIn("19 horas", text_content(self.trees[COURSE / "index.html"]))
-        self.assertIn("19 HORAS ESTIMADAS", text_content(self.trees[COURSE / "certificado.html"]).upper())
+        self.assertEqual(17, sum(hours))
+        self.assertIn("17 horas curriculares", text_content(self.trees[COURSE / "index.html"]))
+        self.assertIn("17 HORAS CURRICULARES", text_content(self.trees[COURSE / "certificado.html"]).upper())
+        supplement = (COURSE / "modulos" / "modulo8.html").read_text(encoding="utf-8")
+        self.assertIn("2 horas (opcional; fora das 17 horas curriculares)", supplement)
 
     def test_existing_executive_courses_are_open_on_direct_routes(self):
         slugs = [
@@ -443,6 +461,7 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIn("enabled: false", config)
             self.assertIn("bridgeEnabled: false", config)
             self.assertIn("https://ails.eumaisempresa.com.br/privacidade/", config)
+            self.assertIn("privacyPolicyVersion: '1.7'", config)
             for page in course.rglob("*.html"):
                 source = page.read_text(encoding="utf-8")
                 self.assertNotIn("euplus-executivo-guest-gate.js", source, page.relative_to(ROOT))
@@ -479,7 +498,10 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertTrue(item["disponivel"])
         self.assertEqual("10 h estimadas", item["duracao"])
         self.assertEqual("cursos/negociacao-comunicacao-executiva/index.html", item["url"])
-        self.assertIn('href="cursos/negociacao-comunicacao-executiva/index.html"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        holding = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex, nofollow"', holding)
+        self.assertNotIn("Em desenvolvimento", holding)
+        self.assertIn('href="cursos/negociacao-comunicacao-executiva/index.html"', holding)
         self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in (course / "modulos").glob("modulo*.html")})
 
         data_text = (course / "curso-data.js").read_text(encoding="utf-8").strip()
@@ -570,13 +592,16 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertNotIn("quiz ou caso pendente", continue_js)
 
 
-    def test_course9_is_public_with_official_number_and_course10_remains_title_only(self):
+    def test_course9_is_public_with_official_number_and_course10_is_in_catalogue(self):
         catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
         course9 = next(item for item in catalogue["cursos"] if item.get("slug") == "gestao-mudanca-cultura")
         self.assertEqual("Gestão de mudança e cultura", course9["titulo"])
         self.assertTrue(course9["disponivel"])
         self.assertEqual("cursos/gestao-mudanca-cultura/index.html", course9["url"])
-        self.assertIn('href="cursos/gestao-mudanca-cultura/index.html"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        holding = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex, nofollow"', holding)
+        self.assertNotIn("Em desenvolvimento", holding)
+        self.assertIn('href="cursos/gestao-mudanca-cultura/index.html"', holding)
         self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in (COURSE9 / "modulos").glob("modulo*.html")})
         home = text_content(self.trees[COURSE9 / "index.html"])
         self.assertIn("EU⁺ EXECUTIVO · CURSO 09", home)
@@ -602,8 +627,88 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto.", exam)
         self.assertIn(".contribution-option .contribution-action { width: 100%; margin-top: auto; }", (ROOT / "cursos" / "shared" / "course-draft.css").read_text(encoding="utf-8"))
         self.assertIn("Dados e análise para decisão", catalogue["cursos"][9]["titulo"])
-        self.assertEqual({"titulo", "disponivel"}, set(catalogue["cursos"][9]))
-        self.assertFalse(catalogue["cursos"][9]["disponivel"])
+        self.assertTrue(catalogue["cursos"][9]["disponivel"])
+        self.assertEqual("14 h estimadas", catalogue["cursos"][9]["duracao"])
+        self.assertEqual("cursos/dados-analise-decisao/index.html", catalogue["cursos"][9]["url"])
+
+    def test_course10_is_complete_and_catalogued_without_search_indexing(self):
+        course10 = ROOT / "cursos" / "dados-analise-decisao"
+        module_paths = list((course10 / "modulos").glob("modulo*.html"))
+        self.assertEqual(set(range(1, 8)), {int(path.stem.removeprefix("modulo")) for path in module_paths})
+        home = self.trees[course10 / "index.html"]
+        home_text = text_content(home)
+        self.assertIn("Dados e análise para decisão", home_text)
+        self.assertIn("14 horas", home_text)
+        self.assertIn("Acesso aberto e gratuito", home_text)
+        self.assertIn("Não é necessário login, código ou pagamento", home_text)
+        self.assertNotIn("Rascunho curricular local", home_text)
+        robots = [node.attrib.get("content", "") for node in elements(home, "meta") if node.attrib.get("name") == "robots"]
+        self.assertIn("noindex,nofollow", robots)
+        for number in range(1, 8):
+            path = course10 / "modulos" / f"modulo{number}.html"
+            root = self.trees[path]
+            questions = [node for node in root.iter() if "quiz-question" in node.attrib.get("class", "").split()]
+            self.assertEqual(5, len(questions), path.name)
+            for question in questions:
+                options = [node for node in question.iter() if "quiz-option" in node.attrib.get("class", "").split()]
+                self.assertEqual(4, len(options), path.name)
+                self.assertEqual(1, sum(any(child.attrib.get("data-correct") == "true" for child in option.iter()) for option in options))
+                self.assertTrue(question.attrib.get("data-explanation", "").strip())
+            case = next((node for node in elements(root, "textarea") if node.attrib.get("data-case-answer") == "true"), None)
+            self.assertIsNotNone(case)
+            self.assertEqual("80", case.attrib.get("data-minimum-length"))
+            self.assertEqual("80", case.attrib.get("minlength"))
+            if number < 7:
+                self.assertIn("data-next-step", path.read_text(encoding="utf-8"))
+            else:
+                self.assertIn("../materiais/book.html", path.read_text(encoding="utf-8"))
+        module_positions = []
+        for number in range(1, 8):
+            root = self.trees[course10 / "modulos" / f"modulo{number}.html"]
+            for question in (node for node in root.iter() if "quiz-question" in node.attrib.get("class", "").split()):
+                options = [node for node in question.iter() if "quiz-option" in node.attrib.get("class", "").split()]
+                module_positions.append(next(i for i, option in enumerate(options) if any(child.attrib.get("data-correct") == "true" for child in option.iter())))
+        self.assertEqual(35, len(module_positions))
+        self.assertLessEqual(max(module_positions.count(i) for i in range(4)) - min(module_positions.count(i) for i in range(4)), 1)
+
+        book = self.trees[course10 / "materiais" / "book.html"]
+        entries = [node for node in elements(book, "textarea") if node.attrib.get("data-book-entry")]
+        self.assertEqual(7, len(entries))
+        self.assertTrue(all(node.attrib.get("minlength") == "80" for node in entries))
+        self.assertIsNotNone(next((node for node in elements(book, "button") if node.attrib.get("id") == "validate-book"), None))
+        self.assertIn("Imprimir / salvar em PDF", text_content(book))
+        exam = self.trees[course10 / "avaliacoes" / "mini-prova.html"]
+        exam_questions = [node for node in exam.iter() if "quiz-question" in node.attrib.get("class", "").split()]
+        self.assertEqual(10, len(exam_questions))
+        self.assertIn('data-quiz-threshold="7"', (course10 / "avaliacoes" / "mini-prova.html").read_text(encoding="utf-8"))
+        self.assertEqual("150", next(node for node in elements(exam, "textarea") if node.attrib.get("id") == "aplicacao").attrib.get("minlength"))
+        self.assertEqual("80", next(node for node in elements(exam, "textarea") if node.attrib.get("id") == "justificativa").attrib.get("minlength"))
+        exam_positions = []
+        for question in exam_questions:
+            options = [node for node in question.iter() if "quiz-option" in node.attrib.get("class", "").split()]
+            exam_positions.append(next(i for i, option in enumerate(options) if any(child.attrib.get("data-correct") == "true" for child in option.iter())))
+            self.assertTrue(question.attrib.get("data-explanation", "").strip())
+        self.assertLessEqual(max(exam_positions.count(i) for i in range(4)) - min(exam_positions.count(i) for i in range(4)), 1)
+        self.assertIn("https://www.asaas.com/000/c/sn1pse2obv3fpi7w", (course10 / "avaliacoes" / "mini-prova.html").read_text(encoding="utf-8"))
+        self.assertIn("data-share-track", (course10 / "avaliacoes" / "mini-prova.html").read_text(encoding="utf-8"))
+
+        content = (course10 / "conteudo.md").read_text(encoding="utf-8")
+        self.assertEqual(7, len(re.findall(r"^## Módulo \d+ —", content, flags=re.MULTILINE)))
+        self.assertIn("14 horas", content)
+        self.assertIn("## Referências oficiais", content)
+        self.assertIn("https://www.ibge.gov.br/", content)
+        sources = self.trees[course10 / "fontes.html"]
+        self.assertGreaterEqual(len([node for node in elements(sources, "a") if node.attrib.get("href", "").startswith("https://")]), 6)
+        self.assertIn("sessionStorage", (ROOT / "cursos" / "shared" / "continue-course-dados.js").read_text(encoding="utf-8"))
+        catalogue = json.loads((ROOT / "catalogo-cursos.json").read_text(encoding="utf-8"))
+        self.assertTrue(catalogue["cursos"][9]["disponivel"])
+        self.assertEqual("dados-analise-decisao", catalogue["cursos"][9]["slug"])
+        self.assertEqual("14 h estimadas", catalogue["cursos"][9]["duracao"])
+        self.assertEqual({"totalCursos": 10, "totalModulos": 70, "cargaHorariaEstimada": "117h30"}, catalogue["resumoTrilha"])
+        root_html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="cursos/dados-analise-decisao/index.html"', root_html)
+        self.assertIn("70 módulos", root_html)
+        self.assertIn("117h30", root_html)
 
 
 if __name__ == "__main__":

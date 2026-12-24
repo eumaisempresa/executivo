@@ -1,4 +1,9 @@
 {
+  "resumoTrilha": {
+    "totalCursos": 10,
+    "totalModulos": 70,
+    "cargaHorariaEstimada": "117h30"
+  },
   "cursos": [
     {
       "courseId": "lideranca-executiva-001",
@@ -86,8 +91,13 @@
       "url": "cursos/gestao-mudanca-cultura/index.html"
     },
     {
+      "slug": "dados-analise-decisao",
       "titulo": "Dados e análise para decisão",
-      "disponivel": false
+      "descricao": "Formular perguntas decisórias, avaliar qualidade e vieses de dados, interpretar métricas, comparar alternativas e acompanhar decisões com responsabilidade.",
+      "duracao": "14 h estimadas",
+      "gratuito": true,
+      "disponivel": true,
+      "url": "cursos/dados-analise-decisao/index.html"
     }
   ]
 }

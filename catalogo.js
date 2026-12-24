@@ -37,6 +37,18 @@
       const resposta = await fetch('catalogo-cursos.json', { cache: 'no-store' });
       if (!resposta.ok) throw new Error('Catálogo indisponível');
       const dados = await resposta.json();
+      const resumo = dados.resumoTrilha;
+      if (resumo && typeof resumo === 'object') {
+        const indicadores = [
+          ['totalCursos', '[data-total-cursos]'],
+          ['totalModulos', '[data-total-modulos]'],
+          ['cargaHorariaEstimada', '[data-carga-estimada]'],
+        ];
+        for (const [campo, seletor] of indicadores) {
+          const no = document.querySelector(seletor);
+          if (no && resumo[campo] !== undefined && resumo[campo] !== null) no.textContent = String(resumo[campo]);
+        }
+      }
       const cursos = Array.isArray(dados.cursos) ? dados.cursos.filter((curso) => typeof curso.titulo === 'string' && curso.titulo.trim()) : [];
       if (!cursos.length) return;
       container.replaceChildren(...cursos.map(criarCartao));

@@ -53,9 +53,7 @@
         const raw = value[id], entry = object(raw);
         if (raw === true) { result[String(Number(id))] = { [key]: true }; return; }
         if (entry[key] !== true) return;
-        const item = { [key]: true };
-        ['text', 'response'].forEach((field) => { if (typeof entry[field] === 'string') item[field] = cleanString(entry[field], 5000); });
-        result[String(Number(id))] = item;
+        result[String(Number(id))] = { [key]: true };
       });
       return result;
     }
@@ -63,19 +61,9 @@
     Object.keys(rawAssessments).forEach((id) => {
       const raw = rawAssessments[id], entry = object(raw);
       if (!['mini-prova', 'disc', 'diagnostico'].includes(id) || !(raw === true || entry.concluida === true)) return;
-      const item = { concluida: true };
-      ['answer', 'justification'].forEach((field) => { if (typeof entry[field] === 'string') item[field] = cleanString(entry[field], 5000); });
-      if (entry.score !== undefined) {
-        const score = Number(entry.score);
-        if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error('Nota inválida.');
-        item.score = score;
-      }
-      assessments[id] = item;
+      assessments[id] = { concluida: true };
     });
     const result = { modulos: flags(source.modulos || source.modules, 'concluido'), books: flags(source.books, 'concluido'), avaliacoes: assessments };
-    Object.keys(result.books).forEach((id) => { const item = result.books[id]; if (!item.text && item.response) item.text = item.response; });
-    if (source.booksText !== undefined) result.booksText = cleanString(source.booksText, 5000);
-    if (source.evidences !== undefined) result.evidences = cleanString(source.evidences, 5000);
     if (source.gestorProfileComplete === true) result.gestorProfileComplete = true;
     return result;
   }

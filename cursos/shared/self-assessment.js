@@ -4,6 +4,9 @@
   const get = (key) => { try { return sessionStorage.getItem(key); } catch (_) { return null; } };
   const set = (key, value) => { try { sessionStorage.setItem(key, value); } catch (_) { /* sessão indisponível */ } };
   const remove = (key) => { try { sessionStorage.removeItem(key); } catch (_) { /* sessão indisponível */ } };
+  const allowedFor = (field) => field.dataset.allowedRatings
+    ? field.dataset.allowedRatings.split(",").map(Number)
+    : [1, 2, 3, 4, 5];
 
   ["initial", "final"].forEach((kind) => {
     const fields = [...document.querySelectorAll(`[data-rating="${kind}"]`)];
@@ -17,9 +20,11 @@
       });
     });
     document.querySelector(`[data-save-rating="${kind}"]`)?.addEventListener("click", () => {
-      const invalid = fields.find((field) => !/^[1-5]$/.test(field.value));
+      const invalid = fields.find((field) => !/^\d+$/.test(field.value) || !allowedFor(field).includes(Number(field.value)));
       if (invalid) {
-        result.textContent = "Preencha as sete notas com um número inteiro de 1 a 5.";
+        result.textContent = fields[0]?.dataset.allowedRatings
+          ? "Preencha as sete notas com 1, 3 ou 5."
+          : "Preencha as sete notas com um número inteiro de 1 a 5.";
         invalid.focus();
         remove(`${prefix}:${kind}:concluida`);
         return;

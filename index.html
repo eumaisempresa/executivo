@@ -5,53 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#071522">
-  <meta name="description" content="EU⁺ Executivo está em desenvolvimento. A trilha ainda não está disponível para acesso público como percurso completo.">
-  <title>EU⁺ Executivo · Em desenvolvimento</title>
-  <style>
-    :root{color-scheme:light;--night:#071522;--ink:#172536;--muted:#5b6877;--gold:#b88a3d;--paper:#f7f5ef;--white:#fffefa}
-    *,*::before,*::after{box-sizing:border-box}
-    html,body{min-height:100%}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
-    .page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-    header{padding:22px clamp(22px,6vw,84px);background:var(--night);color:var(--white);border-bottom:1px solid rgba(184,138,61,.4)}
-    .brand{display:inline-flex;align-items:center;gap:12px;color:inherit}
-    .mark{font:600 2rem/1 Georgia,serif;letter-spacing:-.04em}.mark sup{color:#d2aa64;font-size:.45em}
-    .brand-name{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.brand-sub{display:block;color:#bfc9d4;font-size:.68rem;letter-spacing:.08em;margin-top:3px}
-    main{display:grid;place-items:center;padding:72px 22px}
-    .notice{width:min(680px,100%);padding:clamp(30px,6vw,64px);background:var(--white);border:1px solid #e1ddd2;border-radius:20px;box-shadow:0 12px 36px rgba(23,37,54,.06);text-align:center}
-    .eyebrow{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.notice h1{margin:18px 0 16px;font:600 clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif;color:var(--night)}
-    .notice p{margin:0 auto;max-width:520px;color:var(--muted);font-size:1.04rem}.status{display:inline-block;margin-top:28px;padding:8px 14px;border:1px solid #d7c39b;border-radius:999px;color:#765a25;background:#fbf7eb;font-size:.78rem;font-weight:750}
-    footer{padding:24px 22px 30px;text-align:center;color:#788492;font-size:.76rem}
-    @media (max-width: 360px) {
-      .page { min-width: 0; grid-template-columns: minmax(0, 1fr); }
-      main { min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 48px 16px; }
-      .notice { min-width: 0; width: 100%; }
-      .notice h1 { font-size: clamp(1.75rem, 8vw, 2.1rem); overflow-wrap: break-word; }
-    }
-  </style>
+  <meta name="description" content="Trilha de Formação Executiva EU+: 10 cursos, 70 módulos e carga horária total estimada de 117h30. Conteúdo aberto e gratuito.">
+  <title>EU⁺ Executivo · Trilha de Formação Executiva</title>
+  <link rel="stylesheet" href="catalogo.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .resumo-trilha{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+    .resumo-trilha>div{min-width:130px;padding:.85rem 1rem;border:1px solid #ffffff38;border-radius:8px;background:#ffffff0b}
+    .resumo-trilha strong{display:block;color:#f0d8ad;font:600 1.65rem/1.1 Georgia,serif}
+    .resumo-trilha span{display:block;margin-top:.35rem;color:#e1e9ec;font-size:.8rem}
+    @media(max-width:520px){.resumo-trilha{gap:.6rem}.resumo-trilha>div{min-width:0;flex:1 1 28%;padding:.7rem}.resumo-trilha strong{font-size:1.3rem}}
+  </style>
+  <script src="catalogo.js" defer></script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="brand" aria-label="EU⁺ Executivo">
-        <span class="mark" aria-hidden="true">EU<sup>+</sup></span>
-        <span><span class="brand-name">Executivo</span><span class="brand-sub">Trilha de Formação</span></span>
+  <a class="pular-conteudo" href="#cursos">Pular para os cursos</a>
+  <header class="cabecalho-catalogo">
+    <a class="marca-catalogo" href="index.html" aria-label="EU⁺ Executivo — início">
+      <span class="marca-simbolo">EU<sup>+</sup></span>
+      <span class="marca-divisor" aria-hidden="true"></span>
+      <span class="marca-texto"><span class="marca-frente">EXECUTIVO</span><small>TRILHA DE FORMAÇÃO</small></span>
+    </a>
+  </header>
+  <main>
+    <section class="hero-catalogo" aria-labelledby="titulo-principal">
+      <p class="sobretitulo">ECOSSISTEMA EU⁺ · FORMAÇÃO EXECUTIVA</p>
+      <h1 id="titulo-principal">Decisões melhores. Liderança responsável.</h1>
+      <p>Dez cursos para desenvolver competências executivas — da liderança e estratégia à análise de dados para decisão. O conteúdo está disponível sem login, código ou passe; nenhum pagamento é exigido.</p>
+      <div class="resumo-trilha" aria-label="Resumo da trilha">
+        <div><strong data-total-cursos>10</strong><span>cursos</span></div>
+        <div><strong data-total-modulos>70</strong><span>módulos curriculares</span></div>
+        <div><strong data-carga-estimada>117h30</strong><span>carga horária total estimada</span></div>
       </div>
-    </header>
-    <main>
-      <section class="notice" aria-labelledby="titulo">
-        <div class="eyebrow">EU⁺ Executivo</div>
-        <h1 id="titulo">Em desenvolvimento</h1>
-        <p>A Trilha de Formação Executiva ainda está em desenvolvimento e não está disponível para acesso público como percurso completo.</p>
-        <span class="status">Percurso completo ainda não disponível</span>
-      </section>
-    </main>
-    <footer>
-      <p>Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692</p>
-      <p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade e proteção de dados (AILs)</a></p>
-      <p>Ecossistema EU⁺ · Trilhas de Formação</p>
-    </footer>
-  </div>
+    </section>
+    <section class="secao-cursos" id="cursos" aria-labelledby="titulo-cursos">
+      <div class="cabecalho-secao-catalogo">
+        <div><p class="sobretitulo">10 CURSOS · 7 MÓDULOS CADA</p><h2 id="titulo-cursos">Explore a trilha</h2></div>
+        <p>Escolha um tema para abrir o curso correspondente. As durações individuais e o total da trilha são estimativas de estudo e prática, não prazos obrigatórios.</p>
+      </div>
+      <div class="grade-cursos" id="listaCursos">
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 19 h</p><h3>Liderança</h3><p>Fundamentos e prática para liderar pessoas e equipes: estratégia, desenvolvimento, comunicação, execução, mudança e ética, com exercícios e materiais de aplicação.</p><a class="botao-catalogo" href="cursos/lideranca/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 12 h 20 min</p><h3>Finanças e Estratégia</h3><p>Leitura de demonstrações financeiras, margem de contribuição, retorno, escolhas de crescimento e decisões sob incerteza.</p><a class="botao-catalogo" href="cursos/financas-estrategia/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 15 h</p><h3>Governança e Carreira</h3><p>Estrutura organizacional, governança, sucessão, marca executiva, rede de pares e decisões de carreira.</p><a class="botao-catalogo" href="cursos/governanca-carreira/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 10 h</p><h3>Operação de Vendas B2B</h3><p>Diagnóstico e estruturação de uma operação comercial B2B: mercado, perfil de cliente, equipe, funil, rotina de gestão, contratação e escala.</p><a class="botao-catalogo" href="cursos/operacao-vendas-b2b/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 10 h 10 min</p><h3>Planejamento e Indicadores</h3><p>Transformar estratégia em metas, indicadores, orçamento e rotina de acompanhamento, a partir de diagnóstico e revisão de resultados.</p><a class="botao-catalogo" href="cursos/planejamento-indicadores/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 7 h estimadas</p><h3>IA na Gestão Executiva</h3><p>Aplicação responsável de IA em tarefas executivas, análise de dados, comunicação, operação comercial, governança de riscos e pilotos com métricas de valor.</p><a class="botao-catalogo" href="cursos/ia-gestao-executiva/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 10 h estimadas</p><h3>Negociação e comunicação executiva</h3><p>Negociação estratégica, BATNA e ZOPA, concessões comerciais, comunicação executiva, reuniões, conversas difíceis e gestão de conflitos.</p><a class="botao-catalogo" href="cursos/negociacao-comunicacao-executiva/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 10 h estimadas</p><h3>Operações, compras e supply chain no varejo alimentar</h3><p>Estoque, perdas, compras e custo de servir em operações do varejo e do atacado alimentar.</p><a class="botao-catalogo" href="cursos/operacoes-compras-supply-chain-varejo-alimentar/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 10 h estimadas</p><h3>Gestão de mudança e cultura</h3><p>Estruturar a adoção de mudanças organizacionais: prontidão, coalizão de apoio, cultura, implantação, medição de benefícios e sustentação.</p><a class="botao-catalogo" href="cursos/gestao-mudanca-cultura/index.html">Acessar curso →</a></article>
+        <article class="cartao-curso"><p class="etiqueta-curso">CURSO GRATUITO · 14 h estimadas</p><h3>Dados e análise para decisão</h3><p>Formular perguntas decisórias, avaliar dados, descrever padrões, comparar alternativas e acompanhar decisões com responsabilidade.</p><a class="botao-catalogo" href="cursos/dados-analise-decisao/index.html">Acessar curso →</a></article>
+      </div>
+      <p class="nota-catalogo">A carga horária total estimada considera os dez cursos. Cada curso contém sete módulos curriculares.</p>
+    </section>
+    <section class="painel-aberto" aria-labelledby="acesso-aberto">
+      <h2 id="acesso-aberto">Acesso aberto e progresso local</h2>
+      <p>Os cursos são gratuitos e não exigem login, código ou passe para estudar. Nesta versão, respostas e progresso ficam localmente no navegador; salvamento online e emissão ou validação de certificados não estão ativos.</p>
+      <p>Quando esses fluxos forem habilitados, salvar progresso e solicitar certificado exigirão cadastro com e-mail verificado e consentimentos próprios, separados por finalidade, conforme a <a href="https://ails.eumaisempresa.com.br/privacidade/">política única de privacidade e proteção de dados (AILs)</a>. A certificação não está disponível nesta versão.</p>
+    </section>
+  </main>
+  <footer class="rodape-catalogo">
+    <div class="rodape-hierarquia" aria-label="Hierarquia institucional"><span>Ecossistema EU⁺</span><span aria-hidden="true">›</span><span>EU⁺ Empresa</span><span aria-hidden="true">›</span><strong>EU⁺ Executivo</strong></div>
+    <p>Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692</p>
+    <nav aria-label="Links institucionais">
+      <a href="https://ails.eumaisempresa.com.br/privacidade/">Privacidade e proteção de dados (AILs)</a>
+      <a href="https://www.eumaisempresa.com.br">Ecossistema EU⁺</a>
+      <a href="https://trilhas.eumaisempresa.com.br/empreender/">Empreender</a>
+      <a href="https://trilhas.eumaisempresa.com.br/negocio/">Negócio</a>
+      <a href="https://trilhas.eumaisempresa.com.br/gestor/">Gestor</a>
+      <a href="https://trilhas.eumaisempresa.com.br/vida/">Vida</a>
+      <a href="https://trilhas.eumaisempresa.com.br/missao/">Missão</a>
+    </nav>
+    <small>© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
+  </footer>
 </body>
 </html>

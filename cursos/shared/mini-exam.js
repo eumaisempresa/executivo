@@ -60,7 +60,7 @@
       });
       const result = form.querySelector(".quiz-result");
       if (unanswered) {
-        result.textContent = "Responda às cinco questões.";
+        result.textContent = `Responda às ${questions.length} questões.`;
         safeRemove(key);
         hideAfterPass();
         return;

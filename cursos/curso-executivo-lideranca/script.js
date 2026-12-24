@@ -7,7 +7,7 @@
   const SYNC_IDENTITY_KEY = 'euplus.executivo.sync-identity.v1';
   const PROMPTED_MODULES_KEY = 'euplus.executivo.signup-prompted-modules.v1';
   const COURSE_ID = 'lideranca-executiva-001';
-  const TOTAL_MODULOS = 8;
+  const TOTAL_MODULOS = 7;
   const LIMIAR_APROVACAO = 0.7;
   let syncTimer = null;
   let syncChain = Promise.resolve();

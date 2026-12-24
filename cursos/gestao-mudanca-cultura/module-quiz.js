@@ -75,7 +75,7 @@
       });
       const result = form.querySelector(".quiz-result");
       if (unanswered) {
-        result.textContent = "Responda às cinco questões para conferir o resultado.";
+        result.textContent = `Responda às ${questionSets.length} questões para conferir o resultado.`;
         sessionRemove(`${storageKey}:concluido`);
         return;
       }

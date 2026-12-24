@@ -1,8 +1,12 @@
 # Catálogo EU⁺ Executivo
 
-Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne oito módulos, duas autoavaliações educativas e cinco materiais de apoio. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
+Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne sete módulos curriculares, duas autoavaliações educativas, cinco materiais de apoio e um complemento opcional de 2 horas. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
+
+A trilha completa reúne 10 cursos × 7 módulos (70 módulos) e carga horária total estimada de 117h30.
 
 O **Curso 7 — Negociação e comunicação executiva** fica em `cursos/negociacao-comunicacao-executiva/`, com conteúdo-fonte em Markdown e sete módulos gerados. O acesso ao curso é aberto, sem código. O modelo aprovado prevê cadastro opcional para salvar progresso e cadastro necessário ao solicitar certificado; o fluxo de salvamento opcional ainda não está habilitado nesta integração, então respostas e progresso ficam apenas na sessão do navegador. O Curso 7, isoladamente, não emite certificado. A habilitação do salvamento opcional é uma pendência de acesso cross-track, pois a sincronização compartilhada continua desligada; a integração acrescenta este curso sem alterar outros fluxos da trilha.
+
+O **Curso 10 — Dados e análise para decisão** está em `cursos/dados-analise-decisao/` e disponível no catálogo, com sete módulos, Book preenchível/imprimível, mini-prova aplicada e conteúdo-fonte em Markdown. Respostas e progresso ficam no `sessionStorage` desta sessão; a carga individual estimada permanece em 14 horas.
 
 ## Abrir o curso localmente
 
@@ -23,7 +27,7 @@ python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -v
 ```
 
-A verificação cobre os caminhos antigos e novos, os links internos, o catálogo, o estado desativado do Apps Script, os consentimentos, a recuperação por chave, as respostas dos quizzes e os requisitos do certificado. Para conferir a experiência de Liderança, abra os oito módulos, conclua os quizzes e as autoavaliações e confira o status na home do curso. Para validar o Curso 7, execute `python3 scripts/build_course7.py` antes dos testes; a reconstrução usa `Markdown`, listado em `requirements-dev.txt`.
+A verificação cobre os caminhos antigos e novos, os links internos, o catálogo, o estado desativado do Apps Script, os consentimentos, a recuperação por chave, as respostas dos quizzes e os requisitos do certificado. Para conferir a experiência de Liderança, abra os sete módulos curriculares, conclua os quizzes e as autoavaliações e confira o status na home; Ética e Legado é opcional. Para validar o Curso 7, execute `python3 scripts/build_course7.py` antes dos testes; a reconstrução usa `Markdown`, listado em `requirements-dev.txt`.
 
 ## Estrutura do projeto
 
@@ -59,7 +63,7 @@ Os cinco materiais ficam abertos, sem cadastro. Os guias e a apostila trazem ins
 
 ## Progresso e certificado
 
-O site salva localmente no navegador o progresso dos oito módulos, as notas dos quizzes e os resultados resumidos das autoavaliações. As respostas brutas não são enviadas ao servidor. Os registros locais podem desaparecer quando os dados do site forem apagados ou a navegação privada for encerrada. A retenção prevista para dados não permanentes é de 180 dias após a última atividade, mas não há expurgo ativo comprovado sem backend. O navegador separa o armazenamento por endereço de origem; portanto, o progresso em `github.io`, no domínio próprio e em `localhost` é independente.
+O site salva localmente no navegador o progresso dos sete módulos curriculares, as notas dos quizzes e os resultados resumidos das autoavaliações. As respostas brutas não são enviadas ao servidor. Os registros locais podem desaparecer quando os dados do site forem apagados ou a navegação privada for encerrada. A retenção prevista para dados não permanentes é de 180 dias após a última atividade, mas não há expurgo ativo comprovado sem backend. O navegador separa o armazenamento por endereço de origem; portanto, o progresso em `github.io`, no domínio próprio e em `localhost` é independente.
 
 A emissão de certificado está bloqueada enquanto não houver backend de validação ativo e testado. Não há emissão, impressão ou exportação de certificado local nem registro permanente falso. A página de consulta e a emissão com serial controlado estão preparadas, mas precisam do Apps Script ativo e de testes. O estado enviado pelo navegador também não comprova, sozinho, que uma pessoa respondeu de forma legítima; uma certificação com prova forte exige validação das atividades no servidor. As autoavaliações são exercícios educativos, não instrumentos psicométricos validados.
 
