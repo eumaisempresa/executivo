@@ -68,6 +68,11 @@
     return result;
   }
   function validCourse(courseId) { return /^curso-[0-9]{2}$/.test(cleanString(courseId, 120)); }
+  function finalEvaluationPassed(markers) {
+    const source = object(markers);
+    const percent = Number(source.finalEvaluationPercent ?? source.avaliacaoFinalPercentual ?? source.finalScorePercent);
+    return Number.isFinite(percent) && percent >= 70;
+  }
   function payloadBase(sessionToken, frontId, courseId) {
     return { sessionToken: cleanString(sessionToken, 240), frontId: cleanString(frontId, 40), courseId: cleanString(courseId, 120) };
   }
@@ -313,11 +318,7 @@
       if (settings.frontId === 'executivo') return Promise.reject(new Error('A frente Executiva ainda não oferece catálogo curricular nem emissão de certificados.'));
       const cleanName = cleanString(printedName, 120), clean = whitelistProgress(derivedMarkers);
       if (cleanName.split(/\s+/).filter(Boolean).length < 2) return Promise.reject(new Error('Informe o nome completo para o certificado.'));
-      if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser solicitado após conclusão derivada das atividades.'));
-      const requiredAssessments = ['mini-prova'];
-      const expected = Array.from({ length: 7 }, (_, index) => clean.modulos[String(index + 1)]?.concluido === true).every(Boolean)
-        && Object.keys(clean.books).length > 0 && requiredAssessments.every((id) => clean.avaliacoes[id]?.concluida === true);
-      if (!expected) return Promise.reject(new Error('Certificado só pode ser solicitado após todas as atividades obrigatórias.'));
+      if (!derivedMarkers || !finalEvaluationPassed(derivedMarkers)) return Promise.reject(new Error('Certificado exige avaliação final com aproveitamento mínimo de 70%.'));
       if (settings.frontId === 'gestor' && courseId === 'curso-06' && clean.gestorProfileComplete !== true) return Promise.reject(new Error('Certificado Gestor curso-06 exige o perfil especial concluído.'));
       return saveCourseProgress(courseId, clean).then(() => call(API_ROUTE_BY_METHOD.issueCourseCertificate, Object.assign(coursePayload(courseId), { printedName: cleanName, certificateConsent: true })));
     }
@@ -326,10 +327,7 @@
       if (settings.frontId === 'executivo') return Promise.reject(new Error('A frente Executiva ainda não oferece catálogo curricular nem emissão de certificados.'));
       const cleanName = cleanString(printedName, 120), token = cleanString(accessToken, 4096), clean = whitelistProgress(derivedMarkers);
       if (cleanName.split(/\s+/).filter(Boolean).length < 2 || !token || !validCourse(courseId)) return Promise.reject(new Error('Nome completo, passe de acesso e curso válidos são necessários.'));
-      if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser solicitado após conclusão derivada das atividades.'));
-      const moduleComplete = Array.from({ length: 7 }, (_, index) => clean.modulos[String(index + 1)]?.concluido === true).every(Boolean);
-      const booksComplete = Object.keys(clean.books).length > 0 && Object.keys(clean.books).length === Object.keys(clean.modulos).length;
-      if (!moduleComplete || !booksComplete || !clean.avaliacoes['mini-prova']?.concluida) return Promise.reject(new Error('Módulos, Books e mini-prova precisam estar concluídos.'));
+      if (!derivedMarkers || !finalEvaluationPassed(derivedMarkers)) return Promise.reject(new Error('Certificado exige avaliação final com aproveitamento mínimo de 70%.'));
       return transport.request(API_ROUTE_BY_METHOD.issueGuestCourseCertificate, { accessToken: token, frontId: settings.frontId, courseId: cleanString(courseId, 120), printedName: cleanName, progress: clean, certificateConsent: true });
     }
     function validateCourseCertificate(serial) { return transport.request('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
