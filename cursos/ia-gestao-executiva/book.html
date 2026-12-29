@@ -26,7 +26,7 @@
     <p>Registre uma evidência aplicada por módulo. Os prompts deste Book organizam os conceitos e exercícios já presentes nos sete módulos; não substituem a revisão humana. Cada resposta precisa ter pelo menos 80 caracteres.</p>
     <div class="card">
       <b>Como usar</b>
-      <p>Escreva com suas palavras e use somente informações públicas ou anonimizadas. Não inclua dados pessoais, confidenciais ou de clientes. As respostas ficam apenas na sessão atual deste navegador; fechar a sessão apaga o andamento. Use “Imprimir / Exportar PDF” para guardar uma cópia por sua conta.</p>
+      <p>Escreva com suas palavras e use somente informações públicas ou anonimizadas. Não inclua dados pessoais, confidenciais ou de clientes. Sem consentimento de salvamento em conta, as respostas ficam neste navegador; você pode autorizar essa opção no painel de acesso. Use “Imprimir / Exportar PDF” para guardar uma cópia por sua conta.</p>
     </div>
     <form id="bookForm" novalidate>
       <section class="card book-entry">
@@ -89,7 +89,7 @@
       <a class="btn" href="index.html">Voltar ao índice do curso</a>
     </div>
   </main>
-  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Respostas deste Book permanecem somente na sessão atual.</footer>
+  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Sem consentimento de salvamento em conta, as respostas ficam neste navegador; você pode autorizar essa opção no painel de acesso.</footer>
   <script src="curso.js"></script>
   <script>
     (() => {
@@ -116,7 +116,7 @@
         field.addEventListener('input', () => {
           updateCount(field);
           saveDraft();
-          status.textContent = 'Rascunho salvo nesta sessão. Valide novamente o Book ao terminar.';
+          status.textContent = 'Rascunho salvo neste navegador. Valide novamente o Book ao terminar.';
         });
       });
       if (saved.complete === true) status.textContent = 'Book concluído nesta sessão. Alterações exigem nova validação.';
@@ -137,5 +137,5 @@
       document.getElementById('printBook').addEventListener('click', () => window.print());
     })();
   </script>
-</body>
+<script src="../../euplus-sync-page-loader.js?v=20261229-v22" defer></script></body>
 </html>

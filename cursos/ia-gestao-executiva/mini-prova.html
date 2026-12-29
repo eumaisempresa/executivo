@@ -18,7 +18,7 @@
   <main>
     <span class="tag">AVALIAÇÃO · CURSO 6</span>
     <h1>Mini-prova — IA na Gestão Executiva</h1>
-    <p>A prova reúne conceitos e situações dos sete módulos. Para aprovação, acerte pelo menos 7 de 10 questões (70%) e apresente as duas evidências escritas mínimas. O preenchimento fica somente nesta sessão. Não inclua dados pessoais, confidenciais ou de clientes.</p>
+    <p>A prova reúne conceitos e situações dos sete módulos. Para aprovação, acerte pelo menos 7 de 10 questões (70%) e apresente as duas evidências escritas mínimas. Sem cadastro e consentimento de salvamento, o preenchimento fica nesta sessão do navegador; com ambos, pode ser sincronizado na conta. Não inclua dados pessoais, confidenciais ou de clientes.</p>
     <section id="lock" class="card" hidden>
       <b>Etapas anteriores pendentes</b>
       <p>Conclua os sete módulos e valide o Book preenchível antes de iniciar a mini-prova.</p>
@@ -54,7 +54,7 @@
     </section>
     <div class="card no-print"><a class="btn" href="book.html">Revisar o Book</a> <a class="btn" href="index.html">Voltar ao índice do curso</a></div>
   </main>
-  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Resultado e respostas permanecem somente na sessão atual.</footer>
+  <footer class="mu">EU⁺ · Formação aberta, sem cobrança. Sem consentimento de salvamento em conta, resultado e respostas ficam neste navegador; você pode autorizar essa opção no painel de acesso.</footer>
   <script src="curso.js"></script>
   <script>
     (() => {
@@ -145,7 +145,7 @@
         results.hidden = false;
         results.textContent = passed ? `Resultado desta sessão: ${score}/10. Aprovada: mínimo de 7/10 (70%) e evidências escritas válidas.` : `Resultado desta sessão: ${score}/10. Ainda não aprovada: o mínimo é 7/10 (70%). Revise os feedbacks e tente novamente.`;
         passedBox.hidden = !passed;
-        document.getElementById('examStatus').textContent = passed ? 'Aprovação registrada somente nesta sessão. Nenhum certificado é emitido nesta frente.' : 'A evidência escrita foi registrada nesta sessão; revise os feedbacks antes de tentar novamente.';
+        document.getElementById('examStatus').textContent = passed ? 'Aprovação registrada nesta sessão; com cadastro e consentimento de salvamento, o andamento pode ser sincronizado na conta. Nenhum certificado é emitido nesta frente.' : 'A evidência escrita foi registrada nesta sessão; revise os feedbacks antes de tentar novamente.';
       });
       document.getElementById('shareCourse').addEventListener('click', async () => {
         const shareStatus = document.getElementById('shareStatus');
@@ -166,5 +166,5 @@
       });
     })();
   </script>
-</body>
+<script src="../../euplus-sync-page-loader.js?v=20261229-v22" defer></script></body>
 </html>

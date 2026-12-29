@@ -15,7 +15,7 @@
   <p>Registre uma evidência aplicada para cada módulo. Cada resposta deve ter pelo menos <strong>80 caracteres</strong> e explicar seu raciocínio, a decisão ou a próxima ação.</p>
   <section class="panel no-print">
     <h2>Como preencher</h2>
-    <p>Use situações fictícias, públicas ou anonimizadas. Não inclua dados pessoais, confidenciais, de clientes ou de colaboradores. As respostas ficam somente na sessão atual do navegador; para guardar uma cópia, use “Imprimir / Exportar PDF”.</p>
+    <p>Use situações fictícias, públicas ou anonimizadas. Não inclua dados pessoais, confidenciais, de clientes ou de colaboradores. Sem consentimento de salvamento, as respostas ficam neste navegador; com cadastro e consentimento, podem ser sincronizadas na conta. Para guardar uma cópia, use “Imprimir / Exportar PDF”.</p>
   </section>
   <form id="bookForm" novalidate>
     <section class="panel book-entry">
@@ -99,7 +99,7 @@
         state.book = { entries: getEntries(), complete: false };
         delete state.miniProva;
       });
-      status.textContent = 'Rascunho salvo somente nesta sessão; valide novamente o Book ao terminar.';
+      status.textContent = 'Rascunho salvo nesta sessão do navegador; com cadastro e consentimento de salvamento, pode ser sincronizado na conta. Valide novamente o Book ao terminar.';
     });
   });
   updateCounts();
@@ -122,5 +122,5 @@
   document.getElementById('printBook').addEventListener('click', () => window.print());
 })();
 </script>
-</body>
+<script src="../../euplus-sync-page-loader.js?v=20261229-v22" defer></script></body>
 </html>

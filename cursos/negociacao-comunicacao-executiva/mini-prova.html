@@ -12,7 +12,7 @@
 <main>
   <p class="tag">AVALIAÇÃO FINAL · CURSO 7</p>
   <h1>Mini-prova — Negociação e comunicação executiva</h1>
-  <p>A mini-prova cobre os sete módulos. Para aprovação, responda às dez questões, acerte pelo menos <strong>7/10 (70%)</strong> e apresente as duas evidências escritas mínimas. Suas respostas ficam somente nesta sessão. Não inclua dados pessoais, confidenciais ou de clientes.</p>
+  <p>A mini-prova cobre os sete módulos. Para aprovação, responda às dez questões, acerte pelo menos <strong>7/10 (70%)</strong> e apresente as duas evidências escritas mínimas. Sem consentimento de salvamento, as respostas ficam nesta sessão do navegador; com cadastro e consentimento, podem ser sincronizadas na conta. Não inclua dados pessoais, confidenciais ou de clientes.</p>
   <section id="lock" class="panel" hidden>
     <h2>Etapas anteriores pendentes</h2>
     <p>Conclua os sete módulos, registre as autoavaliações inicial e final e valide o Book antes de iniciar a mini-prova.</p>
@@ -46,7 +46,7 @@
   </section>
   <section class="panel no-print"><a class="btn secondary" href="book.html">Revisar o Book</a> <a class="btn secondary" href="index.html">Voltar ao índice do curso</a></section>
 </main>
-<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita. As respostas ficam nesta sessão.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
+<footer class="site-footer"><p>EU⁺ · Formação aberta e gratuita. Sem consentimento de salvamento, as respostas ficam nesta sessão do navegador; com cadastro e consentimento, podem ser sincronizadas na conta.</p><nav aria-label="Outras frentes EU+"><a href="https://www.eumaisempresa.com.br" target="_blank" rel="noopener noreferrer">Ecossistema EU⁺</a><a href="https://trilhas.eumaisempresa.com.br/empreender/" target="_blank" rel="noopener noreferrer">EU⁺ Empreender</a><a href="https://trilhas.eumaisempresa.com.br/negocio/" target="_blank" rel="noopener noreferrer">EU⁺ Negócio</a><a href="https://trilhas.eumaisempresa.com.br/gestor/" target="_blank" rel="noopener noreferrer">EU⁺ Gestor</a><a href="https://trilhas.eumaisempresa.com.br/vida/" target="_blank" rel="noopener noreferrer">EU⁺ Vida</a><a href="https://trilhas.eumaisempresa.com.br/missao/" target="_blank" rel="noopener noreferrer">EU⁺ Missão</a></nav><p><a href="https://ails.eumaisempresa.com.br/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade AILs</a></p></footer>
 <script src="curso-data.js"></script>
 <script src="curso.js"></script>
 <script>
@@ -140,7 +140,7 @@
       : `Resultado desta sessão: ${score}/10. Ainda não aprovada; o mínimo é 7/10 (70%). Revise os feedbacks e tente novamente.`;
     passedBox.hidden = !passed;
     document.getElementById('examStatus').textContent = passed
-      ? 'Aprovação registrada somente nesta sessão. Este curso não emite certificado individual.'
+      ? 'Aprovação registrada nesta sessão; com cadastro e consentimento de salvamento, o andamento pode ser sincronizado na conta. Este curso não emite certificado individual.'
       : 'A evidência escrita foi registrada nesta sessão; revise os feedbacks antes de tentar novamente.';
     api.initIndex();
   });
@@ -164,5 +164,5 @@
   });
 })();
 </script>
-</body>
+<script src="../../euplus-sync-page-loader.js?v=20261229-v22" defer></script></body>
 </html>

@@ -13,7 +13,7 @@
   <p class="tag">CURSO 7 · AUTOAVALIAÇÃO</p>
   <h1>Autoavaliação de negociação e comunicação</h1>
   <p>Registre sua percepção antes do Módulo 1 e depois do Módulo 7. Use a mesma escala nas duas etapas; compare a evolução com suas respostas aos casos e às evidências do Book.</p>
-  <p class="callout">Esta é uma ferramenta educativa de reflexão, não um teste psicométrico validado nem uma avaliação de desempenho profissional. As respostas ficam apenas na sessão atual do navegador.</p>
+  <p class="callout">Esta é uma ferramenta educativa de reflexão, não um teste psicométrico validado nem uma avaliação de desempenho profissional. Sem consentimento de salvamento, as respostas ficam neste navegador; com cadastro e consentimento, podem ser sincronizadas na conta.</p>
 
   <section class="panel" aria-labelledby="scale-title">
     <h2 id="scale-title">Escala</h2>
@@ -115,7 +115,7 @@
       delete current.miniProva;
     });
     drawResult(result, score, previousScore);
-    status.textContent = 'Registrada somente nesta sessão.';
+    status.textContent = 'Registrada nesta sessão; com cadastro e consentimento de salvamento, pode ser sincronizada na conta.';
     api.initIndex();
   }
 
@@ -131,10 +131,10 @@
         delete current.miniProva;
       });
       document.getElementById(index === 0 ? 'initialResult' : 'finalResult').hidden = true;
-      document.getElementById(index === 0 ? 'initialStatus' : 'finalStatus').textContent = 'Rascunho salvo nesta sessão; registre novamente ao terminar.';
+      document.getElementById(index === 0 ? 'initialStatus' : 'finalStatus').textContent = 'Rascunho salvo neste navegador; registre novamente ao terminar.';
     });
   });
 })();
 </script>
-</body>
+<script src="../../euplus-sync-page-loader.js?v=20261229-v22" defer></script></body>
 </html>

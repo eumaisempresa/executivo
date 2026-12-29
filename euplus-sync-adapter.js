@@ -126,7 +126,8 @@
   function removeCertificateFacade() { if (root.EUPlusCertificateClient) { try { delete root.EUPlusCertificateClient; } catch (_) { root.EUPlusCertificateClient = undefined; } } }
   function mount() {
     installEvents(); removeCertificateFacade(); var rootNode = document.getElementById('euplus-sync-root');
-    if (!rootNode || rootNode.dataset.mounted === 'true') return; rootNode.dataset.mounted = 'true';
+    if (!rootNode) { rootNode = document.createElement('section'); rootNode.id = 'euplus-sync-root'; rootNode.setAttribute('aria-label', 'Acesso e andamento opcional'); var host = document.querySelector('main') || document.body; if (!host) return; host.appendChild(rootNode); }
+    if (rootNode.dataset.mounted === 'true') return; rootNode.dataset.mounted = 'true';
     if (!enabled) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas permanecem neste navegador. A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>'; return; }
     var bridge = root.EUPlusFrontStagingBridge || { getMode: function () { return 'temporary'; }, getLearningState: readState, replaceLearningState: replaceState, clearLearningState: clearState, normalizeLegacy: function (v) { return v || {}; }, getCourses: getCourses, getProgress: getProgress };
     var url = root.EUPlusMF_BRIDGE_URL || config.euplusMfBridgeUrl || '', origin = root.EUPlusMF_BRIDGE_ORIGIN || config.euplusMfBridgeOrigin || (function () { try { return new URL(url).origin; } catch (_) { return ''; } }());

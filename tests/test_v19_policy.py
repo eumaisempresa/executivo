@@ -22,7 +22,7 @@ class V19FrontendPolicyTests(unittest.TestCase):
             self.assertNotIn("todas as atividades obrigatórias", source)
             self.assertNotIn("Módulos, Books e mini-prova precisam estar concluídos", source)
 
-    def test_certificate_request_is_disabled_and_consent_is_unchecked(self):
+    def test_certificate_request_is_disabled_and_progress_sync_is_separate(self):
         for slug in SLUGS:
             source = (ROOT / "cursos" / slug / "certificado.html").read_text(encoding="utf-8")
             self.assertIn('id="consentimento-certificado" type="checkbox"', source)
@@ -31,7 +31,7 @@ class V19FrontendPolicyTests(unittest.TestCase):
             self.assertIn("mínimo de 70%", source)
             self.assertIn("módulos, quizzes, Books e atividades são opcionais", source)
             self.assertIn('disabled aria-disabled="true"', source)
-            self.assertIn("integração V19 permanece desligada", source)
+            self.assertIn("A integração de progresso em conta é opcional e depende de consentimento separado", source)
 
     def test_public_validation_reveals_only_first_name_and_date_with_public_consent(self):
         page = (ROOT / "validar-certificado.html").read_text(encoding="utf-8")

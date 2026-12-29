@@ -1,4 +1,4 @@
-/* EU+ Access UI — mantido para integração futura; não montar sem backend validado. */
+/* EU+ Access UI — cadastro e salvamento opcionais com consentimento explícito. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -21,8 +21,8 @@
     var s = storage || (typeof localStorage !== 'undefined' ? localStorage : null), key = ACCESS_KEY_PREFIX + text(frontId, 40);
     return {
       read: function () { if (!s) return null; try { var v = JSON.parse(s.getItem(key) || 'null'); return v && v.frontId === frontId && v.accessToken ? v : null; } catch (_) { return null; } },
-      write: function (v) { if (s) s.setItem(key, JSON.stringify({ frontId: frontId, accessToken: text(v && v.accessToken, 4096), expiresAt: text(v && v.expiresAt, 80) })); },
-      clear: function () { if (s) s.removeItem(key); }
+      write: function (v) { if (!s) return false; try { var token = text(v && v.accessToken, 4096); if (!token) return false; s.setItem(key, JSON.stringify({ frontId: frontId, accessToken: token, expiresAt: text(v && v.expiresAt, 80) })); return true; } catch (_) { return false; } },
+      clear: function () { if (s) { try { s.removeItem(key); } catch (_) {} } }
     };
   }
   function clearClientSession(client) {
@@ -147,11 +147,14 @@
   }
   function mount(options) {
     var o = options || {}, root = o.root, client = o.client || null;
-    var coordinator = createCoordinator(o), doc, target;
+    var coordinator = createCoordinator(o), doc, target, access;
     if (!root || typeof root.appendChild !== 'function') throw new Error('root é obrigatório.');
     root.innerHTML = '';
     doc = root.ownerDocument;
     target = o.eventTarget || (doc && doc.defaultView) || null;
+    var storage = null;
+    try { storage = doc && doc.defaultView && doc.defaultView.sessionStorage; } catch (_) {}
+    access = accessStore(o.storage || storage, text(o.frontId, 40));
     var panel = doc.createElement('section');
     panel.className = 'euplus-sync-panel euplus-access-panel';
     panel.setAttribute('aria-labelledby', 'euplus-sync-title');
@@ -182,6 +185,7 @@
       // Compatibilidade documental: coordinator.optOut(); client.setOptIn(false)
       clearLocalState();
       clearClientSession(client);
+      if (access) access.clear();
       loggedIn = false; accountIdentity = null;
       resetForms(); showEntry();
       emitAccessMode('temporary', '', false);
@@ -191,6 +195,8 @@
       var r = obj(result), resultState = obj(r.state), clientState = client && typeof client.getAccountState === 'function' ? obj(client.getAccountState()) : {}, state = Object.assign({}, clientState, resultState), canSync = state.saveProgressConsent === true || r.saveProgressConsent === true;
       var identity = text(r.accountId || r.accountEmail || r.email || (client && typeof client.getSessionToken === 'function' ? client.getSessionToken() : ''), 4096);
       if (!identity) { say('Conta ativa sem identidade verificável.', true); return; }
+      var sessionToken = client && typeof client.getSessionToken === 'function' ? client.getSessionToken() : text(r.sessionToken, 4096);
+      if (access && sessionToken) access.write({ accessToken: sessionToken, expiresAt: r.sessionExpiresAt || r.expiresAt || state.sessionExpiresAt || '' });
       if (accountIdentity && accountIdentity !== identity) clearLocalState();
       accountIdentity = identity;
       if (canSync) coordinator.setIdentity(identity); else coordinator.optOut(true);
@@ -228,10 +234,20 @@
       say('Validando o código de login…');
       Promise.resolve(client.confirmEmailCode(email, code)).then(function (r) { if (current(e)) activateAccount(r, false, false); }).catch(function (x) { if (current(e)) say('Código de login não validado: ' + errorText(x), true); });
     });
-    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, progress = panel.querySelector('[data-progress]').checked, consent = panel.querySelector('[data-news]').checked, accountState = client && typeof client.getAccountState === 'function' ? obj(client.getAccountState()) : {}; if (!client || typeof client.setConsentPreferences !== 'function') return say('Preferência não configurada nesta cópia.', true); if (progress) coordinator.setIdentity(accountIdentity); say('Salvando suas preferências…'); Promise.resolve(client.setConsentPreferences(progress, consent)).then(function () { if (!current(e)) return; if (!progress) coordinator.optOut(true); say(progress ? 'Autorização de progresso registrada.' : 'Autorização de progresso removida.'); }).catch(function (x) { if (current(e)) say('Preferência não salva: ' + errorText(x), true); }); });
+    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, progress = panel.querySelector('[data-progress]').checked, consent = panel.querySelector('[data-news]').checked; if (!client || typeof client.setConsentPreferences !== 'function') return say('Preferência não configurada nesta cópia.', true); say('Salvando suas preferências…'); Promise.resolve(client.setConsentPreferences(progress, consent)).then(function (preference) { if (!current(e)) return; if (!preference || preference.saved !== true || preference.saveProgressConsent !== progress || preference.newsConsent !== consent) throw new Error('O servidor não confirmou todas as escolhas de consentimento.'); if (!progress) { coordinator.optOut(true); say('Autorização de progresso removida.'); return; } coordinator.setIdentity(accountIdentity); return coordinator.syncAll().then(function (x) { if (current(e)) say(x && x.saved ? 'Autorização registrada e andamento sincronizado.' : 'Autorização registrada; sincronização ainda não confirmada.', !(x && x.saved)); }); }).catch(function (x) { if (current(e)) say('Preferência não salva ou sincronização não confirmada: ' + errorText(x), true); }); });
     panel.querySelector('[data-action="logout"]').addEventListener('click', function () { clearSession('Você saiu da conta. Você pode continuar estudando ou entrar novamente.'); });
     o.onSaved = function (r) { if (r && r.saved === true) say(r.restored === true ? 'Andamento recuperado da conta.' : 'Andamento salvo na conta.'); };
-    return { coordinator: coordinator, panel: panel, access: null, destroy: function () { if (destroyed) return; destroyed = true; epoch += 1; coordinator.close(); panel.remove(); } };
+    var savedAccess = access && access.read();
+    if (savedAccess && client && typeof client.setSessionToken === 'function' && typeof client.load === 'function') {
+      if (isExpiredAccessError(null, savedAccess)) access.clear();
+      else {
+        client.setSessionToken(savedAccess.accessToken);
+        var restoreEpoch = ++epoch;
+        say('Verificando a sessão da conta…');
+        Promise.resolve(client.load()).then(function (result) { if (current(restoreEpoch)) activateAccount(result, false, false); }).catch(function (error) { if (!current(restoreEpoch)) return; if (isExpiredAccessError(error, savedAccess)) clearSession('A sessão da conta expirou ou é inválida. Você pode entrar novamente.'); else say('Não foi possível confirmar a sessão agora. Você pode tentar entrar novamente.', true); });
+      }
+    }
+    return { coordinator: coordinator, panel: panel, access: access, destroy: function () { if (destroyed) return; destroyed = true; epoch += 1; coordinator.close(); panel.remove(); } };
   }
   return { FRONTS: FRONTS, LEGACY_SESSION_KEY: LEGACY_SESSION_KEY, ACCESS_KEY_PREFIX: ACCESS_KEY_PREFIX, courseId: courseId, sanitizeProfile: sanitizeProfile, validProfile: validProfile, hasGenuineLearningState: hasGenuineLearningState, mergeRemoteFlags: mergeRemoteFlags, accessStore: accessStore, createCoordinator: createCoordinator, mount: mount };
 });

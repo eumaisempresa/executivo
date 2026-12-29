@@ -10,6 +10,13 @@ function loadClient(slug) {
   return require(path.join(ROOT, 'cursos', slug, 'euplus-course-client.js'));
 }
 
+function htmlFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? htmlFiles(full) : entry.isFile() && entry.name.endsWith('.html') ? [full] : [];
+  });
+}
+
 function mockBridge() {
   const calls = [];
   const listeners = {};
@@ -97,4 +104,27 @@ test('estado de aprendizagem acima de 18000 caracteres é rejeitado antes da pon
   await assert.rejects(() => client.saveLearningState({ text: 'x'.repeat(18001) }, 1), /18000/);
   assert.equal(bridge.calls.length, 0);
   client.dispose();
+});
+
+test('loader V22 está em todas as páginas internas e curso 10 carrega cliente antes do adapter', () => {
+  const courseRoot = path.join(ROOT, 'cursos');
+  const activityNames = new Set(['book.html', 'mini-prova.html', 'avaliacao.html', 'autoavaliacao.html', 'diagnostico.html', 'perfil.html']);
+  const learningPages = htmlFiles(courseRoot).filter((file) => {
+    const parts = path.relative(courseRoot, file).split(path.sep);
+    const normalizedName = parts.at(-1).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    return parts.length >= 3 || (parts.length === 2 && activityNames.has(normalizedName));
+  });
+  assert.ok(learningPages.length >= 111, `Esperadas pelo menos 111 páginas de aprendizagem; encontradas ${learningPages.length}`);
+  for (const file of learningPages) {
+    const html = fs.readFileSync(file, 'utf8');
+    assert.match(html, /euplus-sync-page-loader\.js\?v=20261229-v22/, path.relative(ROOT, file));
+  }
+  const loader = fs.readFileSync(path.join(ROOT, 'euplus-sync-page-loader.js'), 'utf8');
+  for (const resource of ['backend-config.js', 'euplus-sync-ui.js', 'cursos/ia-gestao-executiva/euplus-course-client.js', 'euplus-sync-adapter.js']) {
+    assert.ok(loader.includes(resource), `Loader deve carregar ${resource}`);
+  }
+  const course10 = fs.readFileSync(path.join(courseRoot, 'dados-analise-decisao', 'index.html'), 'utf8');
+  const clientAt = course10.indexOf('../ia-gestao-executiva/euplus-course-client.js');
+  const adapterAt = course10.indexOf('../../euplus-sync-adapter.js');
+  assert.ok(clientAt >= 0 && adapterAt > clientAt, 'Curso 10 deve carregar cliente V22 antes do adapter');
 });

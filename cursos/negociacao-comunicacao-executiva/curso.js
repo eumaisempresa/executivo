@@ -344,7 +344,7 @@
     if (status) {
       status.textContent = examDone
         ? 'Todas as atividades do Curso 7 foram concluídas nesta sessão. Este curso não emite certificado individual.'
-        : 'O andamento fica somente nesta sessão. A conclusão do curso não emite certificado individual.';
+        : 'Sem cadastro e consentimento de salvamento, o andamento fica nesta sessão do navegador; com ambos, pode ser sincronizado na conta. A conclusão do curso não emite certificado individual.';
     }
     const bookStatus = $('#bookStatusIndex');
     if (bookStatus) bookStatus.textContent = bookDone ? 'Concluído nesta sessão' : 'Pendente';

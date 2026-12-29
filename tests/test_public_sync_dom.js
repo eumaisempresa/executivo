@@ -20,6 +20,9 @@ function strictClient(calls, state) {
     },
     requestEmailCode(email) { calls.push(['mfRequestEmailCode', { email }]); return Promise.resolve({ sent: true }); },
     confirmEmailCode(email, code) { calls.push(['mfConfirmEmailCode', { email, code }]); token = 'token-login'; return Promise.resolve({ signedIn: true, accountId: email, sessionToken: token, state: { ...state } }); },
+    getSessionToken() { return token; },
+    setSessionToken(value) { token = value; calls.push(['local-set-session']); },
+    load() { calls.push(['mfLoad', { sessionToken: token }]); return Promise.resolve({ signedIn: true, accountId: 'ana@example.com', sessionToken: token, state: { ...state } }); },
     getLearningState() { calls.push(['mfGetLearningState', { sessionToken: token, frontId: 'executivo' }]); return Promise.resolve({ found: true, revision: 4, state: { modules: { '1': true } } }); },
     saveLearningState(value, revision) { calls.push(['mfSaveLearningState', { sessionToken: token, frontId: 'executivo', state: value, expectedRevision: revision }]); return Promise.resolve({ saved: true, revision: revision + 1 }); },
     getContactMaterialsConsent() { calls.push(['mfGetContactMaterialsConsent', { sessionToken: token }]); return Promise.resolve({ consented: state.newsConsent === true }); },
@@ -42,6 +45,7 @@ test('cadastro público aceita consentimento de progresso true e false sem aceit
     await fill(form, { firstName: 'Ana', currentRole: 'Gestão', desiredRole: 'Direção', email: 'ana@example.com', registrationCode: '123456' });
     assert.equal(calls.find((x) => x[0] === 'mfRegisterAccount')[1].saveProgressConsent, saveProgress);
     assert.equal(calls.some((x) => x[0] === 'mfConsentLearning'), false);
+    assert.equal(JSON.parse(d.window.sessionStorage.getItem('euplus:course-access:v1:executivo')).accessToken, saveProgress ? 'token-sync' : 'token-local');
     mounted.destroy(); d.window.close();
   }
 });
@@ -73,6 +77,7 @@ test('coordenador expõe conflito e não chama consentimento automático', async
 test('preferências separadas usam mfSetConsentPreferences e preservam o consentimento de progresso', async () => {
   const d = dom(), calls = [], state = { saveProgressConsent: true, newsConsent: false }, client = strictClient(calls, state);
   client.getAccountState = () => ({ saveProgressConsent: true, newsConsent: false });
+  client.getLearningState = () => { calls.push(['mfGetLearningState']); return Promise.resolve({ found: false, revision: 0, state: {} }); };
   client.setConsentPreferences = (save, news) => { calls.push(['mfSetConsentPreferences', { saveProgressConsent: save, newsConsent: news }]); return Promise.resolve({ saved: true, saveProgressConsent: save, newsConsent: news }); };
   const mounted = UI.mount({ root: d.window.document.getElementById('root'), client, frontId: 'executivo', getState: () => ({}), replaceState: () => true, clearState: () => true, getCourses: () => [] });
   d.window.document.querySelector('[data-action="open-login"]').click();
@@ -80,8 +85,26 @@ test('preferências separadas usam mfSetConsentPreferences e preservam o consent
   await fill(form, { email: 'ana@example.com', code: '654321' });
   await tick();
   const news = d.window.document.querySelector('[data-news]'); news.checked = true;
-  d.window.document.querySelector('[data-action="save-news"]').click(); await tick();
-  assert.deepEqual(calls.at(-1), ['mfSetConsentPreferences', { saveProgressConsent: true, newsConsent: true }]);
+  d.window.document.querySelector('[data-action="save-news"]').click(); await tick(); await tick();
+  assert.deepEqual(calls.find((x) => x[0] === 'mfSetConsentPreferences'), ['mfSetConsentPreferences', { saveProgressConsent: true, newsConsent: true }]);
+  assert.equal(calls.some((x) => x[0] === 'mfSaveLearningState'), true);
   assert.equal(calls.some((x) => /ContactMaterials/.test(x[0])), false);
   mounted.destroy(); d.window.close();
+});
+
+test('retoma sessão e só sincroniza depois de confirmar o consentimento de progresso', async () => {
+  for (const saveProgressConsent of [false, true]) {
+    const d = dom(), storage = d.window.sessionStorage, calls = [];
+    UI.accessStore(storage, 'executivo').write({ accessToken: 'stored-session', expiresAt: '' });
+    const state = { saveProgressConsent, newsConsent: false }, client = strictClient(calls, state);
+    if (saveProgressConsent) client.getLearningState = () => { calls.push(['mfGetLearningState']); return Promise.resolve({ found: false, revision: 0, state: {} }); };
+    const mounted = UI.mount({ root: d.window.document.getElementById('root'), client, frontId: 'executivo', storage, getState: () => ({}), replaceState: () => true, clearState: () => true, getCourses: () => [] });
+    await tick(); await tick(); await tick();
+    assert.equal(calls.some((x) => x[0] === 'mfLoad'), true);
+    assert.equal(d.window.document.querySelector('[data-progress]').checked, saveProgressConsent);
+    assert.match(d.window.document.body.textContent, /Conta ativa/);
+    assert.equal(calls.some((x) => x[0] === 'mfGetLearningState'), saveProgressConsent);
+    assert.equal(calls.some((x) => x[0] === 'mfSaveLearningState'), saveProgressConsent);
+    mounted.destroy(); d.window.close();
+  }
 });

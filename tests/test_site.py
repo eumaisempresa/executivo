@@ -367,7 +367,7 @@ class SiteIntegrityTests(unittest.TestCase):
         certificate_text = text_content(certificate)
         self.assertIn("Certificado não disponível", certificate_text)
         self.assertIn("não emite certificados", certificate_text)
-        self.assertIn("sessionStorage", certificate_text)
+        self.assertIn("progresso fica no navegador sem consentimento de salvamento em conta", certificate_text)
         self.assertIn("17 HORAS CURRICULARES", certificate_text.upper())
         self.assertNotIn("gerarCertificado", certificate_text)
 
@@ -486,7 +486,7 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertIn("Li e concordo com", source)
             self.assertIn("ails.eumaisempresa.com.br/privacidade/", source)
             self.assertIn("disabled", source)
-            self.assertIn("serviço de validação não está ativo", source)
+            self.assertIn("A emissão e a validação do certificado permanecem indisponíveis nesta frente", source)
         self.assertIn("certificateValidationEnabled: false", (ROOT / "backend-config.js").read_text(encoding="utf-8"))
 
     def test_certificate_public_query_masks_name_and_stays_disabled(self):
@@ -524,9 +524,9 @@ class SiteIntegrityTests(unittest.TestCase):
             self.assertTrue(module["case"]["fields"])
             page = course / "modulos" / f"modulo{module['n']}.html"
             page_text = text_content(self.trees[page])
-            self.assertIn("mínimo é 4/5 para elegibilidade ao certificado", page_text)
-            self.assertIn("quiz pendente não bloqueia o avanço", page_text)
-            self.assertIn("Quiz pendente não bloqueia o avanço", page_text)
+            self.assertIn("resultado não bloqueia o avanço", page_text)
+            self.assertIn("nem é requisito para o certificado", page_text)
+            self.assertNotIn("elegibilidade ao certificado", page_text)
             self.assertIn("Estudo de caso com cálculo", page_text)
 
         course_js = (course / "curso.js").read_text(encoding="utf-8")

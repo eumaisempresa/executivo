@@ -26,6 +26,6 @@ function inicio(){
  const bookStatus=$('#bookStatusIndex'),examStatus=$('#examStatusIndex'),activityStatus=$('#activityStatus');
  if(bookStatus)bookStatus.textContent=bookDone?'Concluído nesta sessão':'Pendente';
  if(examStatus)examStatus.textContent=examPassed?'Aprovada nesta sessão':'Pendente · mínimo de 70%';
- if(activityStatus)activityStatus.textContent=examPassed?'Os sete módulos, o Book e a mini-prova foram concluídos nesta sessão. Certificados seguem indisponíveis nesta frente.':'O andamento fica somente nesta sessão. Conclua os módulos, o Book e a mini-prova para completar as atividades do curso.';
+ if(activityStatus)activityStatus.textContent=examPassed?'Os sete módulos, o Book e a mini-prova foram concluídos nesta sessão. Com cadastro e consentimento de salvamento, o andamento pode ser sincronizado na conta; certificados seguem indisponíveis nesta frente.':'Sem cadastro e consentimento de salvamento, o andamento fica nesta sessão do navegador; com ambos, pode ser sincronizado na conta. Conclua os módulos, o Book e a mini-prova para completar as atividades do curso.';
  $('#cert').classList.add('hid');$('#cmsg').classList.remove('hid')
 }

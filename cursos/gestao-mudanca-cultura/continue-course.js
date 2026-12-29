@@ -30,5 +30,5 @@
   }
 
   link.hidden = true;
-  if (status) status.textContent = "Curso concluído nesta sessão. O andamento não é salvo após encerrar o navegador.";
+  if (status) status.textContent = "Curso concluído nesta sessão. Sem cadastro e consentimento de salvamento, o andamento fica neste navegador; com ambos, pode ser sincronizado na conta.";
 })();
