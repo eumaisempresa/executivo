@@ -20,6 +20,8 @@ class PublicEntryCopyTests(unittest.TestCase):
         self.assertNotIn('href="validar-certificado.html"', html)
         self.assertIn("sem login, código ou passe", html)
         self.assertIn("e-mail verificado", html)
+        self.assertIn("Acesso aberto e sincronização opcional", html)
+        self.assertNotIn("Quando esses fluxos forem habilitados", html)
         self.assertIn("consentimentos próprios", html)
         for legacy_phrase in (
             "código de uso único por e-mail",
