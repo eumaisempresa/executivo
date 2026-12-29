@@ -14,6 +14,7 @@
   <script src="backend-config.js" defer></script>
   <script src="backend-client.js" defer></script>
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="../../euplus-sync-ui.css?v=20261229-v22">
 </head>
 <body class="pagina-inicial">
   <a class="pular-conteudo" href="#inicio">Pular para o conteúdo</a>
@@ -113,7 +114,8 @@
       <div class="cartao-certificado"><div class="selo-certificado">EU<sup>+</sup></div><div><h2>Seu percurso, seu próximo passo</h2><p id="statusCertificado" class="status-pendente" role="status">Carregando requisitos…</p><ul id="pendenciasCertificado" class="lista-pendencias-certificado"></ul><span class="botao botao-principal" aria-disabled="true">Certificado não disponível</span></div></div>
       <p class="nota-citacao">O site é estático. O registro fica no armazenamento local do navegador e não é uma verificação segura em servidor. Para certificados oficiais verificáveis externamente, será necessária validação em back-end ou conferência pela instituição.</p>
     </section>
-  </main>
+    <section id="euplus-sync-root" aria-label="Acesso e andamento opcional"></section>
+</main>
 
   <footer class="rodape-site">
   <div class="rodape-hierarquia" aria-label="Hierarquia institucional">
@@ -137,5 +139,8 @@
   </nav>
   <small class="rodape-copyright">© 2026 Ecossistema EU⁺ · EU⁺ Executivo</small>
 </footer>
+  <script src="../../euplus-sync-ui.js?v=20261229-v22" defer></script>
+  <script src="../../euplus-sync-adapter.js?v=20261229-v22" data-front-id="executivo" defer></script>
+  <script src="../ia-gestao-executiva/euplus-course-client.js?v=20261229-v22"></script>
 </body>
 </html>
