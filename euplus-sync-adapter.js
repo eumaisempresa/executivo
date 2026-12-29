@@ -1,116 +1,111 @@
-/* EU+ access adapter: conteúdo público; integração opcional e desabilitada sem backend validado. */
+/* EU+ access adapter: integração opcional sobre o estado real dos cursos. */
 (function (root) {
   'use strict';
-  var script = document.currentScript, frontId = script && script.dataset.frontId || 'executivo', rootNode = document.getElementById('euplus-sync-root');
-  var config = root.EUPlusBackendConfig || {};
-  var enabled = config.syncEnabled === true;
-  var certificateEnabled = false;
-
-  function removeCertificateFacade() {
-    if (root.EUPlusCertificateClient) {
-      try { delete root.EUPlusCertificateClient; } catch (_) { root.EUPlusCertificateClient = undefined; }
+  var script = document.currentScript, frontId = script && script.dataset.frontId || 'executivo';
+  var config = root.EUPlusBackendConfig || {}, enabled = config.syncEnabled === true, storage = root.sessionStorage;
+  var registry = [
+    { id: 'lideranca-executiva-001', key: 'euplus.executivo.v2' },
+    { id: 'curso-02', key: 'euexec_fin_v1' },
+    { id: 'governanca-carreira-003', key: 'eu-progress:governanca-carreira-003' },
+    { id: 'curso-04', key: 'euexec_vendas_v1' },
+    { id: 'curso-05', key: 'euexec_plan_v1' },
+    { id: 'curso-06', key: 'euexec_ia_v1' },
+    { id: 'curso-07', key: 'euexec_negociacao_v1' },
+    { localKey: 'operacoes-compras-supply-chain-varejo-alimentar', prefix: 'euplus:executivo:draft:curso8:' },
+    { localKey: 'gestao-mudanca-cultura', prefix: 'euplus:executivo:draft:curso9:' },
+    { localKey: 'dados-analise-decisao', prefix: 'euplus:executivo:draft:curso10:' }
+  ];
+  function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  function plain(v) { return !!(v && typeof v === 'object' && !Array.isArray(v)); }
+  function clone(v) { try { return JSON.parse(JSON.stringify(v == null ? {} : v)); } catch (_) { return {}; } }
+  function readJson(key) { try { return JSON.parse(storage.getItem(key) || '{}') || {}; } catch (_) { return {}; } }
+  function writeJson(key, value) { try { storage.setItem(key, JSON.stringify(value || {})); return true; } catch (_) { return false; } }
+  function merge(a, b) { var out = plain(a) ? clone(a) : {}, source = plain(b) ? b : {}; Object.keys(source).forEach(function (k) { out[k] = plain(out[k]) && plain(source[k]) ? merge(out[k], source[k]) : clone(source[k]); }); return out; }
+  function readDraft(entry) {
+    var out = {}, p = entry.prefix;
+    for (var i = 1; i <= 7; i += 1) {
+      var row = {}, base = p + 'modulo' + i + ':';
+      if (storage.getItem(base + 'visitado') === 'true') row.visited = true;
+      if (storage.getItem(base + 'concluido') === 'true') row.done = true;
+      if (storage.getItem(base + 'quizAprovado') === 'true') row.quizPassed = true;
+      if (storage.getItem(base + 'atividadeConcluida') === 'true') row.activityComplete = true;
+      var answer = storage.getItem(base + 'respostaCaso'); if (answer != null) row.caseAnswer = answer;
+      if (Object.keys(row).length) out['m' + i] = row;
     }
+    var entries = {}; for (var b = 1; b <= 7; b += 1) { var text = storage.getItem(p + 'book:modulo' + b); if (text != null) entries['modulo' + b] = text; }
+    if (Object.keys(entries).length || storage.getItem(p + 'book:concluido') === 'true') out.book = { entries: entries, complete: storage.getItem(p + 'book:concluido') === 'true' };
+    if (storage.getItem(p + 'miniProva:concluida') === 'true') out.miniProva = { passed: true };
+    ['initial', 'final'].forEach(function (kind) { if (storage.getItem(p + 'autoavaliacao:' + kind + ':concluida') === 'true') { out.autoavaliacao = out.autoavaliacao || {}; out.autoavaliacao[kind] = { complete: true }; } });
+    return out;
   }
-
-  function createCertificateFacade(client) {
-    function forward(method, args) {
-      if (!client || typeof client[method] !== 'function') return Promise.reject(new Error('Operação de certificado não disponível.'));
-      return client[method].apply(client, args);
-    }
-    return {
-      hasSession: function () { return Boolean(client && typeof client.getSessionToken === 'function' && client.getSessionToken()); },
-      setCertificateConsent: function (consent) { return forward('setCertificateConsent', [consent]); },
-      setCertificateDisplayConsent: function (consent) { return forward('setCertificateDisplayConsent', [consent]); },
-      startModuleQuiz: function (courseId, moduleNumber) { return forward('startModuleQuiz', [courseId, moduleNumber]); },
-      submitModuleQuiz: function (courseId, attemptToken, answerOptionIndex) { return forward('submitModuleQuiz', [courseId, attemptToken, answerOptionIndex]); },
-      saveCertificateEvidence: function (courseId, books) { return forward('saveCertificateEvidence', [courseId, books]); },
-      getFinalAssessment: function (courseId) { return forward('getFinalAssessment', [courseId]); },
-      startFinalAssessment: function (courseId) { return forward('startFinalAssessment', [courseId]); },
-      submitFinalAssessment: function (courseId, attemptToken, fields) { return forward('submitFinalAssessment', [courseId, attemptToken, fields]); },
-      getCourseCertificationStatus: function (courseId) { return forward('getCourseCertificationStatus', [courseId]); },
-      issueCourseCertificate: function (courseId, printedName) { return forward('issueCourseCertificate', [courseId, printedName, true]); }
-    };
+  function readEntry(entry) { return entry.key ? readJson(entry.key) : readDraft(entry); }
+  function readState() { var courses = {}, legacy = readJson('euplus:executivo:learning:v22'); registry.forEach(function (entry) { var state = readEntry(entry); if (Object.keys(state).length) courses[entry.id || entry.localKey] = state; }); return merge(legacy, { courses: courses }); }
+  function writeDraft(entry, value) {
+    var p = entry.prefix, state = obj(value);
+    for (var i = 1; i <= 7; i += 1) { var row = obj(state['m' + i]), base = p + 'modulo' + i + ':'; [['visitado', row.visited], ['concluido', row.done], ['quizAprovado', row.quizPassed], ['atividadeConcluida', row.activityComplete]].forEach(function (pair) { if (pair[1] === true) storage.setItem(base + pair[0], 'true'); }); if (typeof row.caseAnswer === 'string') storage.setItem(base + 'respostaCaso', row.caseAnswer); }
+    if (obj(state.book).entries) Object.keys(state.book.entries).forEach(function (k) { storage.setItem(p + 'book:' + k, String(state.book.entries[k])); });
+    if (state.book && state.book.complete === true) storage.setItem(p + 'book:concluido', 'true');
+    if (state.miniProva && state.miniProva.passed === true) storage.setItem(p + 'miniProva:concluida', 'true');
   }
-
+  function replaceState(value, isCurrent) {
+    if (typeof isCurrent === 'function' && !isCurrent()) return false;
+    var incoming = obj(value), remote = obj(incoming.courses), current = readState();
+    registry.forEach(function (entry) { if (!Object.prototype.hasOwnProperty.call(remote, entry.id || entry.localKey)) return; var merged = merge(readEntry(entry), remote[entry.id || entry.localKey]); if (entry.key) writeJson(entry.key, merged); else writeDraft(entry, merged); });
+    writeJson('euplus:executivo:learning:v22', merge(current, incoming)); return true;
+  }
+  var BACKUP_KEY = 'euplus:executivo:local-backup:v1';
+  function rawKeys(entry) {
+    if (entry.key) return [entry.key];
+    var keys = [], i, key;
+    for (i = 0; i < storage.length; i += 1) { key = storage.key(i); if (key && key.indexOf(entry.prefix) === 0) keys.push(key); }
+    return keys;
+  }
+  function clearState() {
+    try {
+      var backup = readJson(BACKUP_KEY);
+      registry.forEach(function (entry) { rawKeys(entry).forEach(function (key) { var value = storage.getItem(key); if (value != null) backup[key] = value; storage.removeItem(key); }); });
+      var generic = storage.getItem('euplus:executivo:learning:v22');
+      if (generic != null) backup['euplus:executivo:learning:v22'] = generic;
+      writeJson(BACKUP_KEY, backup);
+      storage.removeItem('euplus:executivo:learning:v22');
+      return true;
+    } catch (_) { return false; }
+  }
+  function getCourses() { return registry.map(function (entry) { var item = { slug: entry.localKey || entry.id }; if (entry.id) item.courseId = entry.id; return item; }); }
+  function getProgress(course) { var id = typeof course === 'string' ? course : course && (course.courseId || course.course_id || course.id || course.slug); return obj(readState().courses)[id] || {};  }
+  var patched = false;
+  function installEvents() {
+    if (patched || !storage) return;
+    var set = storage.setItem, remove = storage.removeItem;
+    if (typeof set !== 'function' || typeof remove !== 'function') return;
+    patched = true;
+    function notify(key) { if (!/^(?:euplus[.:]|euexec_)/.test(String(key))) return; root.dispatchEvent(new root.CustomEvent('euplus:learning-change', { detail: { key: String(key), requiresConsent: false } })); }
+    try {
+      storage.setItem = function (k, v) { var r = set.call(this, k, v); notify(k); return r; };
+      storage.removeItem = function (k) { var r = remove.call(this, k); notify(k); return r; };
+    } catch (_) {}
+    try {
+      var proto = Object.getPrototypeOf(storage);
+      if (proto && !proto.__euplusAdapterPatched) {
+        var protoSet = proto.setItem, protoRemove = proto.removeItem;
+        proto.setItem = function (k, v) { var r = protoSet.call(this, k, v); if (this === storage) notify(k); return r; };
+        proto.removeItem = function (k) { var r = protoRemove.call(this, k); if (this === storage) notify(k); return r; };
+        proto.__euplusAdapterPatched = true;
+      }
+    } catch (_) {}
+  }
+  function removeCertificateFacade() { if (root.EUPlusCertificateClient) { try { delete root.EUPlusCertificateClient; } catch (_) { root.EUPlusCertificateClient = undefined; } } }
   function mount() {
-    removeCertificateFacade();
-    if (!rootNode || rootNode.dataset.mounted === 'true') return;
-    rootNode.dataset.mounted = 'true';
-    if (!enabled) {
-      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas ficam apenas nesta sessão e serão perdidos ao recarregar ou fechar a página. Você pode imprimir ou salvar o Book em PDF e baixar uma cópia dos dados; esta cópia não pode ser importada automaticamente.</p><p>A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>';
-      return;
-    }
-    var storage = root.sessionStorage, stateKey = 'euplus:executivo:learning:v22';
-    var bridge = root.EUPlusFrontStagingBridge || {
-      getMode: function () { return 'temporary'; },
-      getLearningState: function () { try { return JSON.parse(storage.getItem(stateKey) || '{}'); } catch (_) { return {}; } },
-      replaceLearningState: function (value, isCurrent) { if (typeof isCurrent === 'function' && !isCurrent()) return false; try { storage.setItem(stateKey, JSON.stringify(value || {})); return true; } catch (_) { return false; } },
-      clearLearningState: function () { try { storage.removeItem(stateKey); return true; } catch (_) { return false; } },
-      normalizeLegacy: function (value) { return value || {}; },
-      getCourses: function () { return []; },
-      getProgress: function () { return {}; }
-    };
-    var legacyRoot = document.getElementById('euplus-legacy-recovery');
-    if (legacyRoot && root.EUPlusLegacyRecovery) root.EUPlusLegacyRecovery.mountLegacyRecovery({
-      root: legacyRoot,
-      frontId: frontId,
-      storage: root.localStorage,
-      eventTarget: root,
-      getMode: function () { return { mode: bridge.getMode() }; },
-      getState: function () { return bridge.getLearningState(); },
-      replaceState: function (value, isCurrent) { return bridge.replaceLearningState(value, isCurrent); },
-      normalizeLegacy: function (value) { return bridge.normalizeLegacy(value); }
-    });
-    var bridgeUrl = root.EUPlusMF_BRIDGE_URL || config.appsScriptUrl || '';
-    var bridgeOrigin = root.EUPlusMF_BRIDGE_ORIGIN || (function () { try { return new URL(bridgeUrl).origin; } catch (_) { return ''; } }());
-    var client = root.EUPlusCourseClient && root.EUPlusCourseClient.createClient ? root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: bridgeUrl, bridgeOrigin: bridgeOrigin, frontId: frontId, consent: false }) : null;
-    if (enabled && !client) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel"><p role="status">Sincronização opcional indisponível nesta página. O curso continua aberto e o andamento permanece local.</p></section>'; return; }
-    if (certificateEnabled && typeof client.revokeCertificateDisplayByToken === 'function') {
-      root.EUPlusCertificateRevocationClient = {
-        revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); }
-      };
-    }
-    ['issueCourseCertificate', 'issueGuestCourseCertificate'].forEach(function (method) {
-      if (!certificateEnabled) return;
-      if (typeof client[method] !== 'function') return;
-      var issue = client[method];
-      client[method] = function () {
-        var issuanceIdentity = bridge.getAccountIdentity ? bridge.getAccountIdentity() : '';
-        var courseId = arguments[0];
-        return issue.apply(client, arguments).then(function (result) {
-          if (root.EUPlusCertificateDelivery && typeof root.EUPlusCertificateDelivery.receiveIssueResult === 'function') {
-            root.EUPlusCertificateDelivery.receiveIssueResult(result, courseId, issuanceIdentity);
-          }
-          return result;
-        });
-      };
-    });
-    if (certificateEnabled) root.EUPlusCertificateClient = createCertificateFacade(client);
-    var dispose = client.dispose;
-    client.dispose = function () {
-      removeCertificateFacade();
-      return typeof dispose === 'function' ? dispose.apply(client, arguments) : undefined;
-    };
-    var mounted = root.EUPlusSyncUI.mount({
-      root: rootNode,
-      client: client,
-      frontId: frontId,
-      title: 'Acesso e andamento · EU+ ' + frontId,
-      getCourses: function () { return bridge.getCourses(); },
-      getState: function () { return bridge.getLearningState(); },
-      clearState: function () { return bridge.clearLearningState ? bridge.clearLearningState() : false; },
-      replaceState: function (value, isCurrent) { return bridge.replaceLearningState(value, isCurrent); },
-      getProgress: function (course) { return bridge.getProgress(course); },
-      eventTarget: root
-    });
-    if (mounted && typeof mounted.destroy === 'function') {
-      var destroy = mounted.destroy;
-      mounted.destroy = function () {
-        removeCertificateFacade();
-        return destroy.apply(mounted, arguments);
-      };
-    }
+    installEvents(); removeCertificateFacade(); var rootNode = document.getElementById('euplus-sync-root');
+    if (!rootNode || rootNode.dataset.mounted === 'true') return; rootNode.dataset.mounted = 'true';
+    if (!enabled) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas permanecem neste navegador. A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>'; return; }
+    var bridge = root.EUPlusFrontStagingBridge || { getMode: function () { return 'temporary'; }, getLearningState: readState, replaceLearningState: replaceState, clearLearningState: clearState, normalizeLegacy: function (v) { return v || {}; }, getCourses: getCourses, getProgress: getProgress };
+    var url = root.EUPlusMF_BRIDGE_URL || config.appsScriptUrl || '', origin = root.EUPlusMF_BRIDGE_ORIGIN || (function () { try { return new URL(url).origin; } catch (_) { return ''; } }());
+    var client = root.EUPlusCourseClient && root.EUPlusCourseClient.createClient ? root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: url, bridgeOrigin: origin, frontId: frontId, consent: false }) : null;
+    if (!client) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel"><p role="status">Sincronização opcional indisponível nesta página. O curso continua aberto e o andamento permanece local.</p></section>'; return; }
+    var mounted = root.EUPlusSyncUI.mount({ root: rootNode, client: client, frontId: frontId, title: 'Acesso e andamento · EU+ ' + frontId, getCourses: function () { return bridge.getCourses(); }, getState: function () { return bridge.getLearningState(); }, clearState: function () { return bridge.clearLearningState ? bridge.clearLearningState() : false; }, replaceState: function (v, guard) { return bridge.replaceLearningState(v, guard); }, getProgress: function (course) { return bridge.getProgress(course); }, eventTarget: root });
+    if (mounted && typeof mounted.destroy === 'function') { var destroy = mounted.destroy; mounted.destroy = function () { removeCertificateFacade(); return destroy.apply(mounted, arguments); }; }
   }
-  root.addEventListener('euplus:front-ready', mount, { once: true });
-  mount();
+  root.EUPlusFrontStagingBridge = root.EUPlusFrontStagingBridge || { getMode: function () { return 'temporary'; }, getLearningState: readState, replaceLearningState: replaceState, clearLearningState: clearState, normalizeLegacy: function (v) { return v || {}; }, getCourses: getCourses, getProgress: getProgress };
+  root.addEventListener('euplus:front-ready', mount, { once: true }); mount();
 })(window);

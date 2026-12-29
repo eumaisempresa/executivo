@@ -42,6 +42,7 @@
   function same(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (_) { return false; } }
   function hasGenuineLearningState(value) { var x = obj(value); return Object.keys(x).length > 0; }
   function errorText(e) { var message = text(e && e.message || e, 300); if (/tempo esgotado/i.test(message)) return 'A tentativa demorou demais. Tente novamente; se o código já chegou, digite-o sem pedir outro.'; return message || 'Erro desconhecido.'; }
+  function isConflictError(error) { var value = text(error && (error.code || error.errorCode || error.name || error.message) || error, 300).toLowerCase(); return !!(error && error.conflict === true) || /conflict|revision[_ -]?conflict|vers[aã]o.*difer|stale.*revision/.test(value); }
   function createCoordinator(options) {
     var o = options || {}, optedIn = false, closed = false, client = o.client || null;
     var generation = 0, revision = 0, conflict = null, timer = null, queue = Promise.resolve(), activeIdentity = null;
@@ -92,6 +93,9 @@
         if (current && typeof o.onSaved === 'function') o.onSaved({ saved: true, revision: revision });
         if (!current && optedIn && !conflict) scheduleAutosave();
         return current ? { saved: true, revision: revision } : { saved: false, superseded: true, revision: revision };
+      }).catch(function (error) {
+        if (isConflictError(error)) { conflict = { localState: sent, remoteState: clone(error.state || error.remoteState || {}), remoteRevision: error.revision == null ? expected : error.revision }; return Promise.reject(conflictError('Conflito de versão; escolha local ou remoto.', conflict.remoteState, conflict.remoteRevision)); }
+        return Promise.reject(error);
       });
     }
     function fullSync() {
@@ -157,7 +161,7 @@
       '<div data-entry><div class="euplus-form-actions"><button type="button" class="euplus-primary" data-action="study">Continuar estudando</button><button type="button" class="euplus-secondary" data-action="open-register">Criar cadastro opcional</button><button type="button" class="euplus-secondary" data-action="open-login">Entrar</button></div></div>' +
       '<form data-register hidden><h3>Cadastro opcional</h3><label>Primeiro nome<input name="firstName" autocomplete="given-name" maxlength="60" required></label><label>Cargo atual<input name="currentRole" maxlength="120" required></label><label>Cargo desejado<input name="desiredRole" maxlength="120" required></label><label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Código de cadastro<input name="registrationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><span>Solicite o código e depois informe os 6 dígitos.</span></label><label>WhatsApp <span>(opcional)</span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="30"></label><label class="euplus-consent-check"><input type="checkbox" name="saveProgress"><span>Quero salvar meu progresso, Books, respostas e textos na conta (opcional).</span></label><label class="euplus-consent-check"><input type="checkbox" name="materialsOptIn"><span>Autorizo receber novidades por e-mail (opcional).</span></label><div class="euplus-form-actions"><button type="submit" class="euplus-primary">Enviar código / criar cadastro</button><button type="button" class="euplus-secondary" data-action="cancel">Voltar</button></div></form>' +
       '<form data-login hidden><h3>Entrar</h3><label>E-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Código de login<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><div class="euplus-form-actions"><button type="submit" class="euplus-primary">Enviar código / entrar</button><button type="button" class="euplus-secondary" data-action="cancel">Voltar</button></div></form>' +
-      '<div data-account hidden><strong data-account-label></strong><label class="euplus-consent-check"><input type="checkbox" data-news><span>Autorizo receber novidades por e-mail (opcional).</span></label><button type="button" class="euplus-secondary" data-action="save-news">Salvar preferência</button><button type="button" class="euplus-secondary" data-action="logout">Sair da conta</button></div>' +
+      '<div data-account hidden><strong data-account-label></strong><label class="euplus-consent-check"><input type="checkbox" data-progress><span>Autorizo salvar meu progresso, Books, respostas e textos na conta (opcional).</span></label><label class="euplus-consent-check"><input type="checkbox" data-news><span>Autorizo receber novidades por e-mail (opcional).</span></label><button type="button" class="euplus-secondary" data-action="save-news">Salvar preferências</button><button type="button" class="euplus-secondary" data-action="logout">Sair da conta</button></div>' +
       '<div class="euplus-status" data-status role="status" aria-live="polite"></div>';
     root.appendChild(panel);
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
@@ -195,6 +199,7 @@
       panel.querySelector('[data-account-label]').textContent = canSync ? 'Conta ativa. O andamento será salvo quando sincronizado.' : 'Conta ativa. O andamento permanece somente neste navegador porque o salvamento não foi autorizado.';
       say(canSync ? (isNew ? 'Cadastro criado; sincronizando…' : 'Login concluído; verificando andamento…') : 'Conta ativa sem sincronização de andamento.');
       var e = epoch;
+      panel.querySelector('[data-progress]').checked = state.saveProgressConsent === true;
       panel.querySelector('[data-news]').checked = state.newsConsent === true;
       if (canSync) coordinator.syncAll().then(function (x) { if (current(e) && x && x.saved) say(isNew ? 'Cadastro criado e andamento sincronizado.' : 'Login concluído e andamento sincronizado.'); }).catch(function (x) { if (current(e)) { if (isExpiredAccessError(x)) clearSession('A sessão da conta expirou ou é inválida. Você pode entrar novamente.'); else say('Conta ativa; sincronização não confirmada: ' + errorText(x), true); } });
     }
@@ -223,7 +228,7 @@
       say('Validando o código de login…');
       Promise.resolve(client.confirmEmailCode(email, code)).then(function (r) { if (current(e)) activateAccount(r, false, false); }).catch(function (x) { if (current(e)) say('Código de login não validado: ' + errorText(x), true); });
     });
-    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, consent = panel.querySelector('[data-news]').checked, accountState = client && typeof client.getAccountState === 'function' ? obj(client.getAccountState()) : {}; if (!client || typeof client.setConsentPreferences !== 'function') return say('Preferência não configurada nesta cópia.', true); say('Salvando sua preferência…'); Promise.resolve(client.setConsentPreferences(accountState.saveProgressConsent === true, consent)).then(function () { if (current(e)) say(consent ? 'Autorização registrada.' : 'Autorização removida.'); }).catch(function (x) { if (current(e)) say('Preferência não salva: ' + errorText(x), true); }); });
+    panel.querySelector('[data-action="save-news"]').addEventListener('click', function () { var e = epoch, progress = panel.querySelector('[data-progress]').checked, consent = panel.querySelector('[data-news]').checked, accountState = client && typeof client.getAccountState === 'function' ? obj(client.getAccountState()) : {}; if (!client || typeof client.setConsentPreferences !== 'function') return say('Preferência não configurada nesta cópia.', true); if (progress) coordinator.setIdentity(accountIdentity); say('Salvando suas preferências…'); Promise.resolve(client.setConsentPreferences(progress, consent)).then(function () { if (!current(e)) return; if (!progress) coordinator.optOut(true); say(progress ? 'Autorização de progresso registrada.' : 'Autorização de progresso removida.'); }).catch(function (x) { if (current(e)) say('Preferência não salva: ' + errorText(x), true); }); });
     panel.querySelector('[data-action="logout"]').addEventListener('click', function () { clearSession('Você saiu da conta. Você pode continuar estudando ou entrar novamente.'); });
     o.onSaved = function (r) { if (r && r.saved === true) say(r.restored === true ? 'Andamento recuperado da conta.' : 'Andamento salvo na conta.'); };
     return { coordinator: coordinator, panel: panel, access: null, destroy: function () { if (destroyed) return; destroyed = true; epoch += 1; coordinator.close(); panel.remove(); } };

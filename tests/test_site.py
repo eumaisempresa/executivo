@@ -82,7 +82,7 @@ class SiteIntegrityTests(unittest.TestCase):
         for path in [ROOT / "backend-config.js", COURSE / "backend-config.js"]:
             config = path.read_text(encoding="utf-8")
             self.assertIn(expected_url, config)
-            self.assertIn('syncEnabled: false', config)
+            self.assertIn('syncEnabled: true', config)
             self.assertIn('certificateValidationEnabled: false', config)
             self.assertIn('shareAssessmentAnswers: false', config)
             self.assertNotIn('GEMINI_API_KEY', config)
@@ -187,7 +187,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("eu-progress:'+COURSE_ID", js)
         self.assertIn("governanca-carreira-003", js)
         config = (course / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn("syncEnabled: false", config)
+        self.assertIn("syncEnabled: true", config)
         self.assertIn("certificateValidationEnabled: false", config)
 
     def test_governance_modules_have_confidentiality_and_practical_deliverables(self):
@@ -486,9 +486,9 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_certificate_public_query_masks_name_and_stays_disabled(self):
         source = (ROOT / "validar-certificado.html").read_text(encoding="utf-8")
-        self.assertIn("nome mascarado", source)
-        self.assertIn("Nenhum número foi enviado", source)
-        self.assertIn("não há registro permanente disponível", source)
+        self.assertIn("somente o primeiro nome e a data de conclusão", source)
+        self.assertIn("nenhum dado identificável é exibido", source)
+        self.assertIn("A consulta mostra somente primeiro nome e data", source)
 
     def test_course7_integration_and_review_corrections(self):
         course = COURSE7

@@ -1,4 +1,4 @@
-const K='euexec_fin_v1',N=7;
+const K='euexec_vendas_v1',N=7;
 const S=()=>{try{return JSON.parse(sessionStorage.getItem(K))||{}}catch(e){return{}}};
 const W=s=>{try{sessionStorage.setItem(K,JSON.stringify(s))}catch(e){}};
 const $=q=>document.querySelector(q);

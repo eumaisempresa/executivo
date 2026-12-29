@@ -16,9 +16,9 @@ class V19FrontendPolicyTests(unittest.TestCase):
     def test_certificate_client_uses_only_final_evaluation_threshold(self):
         for slug in SLUGS:
             source = (ROOT / "cursos" / slug / "euplus-course-client.js").read_text(encoding="utf-8")
-            self.assertIn("finalEvaluationPassed", source)
-            self.assertIn("percent >= 70", source)
-            self.assertIn("avaliação final com aproveitamento mínimo de 70%", source)
+            self.assertIn("certificateEvidenceComplete", source)
+            self.assertIn("score >= 70", source)
+            self.assertIn("Consentimento explícito do certificado necessário", source)
             self.assertNotIn("todas as atividades obrigatórias", source)
             self.assertNotIn("Módulos, Books e mini-prova precisam estar concluídos", source)
 
@@ -36,23 +36,23 @@ class V19FrontendPolicyTests(unittest.TestCase):
     def test_public_validation_reveals_only_first_name_and_date_with_public_consent(self):
         page = (ROOT / "validar-certificado.html").read_text(encoding="utf-8")
         script = (ROOT / "validar-certificado.js").read_text(encoding="utf-8")
-        self.assertIn("consentimento público separado vigente", page)
-        self.assertIn("apenas o primeiro nome e a data de conclusão", page)
-        self.assertIn("Sem esse consentimento, nada será revelado", page)
-        self.assertIn("RESPONSE_KEYS", script)
+        self.assertIn("autorização específica vigente", page)
+        self.assertIn("somente o primeiro nome e a data de conclusão", page)
+        self.assertIn("Sem autorização ou após revogação", page)
+        self.assertIn("ALLOWED_RESPONSE_KEYS", script)
         self.assertIn("FIRST_NAME_PATTERN", script)
         self.assertIn("isRealIsoDate", script)
         self.assertNotIn("resposta.publicConsent", script)
         self.assertNotIn("resposta.revoked", script)
-        self.assertIn("resposta.firstName", script)
-        self.assertIn("resposta.date", script)
+        self.assertIn("raw.firstName", script)
+        self.assertIn("raw.date", script)
         self.assertNotIn("resposta.completedAt", script)
         self.assertNotIn("resposta.courseName", script)
         self.assertNotIn("resposta.maskedName", script)
 
     def test_backend_remains_disabled(self):
         source = (ROOT / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn("syncEnabled: false", source)
+        self.assertIn("syncEnabled: true", source)
         self.assertIn("certificateValidationEnabled: false", source)
         self.assertIn("shareAssessmentAnswers: false", source)
 
