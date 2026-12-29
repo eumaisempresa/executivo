@@ -79,11 +79,12 @@ class SiteIntegrityTests(unittest.TestCase):
 
     def test_apps_script_configs_stay_disabled_and_secret_free(self):
         expected_url = 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec'
-        for path in [ROOT / "backend-config.js", COURSE / "backend-config.js"]:
+        config_paths = [ROOT / "backend-config.js", ROOT / "cursos" / "curso-executivo-lideranca" / "backend-config.js", ROOT / "cursos" / "governanca-carreira" / "backend-config.js", COURSE / "backend-config.js"]
+        for path in config_paths:
             config = path.read_text(encoding="utf-8")
             self.assertIn(expected_url, config)
             self.assertIn('syncEnabled: false', config)
-            self.assertIn('EUPlusMF_PUBLIC_ENABLED = false', config)
+            self.assertIn('EUPlusMF_PUBLIC_ENABLED = true', config)
             self.assertIn('?bridge=mf', config)
             self.assertIn('n-q7ch777iarrsgay3dkgx5tm7bsyfoo7kasvozii-0lu-script.googleusercontent.com', config)
             self.assertIn('certificateValidationEnabled: false', config)
@@ -191,7 +192,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("governanca-carreira-003", js)
         config = (course / "backend-config.js").read_text(encoding="utf-8")
         self.assertIn("syncEnabled: false", config)
-        self.assertIn("EUPlusMF_PUBLIC_ENABLED = false", config)
+        self.assertIn("EUPlusMF_PUBLIC_ENABLED = true", config)
         self.assertIn("certificateValidationEnabled: false", config)
 
     def test_governance_modules_have_confidentiality_and_practical_deliverables(self):

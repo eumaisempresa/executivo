@@ -98,31 +98,37 @@ test('snapshots locais isolam A e B, restauram A e preservam anônimo e campos d
   dom.window.close();
 });
 
-test('integração pública mantém V22 e legado desligados e cobre curso 10', async () => {
+test('integração pública monta V22, mantém legado e certificados desligados e cobre curso 10', async () => {
   const dom = makeDom();
   const w = dom.window;
   w.eval(config);
   w.eval(legacyBackend);
   assert.equal(w.EUPlusBackend, undefined);
   assert.equal(w.EUPlusBackendConfig.syncEnabled, false);
-  assert.equal(w.EUPlusMF_PUBLIC_ENABLED, false);
+  assert.equal(w.EUPlusBackendConfig.certificateValidationEnabled, false);
+  assert.equal(w.EUPlusBackendConfig.shareAssessmentAnswers, false);
+  assert.equal(w.EUPlusMF_PUBLIC_ENABLED, true);
   assert.equal(w.EUPlusMF_BRIDGE_URL, V22_URL);
   assert.equal(w.EUPlusMF_BRIDGE_ORIGIN, V22_ORIGIN);
 
   let created;
+  let createdClient;
   w.EUPlusCourseClient = {
     createClient(options) {
       created = options;
-      return realClient.createClient(Object.assign({}, options, { window: w, document: w.document }));
+      createdClient = realClient.createClient(Object.assign({}, options, { window: w, document: w.document }));
+      return createdClient;
     }
   };
   let mountedClient;
   w.EUPlusSyncUI = { mount(options) { mountedClient = options.client; return { destroy() {} }; } };
   w.eval(adapter);
-  assert.equal(created, undefined, 'cliente V22 não deve ser criado com MF público desligado');
-  assert.equal(mountedClient, undefined, 'UI de sincronização não deve montar com MF público desligado');
-  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'nenhum iframe V22 ou legado deve ser criado');
-  assert.match(w.document.querySelector('#euplus-sync-root').textContent, /emissão de certificados também não estão disponíveis/);
+  assert.ok(created, 'cliente V22 deve ser criado com o gate público ativo');
+  assert.equal(created.enabled, true);
+  assert.equal(mountedClient, createdClient);
+  assert.ok(mountedClient, 'UI V22 deve montar com o cliente criado');
+  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'a montagem local não deve iniciar iframe ou tráfego remoto');
+  assert.equal(w.EUPlusCertificateClient, undefined, 'nenhum cliente de certificado deve ser habilitado');
 
   const course10 = fs.readFileSync(path.join(ROOT, 'cursos/dados-analise-decisao/index.html'), 'utf8');
   assert.match(course10, /backend-config\.js/);

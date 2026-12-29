@@ -1,10 +1,10 @@
 # Catálogo EU⁺ Executivo
 
-Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne sete módulos curriculares, duas autoavaliações educativas, cinco materiais de apoio e um complemento opcional de 2 horas. O curso não exige cadastro, e-mail nem pagamento. O progresso continua local enquanto a sincronização opcional não for ativada.
+Site educacional estático, gratuito e aberto. A raiz do site é o catálogo geral; o curso canônico **Liderança** fica em `cursos/lideranca/` e reúne sete módulos curriculares, duas autoavaliações educativas, cinco materiais de apoio e um complemento opcional de 2 horas. O curso não exige cadastro, e-mail nem pagamento. O cadastro e a sincronização V22 são opcionais; o backend legado e a validação de certificados permanecem desligados.
 
 A trilha completa reúne 10 cursos × 7 módulos (70 módulos) e carga horária total estimada de 117h30.
 
-O **Curso 7 — Negociação e comunicação executiva** fica em `cursos/negociacao-comunicacao-executiva/`, com conteúdo-fonte em Markdown e sete módulos gerados. O acesso ao curso é aberto, sem código. O modelo aprovado prevê cadastro opcional para salvar progresso e cadastro necessário ao solicitar certificado; o fluxo de salvamento opcional ainda não está habilitado nesta integração, então respostas e progresso ficam apenas na sessão do navegador. O Curso 7, isoladamente, não emite certificado. A habilitação do salvamento opcional é uma pendência de acesso cross-track, pois a sincronização compartilhada continua desligada; a integração acrescenta este curso sem alterar outros fluxos da trilha.
+O **Curso 7 — Negociação e comunicação executiva** fica em `cursos/negociacao-comunicacao-executiva/`, com conteúdo-fonte em Markdown e sete módulos gerados. O acesso ao curso é aberto, sem código. O modelo aprovado prevê cadastro opcional para salvar progresso e cadastro necessário ao solicitar certificado; o Curso 7, isoladamente, não emite certificado. A integração V22 cobre o acesso público cross-track sem alterar outros fluxos da trilha.
 
 O **Curso 10 — Dados e análise para decisão** está em `cursos/dados-analise-decisao/` e disponível no catálogo, com sete módulos, Book preenchível/imprimível, mini-prova aplicada e conteúdo-fonte em Markdown. Respostas e progresso ficam no `sessionStorage` desta sessão; a carga individual estimada permanece em 14 horas.
 
@@ -69,7 +69,7 @@ A emissão de certificado está bloqueada enquanto não houver backend de valida
 
 ## Integração futura com Google Apps Script
 
-A URL do Apps Script está registrada em `backend-config.js`, mas a sincronização e a validação de certificados permanecem `false`; não há backend ativo comprovado nesta auditoria. A ponte não cria conexão nem envia dados. O pacote pronto para copiar para o projeto vinculado à planilha está em [`apps-script/README.md`](apps-script/README.md). Ele cria as abas para cursos, progresso, FAQ, perguntas em revisão e certificados.
+A URL do Apps Script está registrada em `backend-config.js`; o gate público V22 está ativo, enquanto `syncEnabled`, `certificateValidationEnabled` e `shareAssessmentAnswers` do backend legado permanecem `false`. A ponte V22 só sincroniza após consentimento explícito. O pacote pronto para copiar para o projeto vinculado à planilha está em [`apps-script/README.md`](apps-script/README.md). Ele cria as abas para cursos, progresso, FAQ, perguntas em revisão e certificados.
 
 No Módulo 1 há um caminho para continuar sem cadastro e um formulário opcional que permanece desabilitado. Ele só habilita quando o site e o Apps Script estiverem ambos autorizados. O progresso exige consentimento próprio; o e-mail depende de um segundo consentimento e não é usado para lembretes ou ofertas. O registro usa um identificador e uma chave privada, que o aluno pode baixar para restaurar os dados em outro dispositivo. O site permite apagar o progresso remoto, os certificados associados e o progresso local deste navegador. Sem a chave, não há recuperação por e-mail.
 

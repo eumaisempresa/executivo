@@ -50,10 +50,10 @@ class V19FrontendPolicyTests(unittest.TestCase):
         self.assertNotIn("resposta.courseName", script)
         self.assertNotIn("resposta.maskedName", script)
 
-    def test_backend_remains_disabled(self):
+    def test_legacy_backend_and_certificates_remain_disabled(self):
         source = (ROOT / "backend-config.js").read_text(encoding="utf-8")
         self.assertIn("syncEnabled: false", source)
-        self.assertIn("EUPlusMF_PUBLIC_ENABLED = false", source)
+        self.assertIn("EUPlusMF_PUBLIC_ENABLED = true", source)
         self.assertIn("certificateValidationEnabled: false", source)
         self.assertIn("shareAssessmentAnswers: false", source)
 
