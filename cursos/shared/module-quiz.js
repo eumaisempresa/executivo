@@ -113,11 +113,11 @@
         sessionRemove(`${storageKey}:concluido`);
       }
       if (passedQuiz && answeredCase) {
-        result.textContent = `Aprovado no quiz: ${score}/${questionSets.length}. Quiz e estudo de caso registrados nesta sessão. Você pode avançar; quizzes pendentes afetam apenas a elegibilidade ao certificado.`;
+        result.textContent = `Aprovado no quiz: ${score}/${questionSets.length}. Quiz e estudo de caso registrados nesta sessão. Você pode avançar; quizzes pendentes não bloqueiam o percurso; o certificado não está disponível nesta preparação.`;
       } else {
         const quizText = passedQuiz ? `Quiz: ${score}/${questionSets.length}, aprovado.` : `Quiz: ${score}/${questionSets.length}; mínimo ${threshold}/${questionSets.length}.`;
         const caseText = answeredCase ? "" : caseAnswer ? ` Registre pelo menos ${caseMinimum} caracteres no estudo de caso para concluir a atividade.` : " Registre sua resposta ao caso para concluir a atividade.";
-        result.textContent = `${quizText}${caseText} Você pode avançar sem aprovação; quiz pendente afeta apenas a elegibilidade ao certificado.`;
+        result.textContent = `${quizText}${caseText} Você pode avançar sem aprovação; quiz pendente não bloqueia o percurso; o certificado não está disponível nesta preparação.`;
       }
     });
   });

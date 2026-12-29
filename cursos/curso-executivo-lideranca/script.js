@@ -224,40 +224,17 @@
     [['statusDiscCartao', statusDisc], ['statusDiagnosticoCartao', statusDiagnostico]].forEach(([id, concluido]) => {
       const elemento = document.getElementById(id);
       if (elemento) elemento.textContent = concluido
-        ? 'Requisito do certificado: concluído.'
-        : 'Requisito do certificado: pendente. Responda todas as questões para concluir.';
+        ? 'Exercício opcional concluído.'
+        : 'Exercício opcional; o certificado não está disponível nesta preparação.';
     });
 
     const status = document.getElementById('statusCertificado');
     const listaPendencias = document.getElementById('pendenciasCertificado');
-    if (listaPendencias) {
-      listaPendencias.replaceChildren();
-      Progresso.itensPendentes().forEach((item) => {
-        const linha = document.createElement('li');
-        const ancora = document.createElement('a');
-        ancora.textContent = item;
-        if (item.startsWith('Módulo ')) {
-          const numero = Number(item.replace('Módulo ', ''));
-          ancora.href = `modulos/modulo${numero}.html`;
-        } else if (item === 'Teste de perfil comportamental') {
-          ancora.href = 'avaliacoes/perfil.html';
-        } else {
-          ancora.href = 'avaliacoes/diagnostico.html';
-        }
-        linha.appendChild(ancora);
-        listaPendencias.appendChild(linha);
-      });
-    }
+    if (listaPendencias) listaPendencias.replaceChildren();
     if (status) {
-      if (Progresso.podeEmitirCertificado()) {
-        status.textContent = 'Todos os requisitos foram concluídos neste navegador.';
-        status.classList.add('status-sucesso');
-        status.classList.remove('status-pendente');
-      } else {
-        status.textContent = `Ainda faltam: ${Progresso.itensPendentes().join(', ')}.`;
-        status.classList.add('status-pendente');
-        status.classList.remove('status-sucesso');
-      }
+      status.textContent = 'Certificado não disponível nesta preparação. O progresso e as avaliações são opcionais e separados de qualquer futura emissão.';
+      status.classList.add('status-pendente');
+      status.classList.remove('status-sucesso');
     }
   }
 

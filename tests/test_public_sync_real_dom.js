@@ -98,14 +98,14 @@ test('snapshots locais isolam A e B, restauram A e preservam anônimo e campos d
   dom.window.close();
 });
 
-test('integração real V22 usa flag e origem públicas, mantém legado desligado e cobre curso 10', async () => {
+test('integração pública mantém V22 e legado desligados e cobre curso 10', async () => {
   const dom = makeDom();
   const w = dom.window;
   w.eval(config);
   w.eval(legacyBackend);
   assert.equal(w.EUPlusBackend, undefined);
   assert.equal(w.EUPlusBackendConfig.syncEnabled, false);
-  assert.equal(w.EUPlusMF_PUBLIC_ENABLED, true);
+  assert.equal(w.EUPlusMF_PUBLIC_ENABLED, false);
   assert.equal(w.EUPlusMF_BRIDGE_URL, V22_URL);
   assert.equal(w.EUPlusMF_BRIDGE_ORIGIN, V22_ORIGIN);
 
@@ -119,14 +119,10 @@ test('integração real V22 usa flag e origem públicas, mantém legado desligad
   let mountedClient;
   w.EUPlusSyncUI = { mount(options) { mountedClient = options.client; return { destroy() {} }; } };
   w.eval(adapter);
-  assert.equal(created.enabled, true);
-  assert.equal(created.bridgeUrl, V22_URL);
-  assert.equal(created.bridgeOrigin, V22_ORIGIN);
-  assert.equal(created.consent, false);
-  assert.equal(mountedClient.isEnabled, true);
-  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'nenhum iframe legado deve ser criado no carregamento');
-  await assert.rejects(() => mountedClient.consentLearning(), /Consentimento de aprendizagem/);
-  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'consentLearning não deve iniciar RPC');
+  assert.equal(created, undefined, 'cliente V22 não deve ser criado com MF público desligado');
+  assert.equal(mountedClient, undefined, 'UI de sincronização não deve montar com MF público desligado');
+  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'nenhum iframe V22 ou legado deve ser criado');
+  assert.match(w.document.querySelector('#euplus-sync-root').textContent, /emissão de certificados também não estão disponíveis/);
 
   const course10 = fs.readFileSync(path.join(ROOT, 'cursos/dados-analise-decisao/index.html'), 'utf8');
   assert.match(course10, /backend-config\.js/);

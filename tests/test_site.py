@@ -83,7 +83,7 @@ class SiteIntegrityTests(unittest.TestCase):
             config = path.read_text(encoding="utf-8")
             self.assertIn(expected_url, config)
             self.assertIn('syncEnabled: false', config)
-            self.assertIn('EUPlusMF_PUBLIC_ENABLED = true', config)
+            self.assertIn('EUPlusMF_PUBLIC_ENABLED = false', config)
             self.assertIn('?bridge=mf', config)
             self.assertIn('n-q7ch777iarrsgay3dkgx5tm7bsyfoo7kasvozii-0lu-script.googleusercontent.com', config)
             self.assertIn('certificateValidationEnabled: false', config)
@@ -191,7 +191,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("governanca-carreira-003", js)
         config = (course / "backend-config.js").read_text(encoding="utf-8")
         self.assertIn("syncEnabled: false", config)
-        self.assertIn("EUPlusMF_PUBLIC_ENABLED = true", config)
+        self.assertIn("EUPlusMF_PUBLIC_ENABLED = false", config)
         self.assertIn("certificateValidationEnabled: false", config)
 
     def test_governance_modules_have_confidentiality_and_practical_deliverables(self):
@@ -588,7 +588,7 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertNotIn(":concluido", quiz_change_handler)
         self.assertNotIn(":atividadeConcluida", quiz_change_handler)
         self.assertIn('sessionSet(`${storageKey}:concluido`, "true");', quiz)
-        self.assertIn("quiz pendente afeta apenas a elegibilidade ao certificado", quiz)
+        self.assertIn("quiz pendente não bloqueia o percurso; o certificado não está disponível nesta preparação", quiz)
         continue_js = (ROOT / "cursos" / "shared" / "continue-course.js").read_text(encoding="utf-8")
         self.assertIn('if (next[0] === "miniProva:concluida")', continue_js)
         self.assertIn("get(`modulo${number}:atividadeConcluida`)", continue_js)

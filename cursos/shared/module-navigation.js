@@ -25,7 +25,7 @@
       .filter((number) => get(`modulo${number}:quizAprovado`) !== "true");
     if (!pending.length) return;
 
-    const message = `Quiz pendente nos módulos ${pending.join(", ")}. Você pode avançar sem concluí-los; a pendência afeta apenas a elegibilidade ao certificado. Deseja continuar?`;
+    const message = `Quiz pendente nos módulos ${pending.join(", ")}. Você pode avançar sem concluí-los; a pendência não bloqueia o percurso; o certificado não está disponível nesta preparação. Deseja continuar?`;
     if (!window.confirm(message)) event.preventDefault();
   });
 })();

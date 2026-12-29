@@ -103,14 +103,8 @@
     return result;
   }
   function certificateEvidenceComplete(progress) {
-    const modules = Object.keys(progress.modulos || {}), books = Object.keys(progress.books || {}), exam = progress.avaliacoes && progress.avaliacoes['mini-prova'];
-    return modules.length > 0 && books.length === modules.length
-      && books.every((id) => progress.books[id] && typeof progress.books[id].text === 'string' && progress.books[id].text.length >= 80)
-      && typeof progress.booksText === 'string' && progress.booksText.length >= 80
-      && typeof progress.evidences === 'string' && progress.evidences.length >= 80
-      && exam && exam.concluida === true && typeof exam.answer === 'string' && exam.answer.length >= 150
-      && typeof exam.justification === 'string' && exam.justification.length >= 80
-      && Number.isFinite(exam.score) && exam.score >= 70;
+    const source = object(progress), assessments = object(source.avaliacoes || source.miniProva), exam = assessments['final'] || assessments['mini-prova'];
+    return Boolean(exam && (exam.concluida === true || exam.completed === true) && Number.isFinite(Number(exam.score)) && exam.score >= 70);
   }
   function validCourse(courseId) { return cleanString(courseId, 120).length > 0; }
   function authenticatedToken(token) {

@@ -31,7 +31,7 @@
       if (pendingCase) {
         link.href = `modulos/modulo${pendingCase}.html`;
         link.textContent = `Revisar módulo ${pendingCase} · caso pendente →`;
-        if (status) status.textContent = "Registre a resposta do caso antes da mini-prova. Quiz pendente afeta apenas a elegibilidade ao certificado.";
+        if (status) status.textContent = "Registre a resposta do caso antes da mini-prova. Quiz pendente não bloqueia o percurso; o certificado não está disponível nesta preparação.";
         return;
       }
     }
@@ -45,7 +45,7 @@
   if (pendingModule) {
     link.href = `modulos/modulo${pendingModule}.html`;
     link.textContent = `Revisar módulo ${pendingModule} · caso pendente →`;
-    if (status) status.textContent = "O percurso foi visitado. Quiz pendente afeta apenas a elegibilidade ao certificado; revise o caso quando necessário.";
+    if (status) status.textContent = "O percurso foi visitado. Quiz pendente não bloqueia o percurso; o certificado não está disponível nesta preparação; revise o caso quando necessário.";
     return;
   }
 
