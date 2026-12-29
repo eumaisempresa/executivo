@@ -82,7 +82,10 @@ class SiteIntegrityTests(unittest.TestCase):
         for path in [ROOT / "backend-config.js", COURSE / "backend-config.js"]:
             config = path.read_text(encoding="utf-8")
             self.assertIn(expected_url, config)
-            self.assertIn('syncEnabled: true', config)
+            self.assertIn('syncEnabled: false', config)
+            self.assertIn('EUPlusMF_PUBLIC_ENABLED = true', config)
+            self.assertIn('?bridge=mf', config)
+            self.assertIn('n-q7ch777iarrsgay3dkgx5tm7bsyfoo7kasvozii-0lu-script.googleusercontent.com', config)
             self.assertIn('certificateValidationEnabled: false', config)
             self.assertIn('shareAssessmentAnswers: false', config)
             self.assertNotIn('GEMINI_API_KEY', config)
@@ -187,7 +190,8 @@ class SiteIntegrityTests(unittest.TestCase):
         self.assertIn("eu-progress:'+COURSE_ID", js)
         self.assertIn("governanca-carreira-003", js)
         config = (course / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn("syncEnabled: true", config)
+        self.assertIn("syncEnabled: false", config)
+        self.assertIn("EUPlusMF_PUBLIC_ENABLED = true", config)
         self.assertIn("certificateValidationEnabled: false", config)
 
     def test_governance_modules_have_confidentiality_and_practical_deliverables(self):

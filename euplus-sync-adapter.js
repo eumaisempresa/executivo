@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId || 'executivo';
-  var config = root.EUPlusBackendConfig || {}, enabled = config.syncEnabled === true, storage = root.sessionStorage;
+  var config = root.EUPlusBackendConfig || {}, enabled = root.EUPlusMF_PUBLIC_ENABLED === true, storage = root.sessionStorage;
   var registry = [
     { id: 'lideranca-executiva-001', key: 'euplus.executivo.v2' },
     { id: 'curso-02', key: 'euexec_fin_v1' },
@@ -129,7 +129,7 @@
     if (!rootNode || rootNode.dataset.mounted === 'true') return; rootNode.dataset.mounted = 'true';
     if (!enabled) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas permanecem neste navegador. A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>'; return; }
     var bridge = root.EUPlusFrontStagingBridge || { getMode: function () { return 'temporary'; }, getLearningState: readState, replaceLearningState: replaceState, clearLearningState: clearState, normalizeLegacy: function (v) { return v || {}; }, getCourses: getCourses, getProgress: getProgress };
-    var url = root.EUPlusMF_BRIDGE_URL || config.appsScriptUrl || '', origin = root.EUPlusMF_BRIDGE_ORIGIN || (function () { try { return new URL(url).origin; } catch (_) { return ''; } }());
+    var url = root.EUPlusMF_BRIDGE_URL || config.euplusMfBridgeUrl || '', origin = root.EUPlusMF_BRIDGE_ORIGIN || config.euplusMfBridgeOrigin || (function () { try { return new URL(url).origin; } catch (_) { return ''; } }());
     var client = root.EUPlusCourseClient && root.EUPlusCourseClient.createClient ? root.EUPlusCourseClient.createClient({ enabled: enabled, bridgeUrl: url, bridgeOrigin: origin, frontId: frontId, consent: false }) : null;
     if (!client) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel"><p role="status">Sincronização opcional indisponível nesta página. O curso continua aberto e o andamento permanece local.</p></section>'; return; }
     var mounted = root.EUPlusSyncUI.mount({ root: rootNode, client: client, frontId: frontId, title: 'Acesso e andamento · EU+ ' + frontId, getCourses: function () { return bridge.getCourses(); }, getState: function () { return bridge.getLearningState(); }, clearState: function () { return bridge.clearLearningState ? bridge.clearLearningState() : false; }, replaceState: function (v, guard) { return bridge.replaceLearningState(v, guard); }, getProgress: function (course) { return bridge.getProgress(course); }, eventTarget: root });

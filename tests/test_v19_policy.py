@@ -52,7 +52,8 @@ class V19FrontendPolicyTests(unittest.TestCase):
 
     def test_backend_remains_disabled(self):
         source = (ROOT / "backend-config.js").read_text(encoding="utf-8")
-        self.assertIn("syncEnabled: true", source)
+        self.assertIn("syncEnabled: false", source)
+        self.assertIn("EUPlusMF_PUBLIC_ENABLED = true", source)
         self.assertIn("certificateValidationEnabled: false", source)
         self.assertIn("shareAssessmentAnswers: false", source)
 

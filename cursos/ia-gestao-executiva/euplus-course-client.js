@@ -441,7 +441,7 @@
       try { token = validAttemptToken(attemptToken); cleanFields = whitelistFinalFields(fields); } catch (error) { return Promise.reject(error); }
       return transport.request('mfSubmitFinalAssessment', Object.assign(authenticatedCoursePayload(courseId), cleanFields, { attemptToken: token }));
     }
-    function consentLearning() { return call('mfConsentLearning', { sessionToken, consent: true }); }
+    function consentLearning() { return Promise.reject(new Error('Consentimento de aprendizagem deve ser definido por mfSetConsentPreferences.')); }
     function getLearningState() { return call('mfGetLearningState', { sessionToken, frontId: settings.frontId }); }
     function saveLearningState(state, expectedRevision) {
       let serialized;

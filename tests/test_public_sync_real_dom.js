@@ -5,7 +5,12 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
 const adapter = fs.readFileSync(path.join(ROOT, 'euplus-sync-adapter.js'), 'utf8');
+const config = fs.readFileSync(path.join(ROOT, 'backend-config.js'), 'utf8');
+const legacyBackend = fs.readFileSync(path.join(ROOT, 'backend-client.js'), 'utf8');
 const iaCourse = fs.readFileSync(path.join(ROOT, 'cursos/ia-gestao-executiva/curso.js'), 'utf8');
+const realClient = require(path.join(ROOT, 'cursos/ia-gestao-executiva/euplus-course-client.js'));
+const V22_URL = 'https://script.google.com/macros/s/AKfycbzzNwsgyq0r1Yj8MDMk2NbCSnJyWNv_4_4oHzeJBrhA6XFpkqvL3bIALIfSdWobk0u6/exec?bridge=mf';
+const V22_ORIGIN = 'https://n-q7ch777iarrsgay3dkgx5tm7bsyfoo7kasvozii-0lu-script.googleusercontent.com';
 
 function makeDom() {
   const dom = new JSDOM('<!doctype html><body><div id="lista"></div><div id="pg"></div><p id="pt"></p><a id="continue"></a><span id="bookStatusIndex"></span><span id="examStatusIndex"></span><span id="activityStatus"></span><div id="cert"></div><div id="cmsg"></div><section id="euplus-sync-root"></section></body>', {
@@ -90,5 +95,41 @@ test('snapshots locais isolam A e B, restauram A e preservam anônimo e campos d
   assert.equal(restored.courses['curso-02'].m3, undefined);
   assert.equal(w.sessionStorage.getItem('euexec_fin_v1') !== null, true);
   assert.equal(Array.from({ length: w.sessionStorage.length }, (_, i) => w.sessionStorage.key(i)).some((key) => key.includes('ana@example.com') || key.includes('bia@example.com')), false);
+  dom.window.close();
+});
+
+test('integração real V22 usa flag e origem públicas, mantém legado desligado e cobre curso 10', async () => {
+  const dom = makeDom();
+  const w = dom.window;
+  w.eval(config);
+  w.eval(legacyBackend);
+  assert.equal(w.EUPlusBackend, undefined);
+  assert.equal(w.EUPlusBackendConfig.syncEnabled, false);
+  assert.equal(w.EUPlusMF_PUBLIC_ENABLED, true);
+  assert.equal(w.EUPlusMF_BRIDGE_URL, V22_URL);
+  assert.equal(w.EUPlusMF_BRIDGE_ORIGIN, V22_ORIGIN);
+
+  let created;
+  w.EUPlusCourseClient = {
+    createClient(options) {
+      created = options;
+      return realClient.createClient(Object.assign({}, options, { window: w, document: w.document }));
+    }
+  };
+  let mountedClient;
+  w.EUPlusSyncUI = { mount(options) { mountedClient = options.client; return { destroy() {} }; } };
+  w.eval(adapter);
+  assert.equal(created.enabled, true);
+  assert.equal(created.bridgeUrl, V22_URL);
+  assert.equal(created.bridgeOrigin, V22_ORIGIN);
+  assert.equal(created.consent, false);
+  assert.equal(mountedClient.isEnabled, true);
+  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'nenhum iframe legado deve ser criado no carregamento');
+  await assert.rejects(() => mountedClient.consentLearning(), /Consentimento de aprendizagem/);
+  assert.equal(w.document.querySelectorAll('iframe').length, 0, 'consentLearning não deve iniciar RPC');
+
+  const course10 = fs.readFileSync(path.join(ROOT, 'cursos/dados-analise-decisao/index.html'), 'utf8');
+  assert.match(course10, /backend-config\.js/);
+  assert.match(course10, /euplus-sync-adapter\.js/);
   dom.window.close();
 });
