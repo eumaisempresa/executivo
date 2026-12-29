@@ -55,3 +55,40 @@ test('adaptador mantém chaves efetivas distintas para finanças e vendas', () =
   assert.equal(state.courses['curso-04'].m1, undefined);
   dom.window.close();
 });
+
+test('snapshots locais isolam A e B, restauram A e preservam anônimo e campos desconhecidos', () => {
+  const dom = makeDom();
+  const w = dom.window;
+  w.sessionStorage.setItem('euexec_fin_v1', JSON.stringify({ m1: { done: 1 }, unknown: { keep: 'yes' } }));
+  w.sessionStorage.setItem('euplus:executivo:learning:v22', JSON.stringify({ unknownTop: { keep: true } }));
+  w.eval(adapter);
+  const bridge = w.EUPlusFrontStagingBridge;
+  const access = (mode, identityKey = '') => w.dispatchEvent(new w.CustomEvent('euplus:access-mode-changed', { detail: { mode, identityKey } }));
+  const clear = () => assert.equal(bridge.clearLearningState(), true);
+
+  clear();
+  access('account', 'ana@example.com');
+  bridge.replaceLearningState({ courses: { 'curso-02': { m1: { done: 1 }, unknown: { keep: 'A' } } }, unknownTop: { owner: 'A' } });
+  clear();
+  access('temporary');
+  bridge.replaceLearningState({ courses: { 'curso-02': { m2: { done: 1 }, anonymousOnly: true } } });
+  clear();
+  access('account', 'bia@example.com');
+  assert.equal(JSON.stringify(bridge.getLearningState().courses), '{}');
+  bridge.replaceLearningState({ courses: { 'curso-02': { m3: { done: 1 }, unknown: { keep: 'B' } } }, unknownTop: { owner: 'B' } });
+  clear();
+  access('temporary');
+  assert.equal(bridge.getLearningState().courses['curso-02'].m2.done, 1);
+  assert.equal(bridge.getLearningState().courses['curso-02'].m3, undefined);
+  clear();
+  access('account', 'ana@example.com');
+  const restored = bridge.getLearningState();
+  assert.equal(restored.courses['curso-02'].m1.done, 1);
+  assert.equal(JSON.stringify(restored.courses['curso-02'].unknown), '{"keep":"A"}');
+  assert.equal(JSON.stringify(restored.unknownTop), '{"owner":"A"}');
+  assert.equal(restored.courses['curso-02'].m2, undefined);
+  assert.equal(restored.courses['curso-02'].m3, undefined);
+  assert.equal(w.sessionStorage.getItem('euexec_fin_v1') !== null, true);
+  assert.equal(Array.from({ length: w.sessionStorage.length }, (_, i) => w.sessionStorage.key(i)).some((key) => key.includes('ana@example.com') || key.includes('bia@example.com')), false);
+  dom.window.close();
+});

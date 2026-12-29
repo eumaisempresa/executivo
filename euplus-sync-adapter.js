@@ -53,21 +53,44 @@
     registry.forEach(function (entry) { if (!Object.prototype.hasOwnProperty.call(remote, entry.id || entry.localKey)) return; var merged = merge(readEntry(entry), remote[entry.id || entry.localKey]); if (entry.key) writeJson(entry.key, merged); else writeDraft(entry, merged); });
     writeJson('euplus:executivo:learning:v22', merge(current, incoming)); return true;
   }
-  var BACKUP_KEY = 'euplus:executivo:local-backup:v1';
+  var SNAPSHOT_PREFIX = 'euplus:executivo:local-snapshot:v1:';
+  var ANONYMOUS_IDENTITY = 'anonymous';
+  var currentIdentity = ANONYMOUS_IDENTITY;
+  function opaqueIdentity(identity) {
+    var text = String(identity || ANONYMOUS_IDENTITY), h1 = 2166136261, h2 = 2246822519, i, code;
+    for (i = 0; i < text.length; i += 1) {
+      code = text.charCodeAt(i);
+      h1 = Math.imul(h1 ^ code, 16777619) >>> 0;
+      h2 = Math.imul(h2 ^ (code + i), 3266489917) >>> 0;
+    }
+    return text.length.toString(36) + '-' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+  function snapshotKey(identity) { return SNAPSHOT_PREFIX + opaqueIdentity(identity); }
   function rawKeys(entry) {
     if (entry.key) return [entry.key];
     var keys = [], i, key;
     for (i = 0; i < storage.length; i += 1) { key = storage.key(i); if (key && key.indexOf(entry.prefix) === 0) keys.push(key); }
     return keys;
   }
+  function snapshotState(identity) {
+    var entries = {}, key;
+    registry.forEach(function (entry) { rawKeys(entry).forEach(function (rawKey) { var value = storage.getItem(rawKey); if (value != null) entries[rawKey] = value; }); });
+    var generic = storage.getItem('euplus:executivo:learning:v22');
+    if (generic != null) entries['euplus:executivo:learning:v22'] = generic;
+    writeJson(snapshotKey(identity), { version: 1, entries: entries });
+  }
+  function restoreSnapshot(identity) {
+    var snapshot = readJson(snapshotKey(identity)), entries = obj(snapshot.entries);
+    Object.keys(entries).forEach(function (key) { if (typeof entries[key] === 'string') { try { storage.setItem(key, entries[key]); } catch (_) {} } });
+  }
+  function clearActiveState() {
+    registry.forEach(function (entry) { rawKeys(entry).forEach(function (key) { storage.removeItem(key); }); });
+    storage.removeItem('euplus:executivo:learning:v22');
+  }
   function clearState() {
     try {
-      var backup = readJson(BACKUP_KEY);
-      registry.forEach(function (entry) { rawKeys(entry).forEach(function (key) { var value = storage.getItem(key); if (value != null) backup[key] = value; storage.removeItem(key); }); });
-      var generic = storage.getItem('euplus:executivo:learning:v22');
-      if (generic != null) backup['euplus:executivo:learning:v22'] = generic;
-      writeJson(BACKUP_KEY, backup);
-      storage.removeItem('euplus:executivo:learning:v22');
+      snapshotState(currentIdentity);
+      clearActiveState();
       return true;
     } catch (_) { return false; }
   }
@@ -79,6 +102,12 @@
     var set = storage.setItem, remove = storage.removeItem;
     if (typeof set !== 'function' || typeof remove !== 'function') return;
     patched = true;
+    root.addEventListener('euplus:access-mode-changed', function (event) {
+      var detail = event && event.detail || {}, next = detail.mode === 'account' && detail.identityKey ? String(detail.identityKey) : ANONYMOUS_IDENTITY;
+      if (next === currentIdentity) return;
+      currentIdentity = next;
+      try { restoreSnapshot(currentIdentity); } catch (_) {}
+    });
     function notify(key) { if (!/^(?:euplus[.:]|euexec_)/.test(String(key))) return; root.dispatchEvent(new root.CustomEvent('euplus:learning-change', { detail: { key: String(key), requiresConsent: false } })); }
     try {
       storage.setItem = function (k, v) { var r = set.call(this, k, v); notify(k); return r; };
