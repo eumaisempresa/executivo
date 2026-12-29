@@ -3,21 +3,6 @@
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId || 'executivo';
   var config = root.EUPlusBackendConfig || {}, enabled = root.EUPlusMF_PUBLIC_ENABLED === true, storage = root.sessionStorage;
-  function runBridgeReadyPreflight() {
-    try { if (new URLSearchParams(root.location.search || '').get('euplusBridgePreflight') !== 'ready-only') return; } catch (_) { return; }
-    if (document.getElementById('euplus-bridge-preflight')) return;
-    var status = document.createElement('p');
-    status.id = 'euplus-bridge-preflight';
-    status.setAttribute('role', 'status');
-    status.textContent = 'Preflight somente de handshake: nenhuma chamada de conta ou certificado será feita.';
-    (document.body || document.documentElement).appendChild(status);
-    if (!root.EUPlusCourseClient || typeof root.EUPlusCourseClient.createTransport !== 'function') { status.textContent = 'Cliente de ponte indisponível; nenhuma RPC foi enviada.'; return; }
-    var url = root.EUPlusMF_BRIDGE_URL || config.euplusMfBridgeUrl || '';
-    var origin = root.EUPlusMF_BRIDGE_ORIGIN || config.euplusMfBridgeOrigin || '';
-    var probe = root.EUPlusCourseClient.createTransport({ enabled: enabled, bridgeUrl: url, bridgeOrigin: origin, window: root, document: document });
-    if (!probe.enabled) { status.textContent = 'Ponte desabilitada ou URL/origem inválida; nenhum iframe ou RPC foi usado.'; probe.dispose(); return; }
-    probe.checkReady(15000).then(function (bridgeOrigin) { status.textContent = 'Handshake ready confirmado. Pai: ' + root.location.origin + '; origem da ponte: ' + bridgeOrigin + '. Nenhuma RPC foi enviada.'; probe.dispose(); }, function (error) { status.textContent = 'Handshake ready não confirmado: ' + (error && error.message || 'sem detalhe') + '. Nenhuma RPC foi enviada.'; probe.dispose(); });
-  }
   var registry = [
     { id: 'lideranca-executiva-001', key: 'euplus.executivo.v2' },
     { id: 'curso-02', key: 'euexec_fin_v1' },
@@ -140,7 +125,7 @@
   }
   function removeCertificateFacade() { if (root.EUPlusCertificateClient) { try { delete root.EUPlusCertificateClient; } catch (_) { root.EUPlusCertificateClient = undefined; } } }
   function mount() {
-    runBridgeReadyPreflight(); installEvents(); removeCertificateFacade(); var rootNode = document.getElementById('euplus-sync-root');
+    installEvents(); removeCertificateFacade(); var rootNode = document.getElementById('euplus-sync-root');
     if (!rootNode) { rootNode = document.createElement('section'); rootNode.id = 'euplus-sync-root'; rootNode.setAttribute('aria-label', 'Acesso e andamento opcional'); var host = document.querySelector('main') || document.body; if (!host) return; host.appendChild(rootNode); }
     if (rootNode.dataset.mounted === 'true') return; rootNode.dataset.mounted = 'true';
     if (!enabled) { rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis.</p><p>O progresso e as respostas permanecem neste navegador. A solicitação e a emissão de certificados também não estão disponíveis.</p><p><a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p></section>'; return; }
